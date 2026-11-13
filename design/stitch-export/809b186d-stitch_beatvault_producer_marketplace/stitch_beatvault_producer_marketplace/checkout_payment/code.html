@@ -1,0 +1,533 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>BeatVault - Audio Marketplace &amp; Studio</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Outfit:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "error": "#ffb4ab", "surface": "#121414", "surface-container-low": "#1a1c1c", "on-error-container": "#ffdad6", "surface-container-lowest": "#0d0e0e", "tertiary-container": "#ffad9d", "primary": "#8cebff", "surface-variant": "#343535", "surface-container-highest": "#343535", "tertiary-fixed": "#ffdad3", "on-surface-variant": "#bac9cd", "tertiary-fixed-dim": "#ffb4a5", "tertiary": "#ffd4cb", "on-primary-fixed": "#001f25", "on-tertiary-container": "#81392c", "surface-dim": "#121414", "primary-fixed": "#a2eeff", "on-secondary": "#003259", "surface-container": "#1f2020", "on-tertiary-fixed-variant": "#773124", "secondary-container": "#005592", "inverse-on-surface": "#2f3130", "outline": "#859397", "on-primary": "#00363e", "inverse-surface": "#e3e2e2", "on-secondary-fixed-variant": "#00497f", "on-secondary-fixed": "#001c37", "background": "#121414", "surface-container-high": "#292a2a", "on-primary-container": "#005764", "error-container": "#93000a", "surface-bright": "#383939", "on-secondary-container": "#9fc9ff", "primary-container": "#00d4f0", "secondary-fixed": "#d2e4ff", "on-surface": "#e3e2e2", "surface-tint": "#1bd9f6", "on-tertiary-fixed": "#3d0702", "on-primary-fixed-variant": "#004e5a", "inverse-primary": "#006877", "on-tertiary": "#591c10", "secondary-fixed-dim": "#a0c9ff", "secondary": "#a0c9ff", "on-error": "#690005", "primary-fixed-dim": "#1bd9f6", "outline-variant": "#3c494c", "on-background": "#e3e2e2" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1.5rem", "gutter-mobile": "0.75rem", "space-lg": "1.5rem", "margin": "2rem", "space-md": "1rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "margin-mobile": "1rem", "space-sm": "0.5rem" }, "fontFamily": { "headline-lg-mobile": [ "Outfit" ], "headline-sm": [ "Outfit" ], "display-hero-mobile": [ "Outfit" ], "title-lg": [ "Outfit" ], "body-sm": [ "Geist" ], "body-lg": [ "Geist" ], "headline-lg": [ "Outfit" ], "display-hero": [ "Outfit" ], "body-md": [ "Geist" ], "label-numeric": [ "Outfit" ], "headline-md": [ "Outfit" ], "label-sm": [ "Geist" ] }, "fontSize": { "headline-lg-mobile": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "display-hero-mobile": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "title-lg": [ "18px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "500" } ], "body-sm": [ "12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" } ], "body-lg": [ "16px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-lg": [ "40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "display-hero": [ "56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "700" } ], "body-md": [ "14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" } ], "label-numeric": [ "13px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "headline-md": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" } ] } } } };</script></head><body class="bg-background font-body-md text-on-surface antialiased min-h-screen selection:bg-primary-container selection:text-on-primary-fixed"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-20 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm group" data-path="home" href="#"><img alt="BeatVault Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA8TfPieyQb5GTyj5egHpmWT6b9oLAl2Yl78Q9z6TZyWxzhj_t2OmGwuVMXkPS0a-WJghVnVZTWimsSk0UmRjj0sFLIJRWJy9mZQUWkJZ-IUgugSfRMjcAWQCUdN6gl_2265lNxKIh4TkVLddkxlcht6bNd0NH6lB_bMP2hJ1M0YiAf8A-HmgwkVWrwEh8e-hScES4B9zvVolejXaTLZu7LhPy1ARGJuyFcfKrpKGWF"><span class="font-title-lg text-title-lg tracking-tight text-on-surface group-hover:text-primary transition-colors">BeatVault</span></a><nav class="hidden md:flex items-center gap-space-sm pl-space-md" data-active-classes="bg-surface-container-high text-primary font-bold rounded-lg shadow-[0_0_12px_rgba(0,212,240,0.15)]"><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="home" href="#">Home</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="beats" href="#">Beats</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="packs" href="#">Packs</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="services" href="#">Services</a></nav></div><div class="flex items-center gap-space-md"><a class="hidden sm:inline-flex items-center px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="login" href="#">Sign in</a><a class="inline-flex items-center justify-center px-space-lg py-space-sm bg-primary-container text-on-primary-fixed font-title-lg text-body-md rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-98 transition-all" data-path="beats" href="#">Browse Catalog</a><a aria-label="View Cart" class="relative p-space-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors flex items-center justify-center" data-path="checkout-payment" href="#"><span class="material-symbols-outlined">shopping_bag</span><span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-primary-container text-on-primary-fixed font-label-sm text-label-sm flex items-center justify-center font-bold">3</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1600px] mx-auto px-gutter py-space-xl">
+<!-- Top Flow Tracker & Security Anchor -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-xl">
+<!-- Breadcrumb Navigation -->
+<nav class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors flex items-center gap-1" data-path="cart" href="#">
+<span class="material-symbols-outlined text-[16px]">shopping_cart</span>
+          Cart (2)
+        </a>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="text-primary font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container shadow-[0_0_8px_#00d4f0]"></span>
+          Checkout &amp; Payment
+        </span>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="text-outline cursor-not-allowed">Order Confirmation</span>
+</nav>
+<!-- 256-Bit SSL Status Pill -->
+<div class="inline-flex items-center gap-space-sm px-space-md py-space-xs rounded-full bg-surface-container-high shadow-inner">
+<span class="material-symbols-outlined text-[#61DF84] text-[18px]">verified_user</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-semibold">256-Bit SSL Encrypted Checkout</span>
+<span class="w-2 h-2 rounded-full bg-[#61DF84] animate-pulse"></span>
+</div>
+</div>
+<!-- Header Description Block -->
+<div class="mb-space-xl">
+<div class="flex items-center gap-space-sm mb-space-xs">
+<span class="px-space-sm py-0.5 rounded bg-primary/10 text-primary font-label-sm text-label-sm uppercase tracking-widest font-semibold">Authorized Direct Gateway</span>
+<span class="text-on-surface-variant text-body-sm">• Master Delivery Protocol v4.2</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Secure Studio Checkout</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mt-space-xs">
+        Complete your order to instantly receive phase-locked 24-bit audio stems, tagged/untagged master files, and your verified commercial sync license agreement with zero publisher royalties deduction.
+      </p>
+</div>
+<!-- Split Checkout Grid: 60% Left / 40% Right -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- ================= LEFT COLUMN: Payment & Billing (7 of 12 cols = ~58-60%) ================= -->
+<div class="lg:col-span-7 flex flex-col gap-space-xl">
+<!-- 1. Express Checkout Suite -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-md">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-title-lg text-title-lg text-on-surface tracking-tight flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">bolt</span>
+              Express Studio Checkout
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1-Touch Authorization</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<!-- Apple Pay -->
+<button class="h-12 w-full bg-surface-container-lowest hover:bg-surface-variant text-on-surface rounded-lg font-title-lg text-body-md font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-sm" type="button">
+<span class="text-[18px] leading-none mb-0.5"></span>Pay
+            </button>
+<!-- Google Pay -->
+<button class="h-12 w-full bg-surface-container-lowest hover:bg-surface-variant text-on-surface rounded-lg font-title-lg text-body-md font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-sm" type="button">
+<span class="font-bold text-primary">G</span>Pay
+            </button>
+<!-- PayPal Express -->
+<button class="h-12 w-full bg-secondary-container/60 hover:bg-secondary-container text-on-secondary-container rounded-lg font-title-lg text-body-md font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-sm" type="button">
+<span class="italic font-bold">Pay<span class="text-primary-fixed">Pal</span></span>
+</button>
+</div>
+<!-- Subtle Divider -->
+<div class="relative flex items-center justify-center mt-space-lg">
+<div class="w-full h-px bg-surface-variant"></div>
+<span class="absolute bg-surface-container-low px-space-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">
+              Or Pay with Card / Web3
+            </span>
+</div>
+</div>
+<!-- 2. Payment Method Selector Tabs -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-md flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface tracking-tight">Payment Method</h2>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-[#61DF84]">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+              Tokenized Vaulting
+            </div>
+</div>
+<!-- Interactive Tabs Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm" id="payment-method-group">
+<!-- Tab 1: Credit / Debit Card (Selected Default) -->
+<button class="p-space-md rounded-lg bg-surface-container-high text-left flex flex-col justify-between gap-space-sm shadow-[0_0_16px_rgba(0,212,240,0.25)] relative transition-all group" type="button">
+<div class="w-full flex items-center justify-between">
+<span class="material-symbols-outlined text-primary text-[22px]">credit_card</span>
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container shadow-[0_0_6px_#00d4f0]"></span>
+</div>
+<div>
+<p class="font-title-lg text-body-md text-on-surface font-semibold">Card</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Instant WAV</p>
+</div>
+</button>
+<!-- Tab 2: PayPal -->
+<button class="p-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-left flex flex-col justify-between gap-space-sm transition-all group" type="button">
+<div class="w-full flex items-center justify-between">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface text-[22px]">account_balance_wallet</span>
+<span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+</div>
+<div>
+<p class="font-title-lg text-body-md text-on-surface font-semibold">PayPal</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Global Stems</p>
+</div>
+</button>
+<!-- Tab 3: Crypto / USDC -->
+<button class="p-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-left flex flex-col justify-between gap-space-sm transition-all group" type="button">
+<div class="w-full flex items-center justify-between">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-[22px]">currency_bitcoin</span>
+<span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+</div>
+<div>
+<p class="font-title-lg text-body-md text-on-surface font-semibold">USDC / Web3</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Instant Mint</p>
+</div>
+</button>
+<!-- Tab 4: Klarna / Split -->
+<button class="p-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-left flex flex-col justify-between gap-space-sm transition-all group" type="button">
+<div class="w-full flex items-center justify-between">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary text-[22px]">splitscreen</span>
+<span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+</div>
+<div>
+<p class="font-title-lg text-body-md text-on-surface font-semibold">Pay in 4</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">$14.80/mo</p>
+</div>
+</button>
+</div>
+<!-- 3. Card Information Form (Stripe Elements / Studio Rackmount Look) -->
+<div class="flex flex-col gap-space-md pt-space-xs">
+<!-- Cardholder Name -->
+<div class="flex flex-col gap-1.5">
+<label class="font-title-lg text-body-sm text-on-surface font-medium flex items-center justify-between" for="cardholder-name">
+<span>Cardholder Full Name</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">As printed on license</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">badge</span>
+<input class="w-full h-12 pl-12 pr-space-md bg-surface-container text-on-surface rounded-lg font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner transition-all" id="cardholder-name" type="text" value="Marcus Sterling">
+</div>
+</div>
+<!-- Card Number -->
+<div class="flex flex-col gap-1.5">
+<label class="font-title-lg text-body-sm text-on-surface font-medium flex items-center justify-between" for="card-number">
+<span>Card Number</span>
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-numeric text-label-sm">VISA</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-numeric text-label-sm">MC</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-numeric text-label-sm">AMEX</span>
+</div>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-primary text-[20px]">credit_card</span>
+<input class="w-full h-12 pl-12 pr-space-md bg-surface-container text-on-surface rounded-lg font-label-numeric text-body-md tracking-wider placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner transition-all" id="card-number" type="text" value="4532 •••• •••• 8892">
+<span class="material-symbols-outlined absolute right-space-md text-[#61DF84] text-[20px]">check_circle</span>
+</div>
+</div>
+<!-- Expiration & CVC Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1.5">
+<label class="font-title-lg text-body-sm text-on-surface font-medium" for="card-expiry">Expiration Date</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">calendar_today</span>
+<input class="w-full h-12 pl-12 pr-space-md bg-surface-container text-on-surface rounded-lg font-label-numeric text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner transition-all" id="card-expiry" placeholder="MM / YY" type="text" value="08 / 28">
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-title-lg text-body-sm text-on-surface font-medium flex items-center justify-between" for="card-cvc">
+<span>CVC / CVV</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span> 3-4 digits
+                  </span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">lock</span>
+<input class="w-full h-12 pl-12 pr-space-md bg-surface-container text-on-surface rounded-lg font-label-numeric text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner transition-all" id="card-cvc" placeholder="•••" type="password" value="842">
+</div>
+</div><div class="mt-space-xs rounded-xl border border-primary-container/30 bg-surface-container p-space-md flex flex-col gap-space-md"><div class="flex items-center justify-between flex-wrap gap-2"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary-container/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary text-[20px]">receipt_long</span></div><div><div class="flex items-center gap-2"><span class="font-title-lg text-body-md text-on-surface font-semibold">Facturación Fiscal México</span><span class="px-2 py-0.5 rounded bg-primary-container/10 text-primary-container font-label-numeric text-[11px] font-bold border border-primary-container/30">CFDI 4.0</span></div><p class="font-body-sm text-[12px] text-on-surface-variant">Válido ante el SAT • Timbrado Instantáneo PAC Autorizado</p></div></div><label class="relative inline-flex items-center cursor-pointer select-none"><input type="checkbox" checked="" class="sr-only peer" id="sat-invoice-toggle"><div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div><span class="ml-2 font-label-sm text-label-sm font-semibold text-primary">Requiere Factura Fiscal</span></label></div><div id="sat-fiscal-fields" class="flex flex-col gap-space-md pt-space-xs border-t border-surface-container-highest"><div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md"><div class="flex flex-col gap-1.5"><label class="font-title-lg text-body-sm text-on-surface font-medium flex items-center justify-between" for="sat-rfc"><span>RFC (Registro Federal de Contribuyentes)</span><span class="text-[11px] text-[#61DF84] flex items-center gap-0.5"><span class="material-symbols-outlined text-[13px]">verified</span> RFC Válido SAT</span></label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-primary text-[20px]">badge</span><input class="w-full h-12 pl-12 pr-space-md bg-surface-container-low text-on-surface rounded-lg font-mono text-body-md tracking-wider uppercase placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner" id="sat-rfc" placeholder="SIRA950124TR3" type="text" value="SIRA950124TR3"><span class="material-symbols-outlined absolute right-space-md text-[#61DF84] text-[20px]">check_circle</span></div><p class="font-body-sm text-[11px] text-on-surface-variant">12 o 13 caracteres alfanuméricos con homoclave oficial</p></div><div class="flex flex-col gap-1.5"><label class="font-title-lg text-body-sm text-on-surface font-medium" for="sat-razon-social">Razón Social / Nombre Fiscal</label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">domain</span><input class="w-full h-12 pl-12 pr-space-md bg-surface-container-low text-on-surface rounded-lg font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner" id="sat-razon-social" placeholder="Exactamente como en Constancia SAT" type="text" value="STERLING AUDIO LABS SA DE CV"></div><p class="font-body-sm text-[11px] text-on-surface-variant">Sin régimen societario abreviado si aplica a CFDI 4.0</p></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md"><div class="flex flex-col gap-1.5"><label class="font-title-lg text-body-sm text-on-surface font-medium" for="sat-regimen">Régimen Fiscal SAT</label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">account_balance</span><select class="w-full h-12 pl-12 pr-10 bg-surface-container-low text-on-surface rounded-lg font-body-md text-body-md focus:outline-none focus:bg-surface-container-high shadow-inner appearance-none cursor-pointer" id="sat-regimen"><option selected="">626 - Régimen Simplificado de Confianza (RESICO)</option><option>612 - Personas Físicas con Actividades Empresariales y Profesionales</option><option>601 - General de Ley Personas Morales</option><option>605 - Sueldos y Salarios e Ingresos Asimilados</option></select><span class="material-symbols-outlined absolute right-space-md text-on-surface-variant pointer-events-none">expand_more</span></div></div><div class="flex flex-col gap-1.5"><label class="font-title-lg text-body-sm text-on-surface font-medium" for="sat-uso-cfdi">Uso de CFDI</label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">task_alt</span><select class="w-full h-12 pl-12 pr-10 bg-surface-container-low text-on-surface rounded-lg font-body-md text-body-md focus:outline-none focus:bg-surface-container-high shadow-inner appearance-none cursor-pointer" id="sat-uso-cfdi"><option selected="">G03 - Gastos en general</option><option>G01 - Adquisición de mercancías</option><option>S01 - Sin efectos fiscales</option><option>P01 - Por definir</option></select><span class="material-symbols-outlined absolute right-space-md text-on-surface-variant pointer-events-none">expand_more</span></div></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md items-center"><div class="flex flex-col gap-1.5"><label class="font-title-lg text-body-sm text-on-surface font-medium flex items-center justify-between" for="sat-cp-fiscal"><span>Código Postal Fiscal (Domicilio SAT)</span><span class="text-[11px] text-[#61DF84] flex items-center gap-0.5"><span class="material-symbols-outlined text-[13px]">pin_drop</span> CP Coincide</span></label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">markunread_mailbox</span><input class="w-full h-12 pl-12 pr-space-md bg-surface-container-low text-on-surface rounded-lg font-mono text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner" id="sat-cp-fiscal" maxlength="5" placeholder="06700" type="text" value="06700"></div></div><div class="p-space-sm rounded-lg bg-surface-container-low border border-surface-container-highest flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[22px]">cloud_done</span><div class="text-body-sm text-on-surface-variant"><span class="text-on-surface font-medium block">Emisión CFDI 4.0 en XML + PDF</span><span class="text-[11px]">XML timbrado y sellado digitalmente por Finkok PAC</span></div></div></div></div></div>
+</div>
+<!-- Save Card Checkbox -->
+<label class="flex items-start gap-space-sm pt-space-xs cursor-pointer select-none group">
+<input checked="" class="mt-1 w-4 h-4 rounded bg-surface-container text-primary-container accent-primary-container cursor-pointer" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">
+                Save card securely in PCI-DSS Vault for 1-click beat leasing and future stems downloads.
+              </span>
+</label>
+</div>
+</div>
+<!-- 4. Billing Address & Studio Tax Info -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface tracking-tight flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">location_on</span>
+              Billing Address &amp; Studio Entity
+            </h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tax Validation</span>
+</div>
+<div class="grid grid-cols-1 gap-space-md">
+<!-- Country Selector -->
+<div class="flex flex-col gap-1.5">
+<label class="font-title-lg text-body-sm text-on-surface font-medium" for="billing-country">Country / Region</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">public</span>
+<select class="w-full h-12 pl-12 pr-10 bg-surface-container text-on-surface rounded-lg font-body-md text-body-md focus:outline-none focus:bg-surface-container-high shadow-inner appearance-none cursor-pointer" id="billing-country"><option selected="">México (MX) - SAT CFDI 4.0 Habilitado</option><option>United States (US) - California</option><option>United Kingdom (UK) - London Master Stems</option><option>Canada (CA) - Ontario</option><option>Germany (DE) - GEMA Registered</option><option>Japan (JP) - JASRAC Ready</option><option>France (FR) - SACEM Compliant</option></select>
+<span class="material-symbols-outlined absolute right-space-md text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Street Address -->
+<div class="flex flex-col gap-1.5">
+<label class="font-title-lg text-body-sm text-on-surface font-medium" for="billing-address">Street Address</label>
+<input class="w-full h-12 px-space-md bg-surface-container text-on-surface rounded-lg font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner transition-all" id="billing-address" type="text" value="742 Evergreen Terrace, Suite 400">
+</div>
+<!-- City, State, Postal Code Row -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<div class="flex flex-col gap-1.5">
+<label class="font-title-lg text-body-sm text-on-surface font-medium" for="billing-city">City</label>
+<input class="w-full h-12 px-space-md bg-surface-container text-on-surface rounded-lg font-body-md text-body-md focus:outline-none focus:bg-surface-container-high shadow-inner" id="billing-city" type="text" value="Los Angeles">
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-title-lg text-body-sm text-on-surface font-medium" for="billing-state">State / Province</label>
+<input class="w-full h-12 px-space-md bg-surface-container text-on-surface rounded-lg font-body-md text-body-md focus:outline-none focus:bg-surface-container-high shadow-inner" id="billing-state" type="text" value="CA">
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-title-lg text-body-sm text-on-surface font-medium" for="billing-zip">Postal Code</label>
+<input class="w-full h-12 px-space-md bg-surface-container text-on-surface rounded-lg font-body-md text-body-md focus:outline-none focus:bg-surface-container-high shadow-inner" id="billing-zip" type="text" value="90028">
+</div><div class="mt-space-xs rounded-xl border border-primary-container/30 bg-surface-container p-space-md flex flex-col gap-space-md"><div class="flex items-center justify-between flex-wrap gap-2"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary-container/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary text-[20px]">receipt_long</span></div><div><div class="flex items-center gap-2"><span class="font-title-lg text-body-md text-on-surface font-semibold">Facturación Fiscal México</span><span class="px-2 py-0.5 rounded bg-primary-container/10 text-primary-container font-label-numeric text-[11px] font-bold border border-primary-container/30">CFDI 4.0</span></div><p class="font-body-sm text-[12px] text-on-surface-variant">Válido ante el SAT • Timbrado Instantáneo PAC Autorizado</p></div></div><label class="relative inline-flex items-center cursor-pointer select-none"><input type="checkbox" checked="" class="sr-only peer" id="sat-invoice-toggle"><div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div><span class="ml-2 font-label-sm text-label-sm font-semibold text-primary">Requiere Factura Fiscal</span></label></div><div id="sat-fiscal-fields" class="flex flex-col gap-space-md pt-space-xs border-t border-surface-container-highest"><div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md"><div class="flex flex-col gap-1.5"><label class="font-title-lg text-body-sm text-on-surface font-medium flex items-center justify-between" for="sat-rfc"><span>RFC (Registro Federal de Contribuyentes)</span><span class="text-[11px] text-[#61DF84] flex items-center gap-0.5"><span class="material-symbols-outlined text-[13px]">verified</span> RFC Válido SAT</span></label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-primary text-[20px]">badge</span><input class="w-full h-12 pl-12 pr-space-md bg-surface-container-low text-on-surface rounded-lg font-mono text-body-md tracking-wider uppercase placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner" id="sat-rfc" placeholder="SIRA950124TR3" type="text" value="SIRA950124TR3"><span class="material-symbols-outlined absolute right-space-md text-[#61DF84] text-[20px]">check_circle</span></div><p class="font-body-sm text-[11px] text-on-surface-variant">12 o 13 caracteres alfanuméricos con homoclave oficial</p></div><div class="flex flex-col gap-1.5"><label class="font-title-lg text-body-sm text-on-surface font-medium" for="sat-razon-social">Razón Social / Nombre Fiscal</label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">domain</span><input class="w-full h-12 pl-12 pr-space-md bg-surface-container-low text-on-surface rounded-lg font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner" id="sat-razon-social" placeholder="Exactamente como en Constancia SAT" type="text" value="STERLING AUDIO LABS SA DE CV"></div><p class="font-body-sm text-[11px] text-on-surface-variant">Sin régimen societario abreviado si aplica a CFDI 4.0</p></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md"><div class="flex flex-col gap-1.5"><label class="font-title-lg text-body-sm text-on-surface font-medium" for="sat-regimen">Régimen Fiscal SAT</label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">account_balance</span><select class="w-full h-12 pl-12 pr-10 bg-surface-container-low text-on-surface rounded-lg font-body-md text-body-md focus:outline-none focus:bg-surface-container-high shadow-inner appearance-none cursor-pointer" id="sat-regimen"><option selected="">626 - Régimen Simplificado de Confianza (RESICO)</option><option>612 - Personas Físicas con Actividades Empresariales y Profesionales</option><option>601 - General de Ley Personas Morales</option><option>605 - Sueldos y Salarios e Ingresos Asimilados</option></select><span class="material-symbols-outlined absolute right-space-md text-on-surface-variant pointer-events-none">expand_more</span></div></div><div class="flex flex-col gap-1.5"><label class="font-title-lg text-body-sm text-on-surface font-medium" for="sat-uso-cfdi">Uso de CFDI</label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">task_alt</span><select class="w-full h-12 pl-12 pr-10 bg-surface-container-low text-on-surface rounded-lg font-body-md text-body-md focus:outline-none focus:bg-surface-container-high shadow-inner appearance-none cursor-pointer" id="sat-uso-cfdi"><option selected="">G03 - Gastos en general</option><option>G01 - Adquisición de mercancías</option><option>S01 - Sin efectos fiscales</option><option>P01 - Por definir</option></select><span class="material-symbols-outlined absolute right-space-md text-on-surface-variant pointer-events-none">expand_more</span></div></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md items-center"><div class="flex flex-col gap-1.5"><label class="font-title-lg text-body-sm text-on-surface font-medium flex items-center justify-between" for="sat-cp-fiscal"><span>Código Postal Fiscal (Domicilio SAT)</span><span class="text-[11px] text-[#61DF84] flex items-center gap-0.5"><span class="material-symbols-outlined text-[13px]">pin_drop</span> CP Coincide</span></label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">markunread_mailbox</span><input class="w-full h-12 pl-12 pr-space-md bg-surface-container-low text-on-surface rounded-lg font-mono text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner" id="sat-cp-fiscal" maxlength="5" placeholder="06700" type="text" value="06700"></div></div><div class="p-space-sm rounded-lg bg-surface-container-low border border-surface-container-highest flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[22px]">cloud_done</span><div class="text-body-sm text-on-surface-variant"><span class="text-on-surface font-medium block">Emisión CFDI 4.0 en XML + PDF</span><span class="text-[11px]">XML timbrado y sellado digitalmente por Finkok PAC</span></div></div></div></div></div>
+</div>
+<!-- VAT / Tax ID -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-title-lg text-body-sm text-on-surface font-medium" for="billing-vat">VAT / EIN / Tax Exemption ID</label>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Optional for studio businesses</span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">corporate_fare</span>
+<input class="w-full h-12 pl-12 pr-space-md bg-surface-container text-on-surface rounded-lg font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner transition-all" id="billing-vat" placeholder="US-948210341 (Optional)" type="text">
+</div>
+</div><div class="mt-space-xs rounded-xl border border-primary-container/30 bg-surface-container p-space-md flex flex-col gap-space-md"><div class="flex items-center justify-between flex-wrap gap-2"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary-container/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary text-[20px]">receipt_long</span></div><div><div class="flex items-center gap-2"><span class="font-title-lg text-body-md text-on-surface font-semibold">Facturación Fiscal México</span><span class="px-2 py-0.5 rounded bg-primary-container/10 text-primary-container font-label-numeric text-[11px] font-bold border border-primary-container/30">CFDI 4.0</span></div><p class="font-body-sm text-[12px] text-on-surface-variant">Válido ante el SAT • Timbrado Instantáneo PAC Autorizado</p></div></div><label class="relative inline-flex items-center cursor-pointer select-none"><input type="checkbox" checked="" class="sr-only peer" id="sat-invoice-toggle"><div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div><span class="ml-2 font-label-sm text-label-sm font-semibold text-primary">Requiere Factura Fiscal</span></label></div><div id="sat-fiscal-fields" class="flex flex-col gap-space-md pt-space-xs border-t border-surface-container-highest"><div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md"><div class="flex flex-col gap-1.5"><label class="font-title-lg text-body-sm text-on-surface font-medium flex items-center justify-between" for="sat-rfc"><span>RFC (Registro Federal de Contribuyentes)</span><span class="text-[11px] text-[#61DF84] flex items-center gap-0.5"><span class="material-symbols-outlined text-[13px]">verified</span> RFC Válido SAT</span></label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-primary text-[20px]">badge</span><input class="w-full h-12 pl-12 pr-space-md bg-surface-container-low text-on-surface rounded-lg font-mono text-body-md tracking-wider uppercase placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner" id="sat-rfc" placeholder="SIRA950124TR3" type="text" value="SIRA950124TR3"><span class="material-symbols-outlined absolute right-space-md text-[#61DF84] text-[20px]">check_circle</span></div><p class="font-body-sm text-[11px] text-on-surface-variant">12 o 13 caracteres alfanuméricos con homoclave oficial</p></div><div class="flex flex-col gap-1.5"><label class="font-title-lg text-body-sm text-on-surface font-medium" for="sat-razon-social">Razón Social / Nombre Fiscal</label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">domain</span><input class="w-full h-12 pl-12 pr-space-md bg-surface-container-low text-on-surface rounded-lg font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner" id="sat-razon-social" placeholder="Exactamente como en Constancia SAT" type="text" value="STERLING AUDIO LABS SA DE CV"></div><p class="font-body-sm text-[11px] text-on-surface-variant">Sin régimen societario abreviado si aplica a CFDI 4.0</p></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md"><div class="flex flex-col gap-1.5"><label class="font-title-lg text-body-sm text-on-surface font-medium" for="sat-regimen">Régimen Fiscal SAT</label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">account_balance</span><select class="w-full h-12 pl-12 pr-10 bg-surface-container-low text-on-surface rounded-lg font-body-md text-body-md focus:outline-none focus:bg-surface-container-high shadow-inner appearance-none cursor-pointer" id="sat-regimen"><option selected="">626 - Régimen Simplificado de Confianza (RESICO)</option><option>612 - Personas Físicas con Actividades Empresariales y Profesionales</option><option>601 - General de Ley Personas Morales</option><option>605 - Sueldos y Salarios e Ingresos Asimilados</option></select><span class="material-symbols-outlined absolute right-space-md text-on-surface-variant pointer-events-none">expand_more</span></div></div><div class="flex flex-col gap-1.5"><label class="font-title-lg text-body-sm text-on-surface font-medium" for="sat-uso-cfdi">Uso de CFDI</label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">task_alt</span><select class="w-full h-12 pl-12 pr-10 bg-surface-container-low text-on-surface rounded-lg font-body-md text-body-md focus:outline-none focus:bg-surface-container-high shadow-inner appearance-none cursor-pointer" id="sat-uso-cfdi"><option selected="">G03 - Gastos en general</option><option>G01 - Adquisición de mercancías</option><option>S01 - Sin efectos fiscales</option><option>P01 - Por definir</option></select><span class="material-symbols-outlined absolute right-space-md text-on-surface-variant pointer-events-none">expand_more</span></div></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md items-center"><div class="flex flex-col gap-1.5"><label class="font-title-lg text-body-sm text-on-surface font-medium flex items-center justify-between" for="sat-cp-fiscal"><span>Código Postal Fiscal (Domicilio SAT)</span><span class="text-[11px] text-[#61DF84] flex items-center gap-0.5"><span class="material-symbols-outlined text-[13px]">pin_drop</span> CP Coincide</span></label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">markunread_mailbox</span><input class="w-full h-12 pl-12 pr-space-md bg-surface-container-low text-on-surface rounded-lg font-mono text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner" id="sat-cp-fiscal" maxlength="5" placeholder="06700" type="text" value="06700"></div></div><div class="p-space-sm rounded-lg bg-surface-container-low border border-surface-container-highest flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[22px]">cloud_done</span><div class="text-body-sm text-on-surface-variant"><span class="text-on-surface font-medium block">Emisión CFDI 4.0 en XML + PDF</span><span class="text-[11px]">XML timbrado y sellado digitalmente por Finkok PAC</span></div></div></div></div></div>
+</div>
+</div>
+<!-- 5. Digital Delivery Account Spec -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface tracking-tight flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">cloud_download</span>
+              Instant Master Delivery Destination
+            </h2>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-label-numeric text-label-sm font-semibold">Immediate Dispatch</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-title-lg text-body-sm text-on-surface font-medium" for="account-email">Producer / Label Email</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-primary text-[20px]">alternate_email</span>
+<input class="w-full h-12 pl-12 pr-space-md bg-surface-container text-on-surface rounded-lg font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-high shadow-inner" id="account-email" type="email" value="producer@sterlingaudio.com">
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">folder_zip</span>
+              Master stems unpacker link, high-res WAV download, and PDF countersigned license will arrive here immediately.
+            </p>
+</div>
+<label class="flex items-start gap-space-sm pt-space-xs cursor-pointer select-none group">
+<input checked="" class="mt-1 w-4 h-4 rounded bg-surface-container text-primary-container accent-primary-container cursor-pointer" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">
+              Send complimentary Ableton / FL Studio / Logic Pro stem routing cheat sheet and mix headroom guide.
+            </span>
+</label>
+</div>
+</div>
+<!-- ================= RIGHT COLUMN: Order Summary & Licensing (5 of 12 cols = ~40-42%) ================= -->
+<div class="lg:col-span-5 flex flex-col gap-space-xl sticky top-24">
+<!-- Order Summary Card -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface tracking-tight">Order Summary</h2>
+<span class="font-label-numeric text-body-sm text-primary px-space-sm py-0.5 rounded-full bg-primary/10 font-semibold">2 Selected Items</span>
+</div>
+<!-- Items List Container -->
+<div class="flex flex-col gap-space-md">
+<!-- Item 1: Midnight in Tokyo -->
+<div class="bg-surface-container p-space-md rounded-lg flex gap-space-md relative overflow-hidden group">
+<!-- Visual Artwork Thumbnail with data-alt -->
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 relative bg-surface-variant">
+<img class="w-full h-full object-cover transition-transform group-hover:scale-105 duration-300" data-alt="High quality neon lit cyberpunk Tokyo rainy alleyway at night with glowing blue and violet lights aesthetic music album cover art dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2gXqoNIQOPTiqwkGrK-zmy_cOvh21n7nqevJAWOgZCdyC9Tyid2LJdndJ2V5f41f2m_ly-Fgasso28u54RIHTdz-EWjVt0NxwTWCtiV9s00cdPYaaCMJOLErORAWLLAowgD2mCAYNxmVgSlW78-SbDZqJGioBQKi1azPFxFBBeRR3Qb_50VJF1SUwkXUprvoP2YKbS1jJFUeJzSl4fwjAaC0zoUDDC9m5LxEUHxM">
+<div class="absolute inset-0 bg-surface-container-lowest/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[24px]">graphic_eq</span>
+</div>
+</div>
+<!-- Metadata & Pricing -->
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<h3 class="font-title-lg text-body-md text-on-surface font-semibold truncate">Midnight in Tokyo</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Trap • 142 BPM • D Minor</p>
+</div>
+<span class="font-label-numeric text-title-lg text-on-surface font-bold">$49.99</span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5 mt-1">
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">audio_file</span> 24-Bit WAV + Stems
+                  </span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">6 Track Stems</span>
+</div>
+</div>
+</div>
+<!-- Item 2: 808 Mafia Essentials V2 -->
+<div class="bg-surface-container p-space-md rounded-lg flex gap-space-md relative overflow-hidden group">
+<!-- Visual Artwork Thumbnail with data-alt -->
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 relative bg-surface-variant">
+<img class="w-full h-full object-cover transition-transform group-hover:scale-105 duration-300" data-alt="Brutal modern minimalist studio speaker subwoofer rendering glowing neon cyan acoustic soundwaves floating in dark obsidian void sample pack cover art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD9qUVzotmU8z5IH99YR5QvERj8yOoqXc9Eqzxi-BWX_8dYX3m18qIEmzp_5FCBFouI__mvyONp6BL7x5ALJyNTuC2gELCyxGo3cMbXEjySCgXQl6lRUGvzCvQPp3K8kruV0DYOjhKF9MZujKKKl_eiwQVA-EnWw_LDThtKRhBntuVszYulC-f8bsEcWmHiBENN8avYKhoHkxNWlzSL5UWAzPfA0u8GtYHY0uBk3M">
+<div class="absolute inset-0 bg-surface-container-lowest/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[24px]">speaker</span>
+</div>
+</div>
+<!-- Metadata & Pricing -->
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<h3 class="font-title-lg text-body-md text-on-surface font-semibold truncate">808 Mafia Essentials V2</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">64 Tuned 808s &amp; Glide Presets</p>
+</div>
+<span class="font-label-numeric text-title-lg text-on-surface font-bold">$24.00</span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5 mt-1">
+<span class="px-2 py-0.5 rounded bg-secondary/10 text-secondary font-label-sm text-label-sm font-semibold">
+                    One-Shots &amp; Synth Loops
+                  </span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Royalty-Free</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Promo Code Form with Applied State -->
+<div class="mt-space-xs bg-surface-container rounded-lg p-space-sm flex items-center gap-space-sm">
+<div class="flex-1 relative flex items-center">
+<span class="material-symbols-outlined absolute left-2 text-[#61DF84] text-[18px]">verified</span>
+<input class="w-full h-9 pl-8 pr-2 bg-transparent text-[#61DF84] font-label-numeric text-body-md font-bold uppercase focus:outline-none" readonly="" type="text" value="PRODUCER20">
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-[#61DF84]/10 text-[#61DF84] font-semibold">
+                -$14.80 (20% OFF)
+              </span>
+<button class="h-9 px-space-md rounded bg-surface-container-high text-on-surface font-body-sm text-body-sm hover:bg-surface-variant transition-colors" type="button">
+                Change
+              </button>
+</div>
+</div>
+<!-- Price Calculation Ledger -->
+<div class="flex flex-col gap-2 pt-space-xs font-body-md text-body-md text-on-surface-variant">
+<div class="flex justify-between items-center">
+<span>Catalog Subtotal</span>
+<span class="font-label-numeric text-on-surface">$73.99</span>
+</div>
+<div class="flex justify-between items-center text-[#61DF84]">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">sell</span>
+                Studio Discount (PRODUCER20)
+              </span>
+<span class="font-label-numeric font-semibold">-$14.80</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="flex items-center gap-1">
+                Smart Contract Rights Clearance
+                <span class="material-symbols-outlined text-[14px] text-primary" title="Automatic automated registry on decentralized audio ledger">info</span>
+</span>
+<span class="font-label-numeric text-[#61DF84] font-semibold">FREE ($0.00)</span>
+</div>
+<div class="flex justify-between items-center bg-surface-container p-2 rounded border border-surface-container-highest"><div class="flex flex-col"><span class="text-on-surface font-medium flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-[15px]">receipt</span> IVA Trasladado (16% SAT MX)</span><span class="text-[11px] text-on-surface-variant font-mono">Subtotal base $51.03 USD • ~ $1,006.23 MXN</span></div><div class="text-right"><span class="font-label-numeric text-on-surface font-semibold">$8.16 USD</span><span class="block text-[11px] text-[#61DF84] font-mono">Incluido en Total</span></div></div>
+<!-- Net Total Due -->
+<div class="pt-space-md mt-space-xs flex justify-between items-baseline bg-surface-container-high p-space-md rounded-lg">
+<div>
+<span class="font-title-lg text-title-lg text-on-surface font-bold">Total Due Today</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Instant 1-Click Stem Dispatch</p>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-primary font-bold tracking-tight">$59.19</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase font-mono">USD NET</span>
+</div>
+</div><div class="mt-1 p-2 rounded-lg bg-primary-container/10 border border-primary-container/30 flex items-center justify-between text-body-sm"><div class="flex items-center gap-1.5 text-primary"><span class="material-symbols-outlined text-[16px]">verified</span><span class="font-label-sm font-bold uppercase tracking-wider text-[11px]">Factura CFDI 4.0 instantánea vía Finkok PAC</span></div><span class="text-on-surface-variant text-[11px] font-mono">SAT Anexo 20</span></div>
+</div>
+</div>
+<!-- Commercial License & Master Rights Summary Card -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-xl flex flex-col gap-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[24px]">verified</span>
+</div>
+<div>
+<h3 class="font-title-lg text-body-md text-on-surface font-bold leading-tight">BeatVault Certified Sync License</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Perpetual Master Commercial Agreement Included</p>
+</div>
+</div>
+<!-- Detailed Legal Rights Checklist -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#61DF84] text-[18px] mt-0.5 shrink-0">check_circle</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong class="text-on-surface font-semibold">100% Artist Keep:</strong> Zero publisher backend fees; keep all mechanical &amp; streaming earnings.
+              </p>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#61DF84] text-[18px] mt-0.5 shrink-0">check_circle</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong class="text-on-surface font-semibold">500,000 Streams:</strong> Commercial monetization cap across Spotify, Apple Music, Tidal, &amp; Amazon.
+              </p>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#61DF84] text-[18px] mt-0.5 shrink-0">check_circle</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong class="text-on-surface font-semibold">Music Video Sync:</strong> 1 fully monetized YouTube &amp; social video release clearance.
+              </p>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#61DF84] text-[18px] mt-0.5 shrink-0">check_circle</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong class="text-on-surface font-semibold">Performance Rights:</strong> Worldwide sync broadcasting, radio rotation, and live festival performances.
+              </p>
+</div>
+</div>
+<!-- License Terms Agreement Checkbox -->
+<label class="flex items-start gap-space-sm pt-space-sm cursor-pointer select-none group">
+<input checked="" class="mt-1 w-4 h-4 rounded bg-surface-container text-primary-container accent-primary-container cursor-pointer" id="agree-terms" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors leading-snug">
+              I agree to the BeatVault Commercial Lease Terms and understand stems and signed PDF licenses are authorized immediately upon checkout.
+            </span>
+</label>
+<!-- Primary Order Action Button with Luminous Aura -->
+<div class="pt-space-xs">
+<button class="w-full h-14 bg-primary-container hover:brightness-110 active:scale-[0.98] text-on-primary-fixed rounded-lg font-title-lg text-body-md font-bold flex items-center justify-center gap-space-sm shadow-[0_0_24px_rgba(0,212,240,0.4)] transition-all cursor-pointer" id="pay-submit-btn" type="button">
+<span>Pay $59.19 &amp; Unlock Stems Instantly</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+<!-- Security & Guarantee Subtext -->
+<div class="text-center pt-space-xs">
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center justify-center gap-1.5 flex-wrap">
+<span class="flex items-center gap-1 text-[#61DF84]">
+<span class="material-symbols-outlined text-[16px]">verified_user</span> 256-Bit SSL
+              </span>
+<span>•</span>
+<span>Instant Download Access</span>
+<span>•</span>
+<span>14-Day Stem Re-bounce Guarantee</span>
+</p>
+</div>
+<!-- Security Certification Badges Row -->
+<div class="flex items-center justify-center gap-space-md pt-space-xs opacity-75 grayscale hover:grayscale-0 transition-all">
+<span class="font-label-numeric text-label-sm uppercase tracking-wider text-on-surface-variant font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">shield</span> STRIPE SECURE
+            </span>
+<span class="font-label-numeric text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">PCI-DSS L1</span>
+<span class="font-label-numeric text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">USDC WEB3</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Technical Trust Signal Matrix -->
+<div class="mt-space-xl pt-space-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg">
+<div class="flex items-center gap-space-md p-space-md rounded-lg bg-surface-container-low shadow-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">graphic_eq</span>
+<div>
+<h4 class="font-title-lg text-body-md text-on-surface font-semibold">24-Bit / 48kHz Master</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Studio-grade uncompressed audio files</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md p-space-md rounded-lg bg-surface-container-low shadow-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">speed</span>
+<div>
+<h4 class="font-title-lg text-body-md text-on-surface font-semibold">Instant Stems Staging</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">High-speed S3 direct delivery</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md p-space-md rounded-lg bg-surface-container-low shadow-sm">
+<span class="material-symbols-outlined text-[#61DF84] text-[28px]">verified</span>
+<div>
+<h4 class="font-title-lg text-body-md text-on-surface font-semibold">100% Royalty Free</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Zero backend claims on streaming</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md p-space-md rounded-lg bg-surface-container-low shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[28px]">support_agent</span>
+<div>
+<h4 class="font-title-lg text-body-md text-on-surface font-semibold">24/7 Producer Support</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Direct audio engineer contact line</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive State Handlers Script -->
+<script>
+    (function initCheckoutInteractions() {
+      const tabs = document.querySelectorAll('#payment-method-group button');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            t.classList.remove('bg-surface-container-high', 'shadow-[0_0_16px_rgba(0,212,240,0.25)]');
+            t.classList.add('bg-surface-container');
+            const dot = t.querySelector('span.rounded-full');
+            if (dot) dot.classList.replace('bg-primary-container', 'bg-transparent');
+          });
+          tab.classList.add('bg-surface-container-high', 'shadow-[0_0_16px_rgba(0,212,240,0.25)]');
+          tab.classList.remove('bg-surface-container');
+          const activeDot = tab.querySelector('span.rounded-full');
+          if (activeDot) {
+            activeDot.classList.replace('bg-transparent', 'bg-primary-container');
+            activeDot.classList.add('shadow-[0_0_6px_#00d4f0]');
+          }
+        });
+      });
+
+      const payBtn = document.getElementById('pay-submit-btn');
+      const agreeCheck = document.getElementById('agree-terms');
+      if (payBtn && agreeCheck) {
+        payBtn.addEventListener('click', () => {
+          if (!agreeCheck.checked) {
+            agreeCheck.focus();
+            agreeCheck.parentElement.classList.add('ring-1', 'ring-error');
+            setTimeout(() => agreeCheck.parentElement.classList.remove('ring-1', 'ring-error'), 1800);
+            return;
+          }
+          payBtn.disabled = true;
+          payBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">sync</span><span>Encrypting & Generating Stems...</span>';
+          setTimeout(() => {
+            payBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check</span><span>Stems Ready! Redirecting...</span>';
+            payBtn.classList.replace('bg-primary-container', 'bg-[#61DF84]');
+            payBtn.classList.replace('text-on-primary-fixed', 'text-surface-container-lowest');
+          }, 1400);
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="w-full px-gutter py-space-xl"><div class="grid grid-cols-1 md:grid-cols-3 gap-space-xl mb-space-xl"><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Catalog</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="beats" href="#">Trap Beats</a></li><li><a class="hover:text-primary transition-colors" data-path="beats" href="#">R&amp;B Instrumentals</a></li><li><a class="hover:text-primary transition-colors" data-path="beats" href="#">Drill Audio Kits</a></li></ul></div><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Services</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="services" href="#">Mixing &amp; Stems</a></li><li><a class="hover:text-primary transition-colors" data-path="services" href="#">Analog Mastering</a></li><li><a class="hover:text-primary transition-colors" data-path="services" href="#">Custom Beat Production</a></li></ul></div><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Support</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" href="#">Licensing Guide &amp; Rights</a></li><li><a class="hover:text-primary transition-colors" href="#">Studio FAQ</a></li><li><a class="hover:text-primary transition-colors" href="#">Contact Engineering</a></li></ul></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-sm text-body-sm"><p>© 2026 BeatVault Studio, 450 Soundway Ave, Los Angeles, CA</p><div class="flex items-center gap-space-md"><span class="text-primary flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px]">graphic_eq</span>24-Bit / 48kHz Master Grade</span></div></div></div></footer>
+
+</body></html>

@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Mix audition &amp; revisions · BeatVault Demo</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Outfit:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link rel="stylesheet" href="css/mix-revisions.css"/><meta name="description" content="BeatVault — showcase demo of a beats, stems and mixing-services store UI. Concept project by Damian Lonare. No real transactions."/>
+<style id="demo-chrome">
+:root{--dmo-h:40px}
+body{padding-top:var(--dmo-h)!important}
+body>header.fixed{top:var(--dmo-h)!important}
+#dmo-bar{position:fixed;top:0;left:0;right:0;height:var(--dmo-h);z-index:2147483000;display:flex;align-items:center;gap:12px;padding:0 16px;
+  background:linear-gradient(90deg,#1b1340,#0e2a33);color:#e3e2e2;font:500 13px/1 Geist,system-ui,sans-serif;border-bottom:1px solid rgba(140,235,255,.25)}
+#dmo-bar .dmo-pill{flex:none;background:#00d4f0;color:#001f25;font-weight:700;font-size:11px;letter-spacing:.08em;padding:5px 8px;border-radius:999px}
+#dmo-bar .dmo-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#bac9cd}
+#dmo-bar .dmo-txt b{color:#e3e2e2;font-weight:600}
+#dmo-bar button,#dmo-bar .dmo-link{flex:none;background:rgba(255,255,255,.08);color:#e3e2e2;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer;text-decoration:none}
+#dmo-bar button:hover,#dmo-bar .dmo-link:hover{background:rgba(140,235,255,.16)}
+#dmo-menu{position:fixed;top:calc(var(--dmo-h) + 6px);right:12px;z-index:2147483001;width:280px;max-height:calc(100vh - 70px);overflow:auto;display:none;
+  background:#1a1c1c;border:1px solid #3c494c;border-radius:12px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.6);font:14px/1.3 Geist,system-ui,sans-serif}
+#dmo-menu.open{display:block}
+#dmo-menu .dmo-grp{color:#8cebff;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:10px 10px 4px}
+#dmo-menu a{display:block;color:#e3e2e2;text-decoration:none;padding:8px 10px;border-radius:8px}
+#dmo-menu a:hover{background:#292a2a}
+#dmo-menu a.dmo-cur{background:rgba(0,212,240,.14);color:#8cebff}
+#dmo-toasts{position:fixed;right:16px;bottom:16px;z-index:2147483002;display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:none}
+.dmo-toast{pointer-events:auto;max-width:360px;background:#1f2020;color:#e3e2e2;border:1px solid rgba(140,235,255,.3);border-radius:12px;padding:14px 16px;
+  box-shadow:0 14px 40px rgba(0,0,0,.55);font:14px/1.45 Geist,system-ui,sans-serif;display:flex;gap:12px;align-items:flex-start;
+  opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s}
+.dmo-toast.show{opacity:1;transform:none}
+.dmo-toast .dmo-ico{flex:none;width:28px;height:28px;border-radius:50%;background:#00d4f0;color:#001f25;display:flex;align-items:center;justify-content:center;font-weight:800}
+.dmo-toast strong{display:block;margin-bottom:2px}
+.dmo-toast .dmo-x{flex:none;background:none;border:0;color:#859397;font-size:18px;line-height:1;cursor:pointer;padding:0 2px}
+.dmo-ro{opacity:.75;cursor:not-allowed}
+@media (max-width:640px){#dmo-bar .dmo-hide-sm{display:none}#dmo-bar .dmo-txt{font-size:12px}}
+</style>
+<script>
+/* Fallback artwork when a Stitch-hosted image can't load (they may expire). */
+(function(){
+  var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23062a33'/><stop offset='.55' stop-color='%231a1c1c'/><stop offset='1' stop-color='%23211547'/></linearGradient></defs><rect width='400' height='400' fill='url(%23g)'/><g fill='none' stroke='%2300d4f0' stroke-width='6' stroke-linecap='round' opacity='.55'><path d='M120 200v0M150 175v50M180 150v100M210 185v30M240 140v120M270 170v60M300 195v10'/></g></svg>";
+  var FALLBACK="data:image/svg+xml,"+svg.replace(/</g,'%3C').replace(/>/g,'%3E');
+  document.addEventListener('error',function(e){
+    var t=e.target;
+    if(t&&t.tagName==='IMG'&&t.src!==FALLBACK){t.src=FALLBACK;t.style.objectFit='cover';}
+  },true);
+})();
+</script>
+</head><body class="bg-background font-body-md text-on-surface antialiased min-h-screen selection:bg-primary-container selection:text-on-primary-fixed"><div id="dmo-bar" role="region" aria-label="Demo notice">
+  <span class="dmo-pill">DEMO</span>
+  <span class="dmo-txt"><b>Showcase version</b><span class="dmo-hide-sm"> · Concept UI for a beats, stems &amp; mixing store. No real purchases, payments or accounts.</span></span>
+  <button type="button" id="dmo-menu-btn" aria-expanded="false" aria-controls="dmo-menu">All screens ▾</button>
+  <a class="dmo-link dmo-hide-sm" href="https://damianlonare.com" target="_blank" rel="noopener">By Damian Lonare ↗</a>
+</div>
+<nav id="dmo-menu" aria-label="All demo screens"><div class="dmo-grp">Storefront</div><a href="index.html">Home</a><a href="beats.html">Beats catalog</a><a href="beat.html">Beat details &amp; licenses</a><a href="packs.html">Sample packs</a><a href="services.html">Services</a><a href="checkout.html">Checkout</a><a href="order-confirmation.html">Order confirmation &amp; stems</a><div class="dmo-grp">Client area</div><a href="purchases.html">Purchases &amp; license vault</a><a href="mixing-intake.html">Mixing intake &amp; stem upload</a><a href="mixing-queue.html">Mixing session queue</a><a href="custom-beat.html">Custom beat commission</a><a href="mix-revisions.html" class="dmo-cur">Mix audition &amp; revisions</a><a href="approve-delivery.html">Approve final delivery</a><a href="approve-delivery-v2.html">Approve final delivery (v2)</a><div class="dmo-grp">Studio admin</div><a href="upload-release.html">Upload release</a><a href="catalog-moderation.html">Catalog moderation &amp; rights</a><a href="studio-ops.html">Studio operations &amp; escrow</a><a href="invoices.html">Invoices &amp; fiscal vault</a></nav>
+<div id="dmo-toasts" aria-live="polite"></div>
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-20 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm group" data-path="home" href="index.html"><img alt="BeatVault Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA8TfPieyQb5GTyj5egHpmWT6b9oLAl2Yl78Q9z6TZyWxzhj_t2OmGwuVMXkPS0a-WJghVnVZTWimsSk0UmRjj0sFLIJRWJy9mZQUWkJZ-IUgugSfRMjcAWQCUdN6gl_2265lNxKIh4TkVLddkxlcht6bNd0NH6lB_bMP2hJ1M0YiAf8A-HmgwkVWrwEh8e-hScES4B9zvVolejXaTLZu7LhPy1ARGJuyFcfKrpKGWF"/><span class="font-title-lg text-title-lg tracking-tight text-on-surface group-hover:text-primary transition-colors">BeatVault</span></a><nav class="hidden md:flex items-center gap-space-sm pl-space-md" data-active-classes="bg-surface-container-high text-primary font-bold rounded-lg shadow-[0_0_12px_rgba(0,212,240,0.15)]"><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="home" href="index.html">Home</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="beats" href="beats.html">Beats</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="packs" href="packs.html">Packs</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="services" href="services.html">Services</a></nav></div><div class="flex items-center gap-space-md"><a class="hidden sm:inline-flex items-center px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="login" href="purchases.html">Sign in</a><a class="inline-flex items-center justify-center px-space-lg py-space-sm bg-primary-container text-on-primary-fixed font-title-lg text-body-md rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-98 transition-all" data-path="beats" href="beats.html">Browse Catalog</a><button aria-label="View Cart" class="relative p-space-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" type="button"><span class="material-symbols-outlined">shopping_bag</span><span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-primary-container text-on-primary-fixed font-label-sm text-label-sm flex items-center justify-center font-bold">3</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Audio Project Hub & Telemetry Bar -->
+<section class="w-full bg-surface-container-lowest px-gutter py-space-md shadow-md">
+<div class="max-w-[1600px] mx-auto flex flex-col gap-space-md">
+<!-- Breadcrumb & Telemetry Chip Row -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<nav aria-label="Breadcrumbs" class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Services</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Custom Mixing &amp; Mastering</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-medium">Order #MIX-40982</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-medium">Mix Pass 01 Audition</span>
+</nav>
+<div class="flex items-center gap-space-xs font-body-sm text-body-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-medium">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+            MIX PASS 01 AUDITION · REVISION 1 OF 2 AVAILABLE
+          </span>
+<span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+            Client ID: #KW-902
+          </span>
+</div>
+</div>
+<!-- Main Project Header Strip -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pt-space-xs">
+<div class="flex items-start sm:items-center gap-space-md">
+<div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shadow-lg shrink-0">
+<img class="w-full h-full object-cover" data-alt="High-end vinyl record sleeve cover art with moody neon teal lighting, blurred urban skyline at night, cinematic studio photography representing After Midnight single release" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr9WK6taSpvt2pLNMN76kCtET_lsYvQ9V41unbCsKz5rclhzJdHlkfy64eakWWZpsydOGeqEUrbR_Adk9AsHutiLpY0BwgNSTp05MyZ_tmf5W55Y9CaraJyjGgeBnqlU4RXLKXl_jR27Weh7Z_RtfxrXFLjqXO3kQ3yQLbbv6QiCmOUKGyV1ajVYIxfygD3-Yvd4_DJgWa-Tg-xiar2lPTYqAKf6R6n5CgWDfF2DA"/>
+<div class="absolute bottom-1 right-1 px-1.5 py-0.5 bg-surface-container-lowest/90 rounded text-[9px] font-label-numeric text-primary font-bold">
+              24b/48k
+            </div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs flex-wrap">
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">After Midnight ft. Elena</h1>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-semibold tracking-wide">
+                v1.0 Analog Summing
+              </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2 mt-0.5">
+<span>Client: <strong class="text-on-surface font-medium">K-Wave Records</strong></span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant/40"></span>
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                Lead Engineer: <strong class="text-on-surface font-medium">Marcus Vance (Studio A)</strong>
+</span>
+</p>
+</div>
+</div>
+<!-- Header Actions -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<a class="inline-flex items-center gap-1.5 px-space-md py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-container text-on-surface font-body-md text-body-md transition-all shadow-sm" download="" href="#">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download Master WAV</span>
+</a>
+<button class="inline-flex items-center gap-1.5 px-space-md py-2.5 rounded-lg bg-transparent hover:bg-surface-container-high text-primary font-title-lg text-body-md shadow-sm transition-all" id="open-revision-modal">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+<span>Request Revision (1 of 2)</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-space-lg py-2.5 rounded-lg bg-primary-container text-on-primary-fixed font-title-lg text-body-md shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-95 transition-all" id="btn-approve-master">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Approve Mix &amp; Master</span>
+</button>
+</div>
+</div>
+<!-- Live Hardware Telemetry Banner -->
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-space-xs pt-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col">
+<span class="text-on-surface-variant/70 font-label-sm text-label-sm uppercase tracking-wider">Integrated Loudness</span>
+<span class="font-label-numeric text-on-surface text-body-md font-semibold text-primary">-14.2 LUFS</span>
+<span class="text-[11px] text-on-surface-variant/70">Spotify/Apple Standard</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col">
+<span class="text-on-surface-variant/70 font-label-sm text-label-sm uppercase tracking-wider">True Peak Max</span>
+<span class="font-label-numeric text-on-surface text-body-md font-semibold">-1.0 dBTP</span>
+<span class="text-[11px] text-primary">Inter-sample Safe</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col">
+<span class="text-on-surface-variant/70 font-label-sm text-label-sm uppercase tracking-wider">Dynamic Range</span>
+<span class="font-label-numeric text-on-surface text-body-md font-semibold">8.4 LU (PLR)</span>
+<span class="text-[11px] text-on-surface-variant/70">Club + Radio Optimized</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col">
+<span class="text-on-surface-variant/70 font-label-sm text-label-sm uppercase tracking-wider">Analog Tape Bus</span>
+<span class="font-label-numeric text-on-surface text-body-md font-semibold">Studer A800</span>
+<span class="text-[11px] text-on-surface-variant/70">15 IPS / 1/2" 2-Track</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col">
+<span class="text-on-surface-variant/70 font-label-sm text-label-sm uppercase tracking-wider">Stereo Correlation</span>
+<span class="font-label-numeric text-primary text-body-md font-semibold">+0.92</span>
+<span class="text-[11px] text-on-surface-variant/70">Phase Coherent</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col">
+<span class="text-on-surface-variant/70 font-label-sm text-label-sm uppercase tracking-wider">Turnaround SLA</span>
+<span class="font-label-numeric text-on-surface text-body-md font-semibold">Delivered Ahead</span>
+<span class="text-[11px] text-primary">12h Ahead of Target</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Master Waveform & A/B Comparison Deck -->
+<section class="w-full px-gutter pt-space-lg">
+<div class="max-w-[1600px] mx-auto bg-surface-container-low rounded-xl p-space-md sm:p-space-lg shadow-xl relative overflow-hidden">
+<!-- Glow ambient backdrops -->
+<div class="absolute -top-24 -left-24 w-72 h-72 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -right-24 w-72 h-72 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Player Controls Header & A/B Switcher -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md pb-space-md relative z-10">
+<!-- Audio Stream Selectors (A/B) -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mr-1">Audition Stream</span>
+<div class="inline-flex p-1 rounded-lg bg-surface-container">
+<button class="flex items-center gap-2 px-space-md py-1.5 rounded bg-primary-container text-on-primary-fixed font-title-lg text-body-sm shadow-[0_0_12px_rgba(0,212,240,0.35)] transition-all" id="stream-a">
+<span class="w-2 h-2 rounded-full bg-surface-container-lowest animate-pulse"></span>
+<span class="font-bold">[A] Mix Pass 1.0 (Analog Master)</span>
+</button>
+<button class="flex items-center gap-2 px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface font-title-lg text-body-sm transition-all" id="stream-b">
+<span>[B] Client Rough Mix Reference</span>
+</button>
+</div>
+<!-- LUFS Level Matching Feature -->
+<div class="flex items-center gap-2 ml-2 pl-3 bg-surface-container/50 px-3 py-1.5 rounded-lg">
+<input checked="" class="accent-primary-container w-4 h-4 cursor-pointer rounded" id="lufs-match" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface cursor-pointer select-none" for="lufs-match">
+              Auto Loudness Match (<span class="text-primary font-medium">LUFS Leveling</span>)
+            </label>
+</div>
+</div>
+<!-- Quick Monitor Tools -->
+<div class="flex items-center gap-space-xs font-body-sm text-body-sm">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant text-[13px] font-medium transition-colors" id="btn-mono" title="Test mono audio sum compatibility">
+            Mono Sum
+          </button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary text-[13px] font-medium transition-colors flex items-center gap-1" id="btn-loop" title="Loop marker section">
+<span class="material-symbols-outlined text-[16px]">repeat</span>
+            Loop [00:38 - 01:25]
+          </button>
+<div class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">speed</span>
+<span class="text-[13px] font-label-numeric font-semibold">134.0 BPM · D Min</span>
+</div>
+</div>
+</div>
+<!-- Dynamic High-Resolution Waveform Visualization -->
+<div class="relative w-full py-space-sm z-10">
+<!-- Timestamp Markers Row -->
+<div class="relative h-6 w-full mb-1">
+<!-- Marker 1: 00:38 Vocal De-ess -->
+<button class="group absolute left-[18.8%] -translate-x-1/2 flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container hover:bg-surface-bright text-on-surface shadow transition-all cursor-pointer z-20" data-seek="38">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="text-[11px] font-medium font-body-sm">00:38 Vocal De-Ess</span>
+</button>
+<!-- Marker 2: 01:14 808 Sub Saturation (Active Comment) -->
+<button class="group absolute left-[36.6%] -translate-x-1/2 flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-fixed shadow-[0_0_12px_rgba(0,212,240,0.4)] transition-all cursor-pointer z-20" data-seek="74">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest animate-ping"></span>
+<span class="text-[11px] font-bold font-title-lg">01:14 808 Low-End [Review]</span>
+</button>
+<!-- Marker 3: 02:05 Bridge Reverb -->
+<button class="group absolute left-[61.8%] -translate-x-1/2 flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container hover:bg-surface-bright text-on-surface shadow transition-all cursor-pointer z-20" data-seek="125">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+<span class="text-[11px] font-medium font-body-sm">02:05 Bridge Space</span>
+</button>
+<!-- Marker 4: 02:48 Outro Fade -->
+<button class="group absolute left-[83.1%] -translate-x-1/2 hidden sm:flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container hover:bg-surface-bright text-on-surface shadow transition-all cursor-pointer z-20" data-seek="168">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span class="text-[11px] font-medium font-body-sm">02:48 Tape Saturation</span>
+</button>
+</div>
+<!-- Waveform Surface Container -->
+<div class="relative w-full h-32 sm:h-36 bg-surface-container-lowest rounded-lg cursor-pointer flex items-center overflow-hidden px-2 select-none group" id="waveform-container">
+<!-- Ambient Glow for Played Portion -->
+<div class="absolute left-0 top-0 bottom-0 w-[36.6%] bg-gradient-to-r from-primary-container/10 via-primary-container/15 to-primary-container/25 pointer-events-none"></div>
+<!-- Micro Grid Lines -->
+<div class="absolute inset-0 grid grid-cols-12 pointer-events-none opacity-10">
+<div class="bg-outline-variant/30 h-full w-[1px]"></div>
+<div class="bg-outline-variant/30 h-full w-[1px]"></div>
+<div class="bg-outline-variant/30 h-full w-[1px]"></div>
+<div class="bg-outline-variant/30 h-full w-[1px]"></div>
+<div class="bg-outline-variant/30 h-full w-[1px]"></div>
+<div class="bg-outline-variant/30 h-full w-[1px]"></div>
+<div class="bg-outline-variant/30 h-full w-[1px]"></div>
+<div class="bg-outline-variant/30 h-full w-[1px]"></div>
+<div class="bg-outline-variant/30 h-full w-[1px]"></div>
+<div class="bg-outline-variant/30 h-full w-[1px]"></div>
+<div class="bg-outline-variant/30 h-full w-[1px]"></div>
+<div class="bg-outline-variant/30 h-full w-[1px]"></div>
+</div>
+<!-- Vertical Amplitude Bars (Procedural Dense SVG Waveform) -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 120" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="wavePlayed" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#8cebff"></stop>
+<stop offset="50%" stop-color="#00d4f0"></stop>
+<stop offset="100%" stop-color="#004e5a"></stop>
+</lineargradient>
+<lineargradient id="waveUnplayed" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#343535"></stop>
+<stop offset="50%" stop-color="#1f2020"></stop>
+<stop offset="100%" stop-color="#121414"></stop>
+</lineargradient>
+<clippath id="playedClip">
+<rect height="120" width="366" x="0" y="0"></rect>
+</clippath>
+</defs>
+<!-- Unplayed Background Bars -->
+<g fill="url(#waveUnplayed)">
+<!-- Repeated procedural audio amplitude bars -->
+<path d="M4 60v-8m0 8v8M10 60v-14m0 14v14M16 60v-22m0 22v22M22 60v-30m0 30v30M28 60v-26m0 26v26M34 60v-40m0 40v40M40 60v-34m0 34v34M46 60v-18m0 18v18M52 60v-24m0 24v24M58 60v-38m0 38v38M64 60v-44m0 44v44M70 60v-50m0 50v50M76 60v-32m0 32v32M82 60v-28m0 28v28M88 60v-42m0 42v42M94 60v-36m0 36v36M100 60v-48m0 48v48M106 60v-30m0 30v30M112 60v-36m0 36v36M118 60v-44m0 44v44M124 60v-52m0 52v52M130 60v-40m0 40v40M136 60v-26m0 26v26M142 60v-34m0 34v34M148 60v-48m0 48v48M154 60v-38m0 38v38M160 60v-22m0 22v22M166 60v-42m0 42v42M172 60v-54m0 54v54M178 60v-46m0 46v46M184 60v-32m0 32v32M190 60v-28m0 28v28M196 60v-40m0 40v40M202 60v-50m0 50v50M208 60v-55m0 55v55M214 60v-44m0 44v44M220 60v-36m0 36v36M226 60v-24m0 24v24M232 60v-42m0 42v42M238 60v-50m0 50v50M244 60v-46m0 46v46M250 60v-38m0 38v38M256 60v-30m0 30v30M262 60v-44m0 44v44M268 60v-52m0 52v52M274 60v-56m0 56v56M280 60v-42m0 42v42M286 60v-32m0 32v32M292 60v-46m0 46v46M298 60v-50m0 50v50M304 60v-48m0 48v48M310 60v-36m0 36v36M316 60v-28m0 28v28M322 60v-42m0 42v42M328 60v-54m0 54v54M334 60v-58m0 58v58M340 60v-52m0 52v52M346 60v-44m0 44v44M352 60v-48m0 48v48M358 60v-54m0 54v54M364 60v-56m0 56v56M370 60v-48m0 48v48M376 60v-38m0 38v38M382 60v-44m0 44v44M388 60v-50m0 50v50M394 60v-52m0 52v52M400 60v-46m0 46v46M406 60v-36m0 36v36M412 60v-42m0 42v42M418 60v-52m0 52v52M424 60v-56m0 56v56M430 60v-50m0 50v50M436 60v-42m0 42v42M442 60v-34m0 34v34M448 60v-46m0 46v46M454 60v-54m0 54v54M460 60v-48m0 48v48M466 60v-38m0 38v38M472 60v-28m0 28v28M478 60v-40m0 40v40M484 60v-50m0 50v50M490 60v-55m0 55v55M496 60v-48m0 48v48M502 60v-38m0 38v38M508 60v-32m0 32v32M514 60v-44m0 44v44M520 60v-52m0 52v52M526 60v-46m0 46v46M532 60v-36m0 36v36M538 60v-28m0 28v28M544 60v-40m0 40v40M550 60v-48m0 48v48M556 60v-54m0 54v54M562 60v-58m0 58v58M568 60v-46m0 46v46M574 60v-34m0 34v34M580 60v-42m0 42v42M586 60v-52m0 52v52M592 60v-56m0 56v56M598 60v-48m0 48v48M604 60v-38m0 38v38M610 60v-26m0 26v26M616 60v-34m0 34v34M622 60v-46m0 46v46M628 60v-52m0 52v52M634 60v-56m0 56v56M640 60v-48m0 48v48M646 60v-36m0 36v36M652 60v-28m0 28v28M658 60v-42m0 42v42M664 60v-54m0 54v54M670 60v-50m0 50v50M676 60v-42m0 42v42M682 60v-32m0 32v32M688 60v-44m0 44v44M694 60v-52m0 52v52M700 60v-46m0 46v46M706 60v-34m0 34v34M712 60v-26m0 26v26M718 60v-38m0 38v38M724 60v-48m0 48v48M730 60v-54m0 54v54M736 60v-56m0 56v56M742 60v-46m0 46v46M748 60v-36m0 36v36M754 60v-28m0 28v28M760 60v-40m0 40v40M766 60v-50m0 50v50M772 60v-46m0 46v46M778 60v-38m0 38v38M784 60v-28m0 28v28M790 60v-34m0 34v34M796 60v-44m0 44v44M802 60v-52m0 52v52M808 60v-56m0 56v56M814 60v-48m0 48v48M820 60v-36m0 36v36M826 60v-26m0 26v26M832 60v-38m0 38v38M838 60v-48m0 48v48M844 60v-54m0 54v54M850 60v-50m0 50v50M856 60v-42m0 42v42M862 60v-32m0 32v32M868 60v-44m0 44v44M874 60v-52m0 52v52M880 60v-46m0 46v46M886 60v-34m0 34v34M892 60v-24m0 24v24M898 60v-38m0 38v38M904 60v-46m0 46v46M910 60v-52m0 52v52M916 60v-46m0 46v46M922 60v-34m0 34v34M928 60v-24m0 24v24M934 60v-36m0 36v36M940 60v-44m0 44v44M946 60v-40m0 40v40M952 60v-30m0 30v30M958 60v-20m0 20v20M964 60v-26m0 26v26M970 60v-32m0 32v32M976 60v-24m0 24v24M982 60v-16m0 16v16M988 60v-10m0 10v10M994 60v-6m0 6v6" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+</g>
+<!-- Active / Played Portion Clip -->
+<g clip-path="url(#playedClip)" fill="url(#wavePlayed)">
+<path d="M4 60v-8m0 8v8M10 60v-14m0 14v14M16 60v-22m0 22v22M22 60v-30m0 30v30M28 60v-26m0 26v26M34 60v-40m0 40v40M40 60v-34m0 34v34M46 60v-18m0 18v18M52 60v-24m0 24v24M58 60v-38m0 38v38M64 60v-44m0 44v44M70 60v-50m0 50v50M76 60v-32m0 32v32M82 60v-28m0 28v28M88 60v-42m0 42v42M94 60v-36m0 36v36M100 60v-48m0 48v48M106 60v-30m0 30v30M112 60v-36m0 36v36M118 60v-44m0 44v44M124 60v-52m0 52v52M130 60v-40m0 40v40M136 60v-26m0 26v26M142 60v-34m0 34v34M148 60v-48m0 48v48M154 60v-38m0 38v38M160 60v-22m0 22v22M166 60v-42m0 42v42M172 60v-54m0 54v54M178 60v-46m0 46v46M184 60v-32m0 32v32M190 60v-28m0 28v28M196 60v-40m0 40v40M202 60v-50m0 50v50M208 60v-55m0 55v55M214 60v-44m0 44v44M220 60v-36m0 36v36M226 60v-24m0 24v24M232 60v-42m0 42v42M238 60v-50m0 50v50M244 60v-46m0 46v46M250 60v-38m0 38v38M256 60v-30m0 30v30M262 60v-44m0 44v44M268 60v-52m0 52v52M274 60v-56m0 56v56M280 60v-42m0 42v42M286 60v-32m0 32v32M292 60v-46m0 46v46M298 60v-50m0 50v50M304 60v-48m0 48v48M310 60v-36m0 36v36M316 60v-28m0 28v28M322 60v-42m0 42v42M328 60v-54m0 54v54M334 60v-58m0 58v58M340 60v-52m0 52v52M346 60v-44m0 44v44M352 60v-48m0 48v48M358 60v-54m0 54v54M364 60v-56m0 56v56M370 60v-48m0 48v48M376 60v-38m0 38v38M382 60v-44m0 44v44M388 60v-50m0 50v50M394 60v-52m0 52v52M400 60v-46m0 46v46M406 60v-36m0 36v36M412 60v-42m0 42v42M418 60v-52m0 52v52M424 60v-56m0 56v56M430 60v-50m0 50v50M436 60v-42m0 42v42M442 60v-34m0 34v34M448 60v-46m0 46v46M454 60v-54m0 54v54M460 60v-48m0 48v48M466 60v-38m0 38v38M472 60v-28m0 28v28M478 60v-40m0 40v40M484 60v-50m0 50v50M490 60v-55m0 55v55M496 60v-48m0 48v48M502 60v-38m0 38v38M508 60v-32m0 32v32M514 60v-44m0 44v44M520 60v-52m0 52v52M526 60v-46m0 46v46M532 60v-36m0 36v36M538 60v-28m0 28v28M544 60v-40m0 40v40M550 60v-48m0 48v48M556 60v-54m0 54v54M562 60v-58m0 58v58M568 60v-46m0 46v46M574 60v-34m0 34v34M580 60v-42m0 42v42M586 60v-52m0 52v52M592 60v-56m0 56v56M598 60v-48m0 48v48M604 60v-38m0 38v38M610 60v-26m0 26v26M616 60v-34m0 34v34M622 60v-46m0 46v46M628 60v-52m0 52v52M634 60v-56m0 56v56M640 60v-48m0 48v48M646 60v-36m0 36v36M652 60v-28m0 28v28M658 60v-42m0 42v42M664 60v-54m0 54v54M670 60v-50m0 50v50M676 60v-42m0 42v42M682 60v-32m0 32v32M688 60v-44m0 44v44M694 60v-52m0 52v52M700 60v-46m0 46v46M706 60v-34m0 34v34M712 60v-26m0 26v26M718 60v-38m0 38v38M724 60v-48m0 48v48M730 60v-54m0 54v54M736 60v-56m0 56v56M742 60v-46m0 46v46M748 60v-36m0 36v36M754 60v-28m0 28v28M760 60v-40m0 40v40M766 60v-50m0 50v50M772 60v-46m0 46v46M778 60v-38m0 38v38M784 60v-28m0 28v28M790 60v-34m0 34v34M796 60v-44m0 44v44M802 60v-52m0 52v52M808 60v-56m0 56v56M814 60v-48m0 48v48M820 60v-36m0 36v36M826 60v-26m0 26v26M832 60v-38m0 38v38M838 60v-48m0 48v48M844 60v-54m0 54v54M850 60v-50m0 50v50M856 60v-42m0 42v42M862 60v-32m0 32v32M868 60v-44m0 44v44M874 60v-52m0 52v52M880 60v-46m0 46v46M886 60v-34m0 34v34M892 60v-24m0 24v24M898 60v-38m0 38v38M904 60v-46m0 46v46M910 60v-52m0 52v52M916 60v-46m0 46v46M922 60v-34m0 34v34M928 60v-24m0 24v24M934 60v-36m0 36v36M940 60v-44m0 44v44M946 60v-40m0 40v40M952 60v-30m0 30v30M958 60v-20m0 20v20M964 60v-26m0 26v26M970 60v-32m0 32v32M976 60v-24m0 24v24M982 60v-16m0 16v16M988 60v-10m0 10v10M994 60v-6m0 6v6" stroke="#00d4f0" stroke-linecap="round" stroke-width="3"></path>
+</g>
+</svg>
+<!-- Current Playhead Scrubber at 01:14 (36.6%) -->
+<div class="absolute top-0 bottom-0 left-[36.6%] w-[2px] bg-primary-container shadow-[0_0_12px_#00d4f0] z-20 pointer-events-none" id="playhead">
+<div class="absolute -top-1.5 -translate-x-1/2 w-3.5 h-3.5 bg-primary-container rounded-full shadow-[0_0_8px_#00d4f0]"></div>
+<div class="absolute top-4 left-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 font-label-numeric text-[10px] text-primary whitespace-nowrap">
+              01:14.20
+            </div>
+</div>
+</div>
+</div>
+<!-- Transport Controls & Audio Metrics Dock -->
+<div class="flex flex-col lg:flex-row items-center justify-between gap-space-md pt-space-sm relative z-10">
+<!-- Transport Buttons & Clock -->
+<div class="flex items-center gap-space-md w-full lg:w-auto justify-between sm:justify-start">
+<div class="flex items-center gap-space-xs">
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Previous Marker">
+<span class="material-symbols-outlined text-[20px]">skip_previous</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Rewind 10 Seconds">
+<span class="material-symbols-outlined text-[20px]">replay_10</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-primary-container text-on-primary-fixed flex items-center justify-center shadow-[0_0_20px_rgba(0,212,240,0.4)] hover:brightness-110 active:scale-95 transition-all" id="master-play-trigger" title="Play / Pause">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Forward 10 Seconds">
+<span class="material-symbols-outlined text-[20px]">forward_10</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Next Marker">
+<span class="material-symbols-outlined text-[20px]">skip_next</span>
+</button>
+</div>
+<div class="flex items-baseline gap-1 font-label-numeric">
+<span class="text-headline-sm font-headline-sm text-primary font-bold">01:14</span>
+<span class="text-body-md text-on-surface-variant font-medium">/ 03:22</span>
+</div>
+</div>
+<!-- Real-Time Hardware VU Meters & Goniometer Preview -->
+<div class="flex items-center gap-space-md w-full lg:w-auto justify-end overflow-x-auto pb-1">
+<!-- Stereo Peak Meter -->
+<div class="flex flex-col gap-1 w-44">
+<div class="flex justify-between items-center font-label-sm text-[10px] text-on-surface-variant">
+<span>OUTPUT BUS L/R</span>
+<span class="text-primary font-label-numeric">-3.2 dBFS</span>
+</div>
+<!-- Left Channel Meter -->
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-primary-container w-[78%] transition-all duration-75"></div>
+<div class="h-full bg-tertiary-container w-[10%] opacity-80"></div>
+</div>
+<!-- Right Channel Meter -->
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-primary-container w-[74%] transition-all duration-75"></div>
+<div class="h-full bg-tertiary-container w-[12%] opacity-80"></div>
+</div>
+</div>
+<!-- Phase Goniometer Widget -->
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container px-3">
+<div class="w-7 h-7 rounded-full bg-surface-container-lowest flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/10"></div>
+<!-- Phase scope vector representation -->
+<svg class="w-5 h-5 text-primary" fill="none" viewbox="0 0 24 24">
+<ellipse cx="12" cy="12" rx="3.5" ry="9" stroke="currentColor" stroke-width="1.5" transform="rotate(35 12 12)"></ellipse>
+<circle cx="12" cy="12" fill="currentColor" r="1"></circle>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-label-sm text-on-surface-variant uppercase leading-none">Stereo Phase</span>
+<span class="font-label-numeric text-[12px] font-bold text-primary">+0.92 (Mono Safe)</span>
+</div>
+</div>
+<!-- Master Audition Output Level Knob / Slider -->
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">volume_up</span>
+<input class="w-20 sm:w-24 accent-primary-container cursor-pointer" max="100" min="0" type="range" value="88"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Two-Column Main Workspace -->
+<section class="w-full px-gutter py-space-xl">
+<div class="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN: Timestamped Mix Notes & Revision Intercom (7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<!-- Header & Quick Timestamp Action -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">
+              Timestamped Notes &amp; Revision Log
+            </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Audition playback pin-points. Click waveform or tap add note at the current playhead.
+            </p>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container text-primary font-title-lg text-body-sm transition-all shadow-sm" id="btn-quick-comment">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Add Note @ 01:14</span>
+</button>
+</div>
+<!-- Add Timestamped Comment Card -->
+<div class="p-space-md sm:p-space-lg rounded-xl bg-surface-container-low shadow-lg">
+<div class="flex items-center justify-between mb-space-sm pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary-container text-on-primary-fixed font-label-numeric font-bold text-body-sm">
+<span class="material-symbols-outlined text-[16px]">timer</span>
+                01:14
+              </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Active Playhead Marker</span>
+</div>
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase">Revision Draft</span>
+</div>
+<!-- Tag Pickers -->
+<div class="flex flex-wrap items-center gap-1.5 mb-space-sm">
+<span class="font-body-sm text-[12px] text-on-surface-variant mr-1">Stem Target:</span>
+<button class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-fixed text-label-sm font-label-sm font-bold shadow-sm">
+              Low-End / 808
+            </button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm font-medium transition-colors">
+              Lead Vocals
+            </button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm font-medium transition-colors">
+              Drums &amp; Kick Punch
+            </button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm font-medium transition-colors">
+              Stereo Width &amp; Space
+            </button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm font-medium transition-colors">
+              Master Balance
+            </button>
+</div>
+<!-- Comment Input Area -->
+<div class="flex flex-col gap-space-sm">
+<textarea class="w-full bg-surface-container text-on-surface rounded-lg p-space-sm font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary-container transition-all resize-none placeholder:text-on-surface-variant/50" id="comment-input" placeholder="Describe requested sonic adjustments (e.g. tighter sub decay at 70Hz, reduce vocal de-esser frequency, wider plate reverb)..." rows="3"></textarea>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-space-xs text-on-surface-variant text-[12px]">
+<button class="hover:text-primary transition-colors flex items-center gap-1 p-1" type="button">
+<span class="material-symbols-outlined text-[16px]">attach_file</span>
+<span>Attach Audio Reference</span>
+</button>
+</div>
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-primary-container text-on-primary-fixed font-title-lg text-body-sm shadow-[0_0_12px_rgba(0,212,240,0.3)] hover:brightness-110 active:scale-95 transition-all" id="post-comment-btn">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Post Timestamped Note</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Threaded Discussion Feed -->
+<div class="flex flex-col gap-space-md">
+<!-- Comment Card 1: 01:14 Low-End 808 with Engineer Reply -->
+<article class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container font-title-lg font-bold flex items-center justify-center">
+                  KW
+                </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-body-md text-on-surface font-semibold">K-Wave Records</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px]">Client</span>
+</div>
+<span class="font-body-sm text-[12px] text-on-surface-variant">Today at 6:15 PM · Audio Marker at Hook 1</span>
+</div>
+</div>
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary-container/15 text-primary hover:bg-primary-container hover:text-on-primary-fixed font-label-numeric font-bold text-[12px] transition-colors" data-seek="74">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+                01:14
+              </button>
+</div>
+<p class="font-body-md text-body-md text-on-surface pl-1">
+              "The 808 hits hard on the low end! Can we tighten the decay just slightly between 65Hz–80Hz so the kick transient has even more punch? Elena's vocal entry right after this section feels dialed in perfectly."
+            </p>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-[11px] font-label-sm text-primary font-medium">Low-End / 808</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-[11px] font-label-sm text-on-surface-variant">Kick Sidechain</span>
+</div>
+<!-- Engineer Marcus Vance Reply (Nested Box) -->
+<div class="mt-2 pl-space-md py-space-sm rounded-lg bg-surface-container/60 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary-fixed font-title-lg text-[11px] font-bold flex items-center justify-center">
+                    MV
+                  </div>
+<div class="flex items-center gap-1.5">
+<span class="font-title-lg text-[13px] text-on-surface font-semibold">Marcus Vance</span>
+<span class="px-1.5 py-0.5 rounded bg-primary/20 text-primary font-label-sm text-[9px] font-bold">LEAD ENGINEER</span>
+</div>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant">32m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                "Great ear. I've got the SSL G-Master bus sidechain high-pass filter sitting at 75Hz currently. On Pass 2, I can notch 72Hz by -1.5dB on the 808 sub and clamp the Distressor attack on the kick to 10ms for instant crack. Will commit that to Revision 1!"
+              </p>
+</div>
+</article>
+<!-- Comment Card 2: 00:38 Vocal De-Essing Check -->
+<article class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container font-title-lg font-bold flex items-center justify-center">
+                  KW
+                </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-body-md text-on-surface font-semibold">K-Wave Records</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px]">Client</span>
+</div>
+<span class="font-body-sm text-[12px] text-on-surface-variant">Today at 6:02 PM</span>
+</div>
+</div>
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container hover:bg-primary-container hover:text-on-primary-fixed text-on-surface font-label-numeric font-medium text-[12px] transition-colors" data-seek="38">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+                00:38
+              </button>
+</div>
+<p class="font-body-md text-body-md text-on-surface pl-1">
+              "Vocal compression on the Tube-Tech CL1B sounds silky smooth. Sibilance on the chorus lead is totally resolved without sounding dull or clamped. Very happy with this vocal chain."
+            </p>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-[11px] font-label-sm text-on-surface font-medium">Lead Vocals</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-[11px] font-label-sm text-primary">Approved</span>
+</div>
+</article>
+<!-- Comment Card 3: 02:18 Engineer Studio Note -->
+<article class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-fixed font-title-lg font-bold flex items-center justify-center">
+                  MV
+                </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-body-md text-on-surface font-semibold">Marcus Vance</span>
+<span class="px-2 py-0.5 rounded bg-primary/20 text-primary font-label-sm text-[10px] font-bold">Studio A Engineer</span>
+</div>
+<span class="font-body-sm text-[12px] text-on-surface-variant">Delivery Note · Mix Pass 1</span>
+</div>
+</div>
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container hover:bg-primary-container hover:text-on-primary-fixed text-on-surface font-label-numeric font-medium text-[12px] transition-colors" data-seek="138">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+                02:18
+              </button>
+</div>
+<p class="font-body-md text-body-md text-on-surface pl-1">
+              "Added subtle 1/8-note ping-pong analog tape delay on the vocal ad-libs here as requested in your pre-mix notes. Let me know if you want the wet mix level nudged up or down for the final."
+            </p>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-[11px] font-label-sm text-on-surface-variant">Ad-libs &amp; Space</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-[11px] font-label-sm text-on-surface-variant">Tape Echo</span>
+</div>
+</article>
+</div>
+</div>
+<!-- RIGHT COLUMN: Stem Audition Deck & Analog Gear Telemetry (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<!-- Stem Sub-Mix Audition Desk -->
+<div class="p-space-md sm:p-space-lg rounded-xl bg-surface-container-low shadow-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">
+                Stem Sub-Mix Deck
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Isolate sub-groups or toggle active channel mutes
+              </p>
+</div>
+<span class="px-2 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm font-semibold">
+              5 STEM GROUPS
+            </span>
+</div>
+<!-- Stems Listing with Faders & Meters -->
+<div class="flex flex-col gap-space-sm">
+<!-- Stem 1: Lead Vocals -->
+<div class="p-space-sm rounded-lg bg-surface-container flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<button class="stem-solo px-2 py-0.5 rounded text-[11px] font-label-sm font-bold bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-fixed transition-colors">
+                    S
+                  </button>
+<button class="stem-mute px-2 py-0.5 rounded text-[11px] font-label-sm font-bold bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container transition-colors">
+                    M
+                  </button>
+<div class="flex flex-col">
+<span class="font-title-lg text-[13px] text-on-surface font-semibold">01 · Lead Vocals</span>
+<span class="text-[11px] text-on-surface-variant">Tube-Tech CL1B + Neve 1073</span>
+</div>
+</div>
+<span class="font-label-numeric text-[12px] font-bold text-on-surface">-0.5 dB</span>
+</div>
+<div class="flex items-center gap-2">
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg accent-primary-container cursor-pointer" max="6" min="-12" type="range" value="-0.5"/>
+<div class="w-16 h-2 bg-surface-container-lowest rounded-full overflow-hidden flex shrink-0">
+<div class="h-full bg-primary-container w-[72%]"></div>
+</div>
+</div>
+</div>
+<!-- Stem 2: Harmonies & Ad-libs -->
+<div class="p-space-sm rounded-lg bg-surface-container flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<button class="stem-solo px-2 py-0.5 rounded text-[11px] font-label-sm font-bold bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-fixed transition-colors">
+                    S
+                  </button>
+<button class="stem-mute px-2 py-0.5 rounded text-[11px] font-label-sm font-bold bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container transition-colors">
+                    M
+                  </button>
+<div class="flex flex-col">
+<span class="font-title-lg text-[13px] text-on-surface font-semibold">02 · Harmonies &amp; Ad-Libs</span>
+<span class="text-[11px] text-on-surface-variant">Eventide Space Reverb + 1176LN</span>
+</div>
+</div>
+<span class="font-label-numeric text-[12px] font-bold text-on-surface">-2.0 dB</span>
+</div>
+<div class="flex items-center gap-2">
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg accent-primary-container cursor-pointer" max="6" min="-12" type="range" value="-2.0"/>
+<div class="w-16 h-2 bg-surface-container-lowest rounded-full overflow-hidden flex shrink-0">
+<div class="h-full bg-primary-container w-[58%]"></div>
+</div>
+</div>
+</div>
+<!-- Stem 3: 808 & Bass -->
+<div class="p-space-sm rounded-lg bg-surface-container flex flex-col gap-2 ring-1 ring-primary/40">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<button class="stem-solo px-2 py-0.5 rounded text-[11px] font-label-sm font-bold bg-primary-container text-on-primary-fixed shadow-sm">
+                    S
+                  </button>
+<button class="stem-mute px-2 py-0.5 rounded text-[11px] font-label-sm font-bold bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container transition-colors">
+                    M
+                  </button>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-title-lg text-[13px] text-primary font-bold">03 · 808 &amp; Sub Bass</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+</div>
+<span class="text-[11px] text-on-surface-variant">Pultec EQP-1A + Distressor</span>
+</div>
+</div>
+<span class="font-label-numeric text-[12px] font-bold text-primary">+0.5 dB</span>
+</div>
+<div class="flex items-center gap-2">
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg accent-primary-container cursor-pointer" max="6" min="-12" type="range" value="0.5"/>
+<div class="w-16 h-2 bg-surface-container-lowest rounded-full overflow-hidden flex shrink-0">
+<div class="h-full bg-primary-container w-[86%]"></div>
+</div>
+</div>
+</div>
+<!-- Stem 4: Drum Kit & Percussion -->
+<div class="p-space-sm rounded-lg bg-surface-container flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<button class="stem-solo px-2 py-0.5 rounded text-[11px] font-label-sm font-bold bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-fixed transition-colors">
+                    S
+                  </button>
+<button class="stem-mute px-2 py-0.5 rounded text-[11px] font-label-sm font-bold bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container transition-colors">
+                    M
+                  </button>
+<div class="flex flex-col">
+<span class="font-title-lg text-[13px] text-on-surface font-semibold">04 · Drums &amp; Claps</span>
+<span class="text-[11px] text-on-surface-variant">SSL 4000G E-Channel Gate/Comp</span>
+</div>
+</div>
+<span class="font-label-numeric text-[12px] font-bold text-on-surface">0.0 dB</span>
+</div>
+<div class="flex items-center gap-2">
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg accent-primary-container cursor-pointer" max="6" min="-12" type="range" value="0.0"/>
+<div class="w-16 h-2 bg-surface-container-lowest rounded-full overflow-hidden flex shrink-0">
+<div class="h-full bg-primary-container w-[80%]"></div>
+</div>
+</div>
+</div>
+<!-- Stem 5: Melodic Synths & Guitars -->
+<div class="p-space-sm rounded-lg bg-surface-container flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<button class="stem-solo px-2 py-0.5 rounded text-[11px] font-label-sm font-bold bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-fixed transition-colors">
+                    S
+                  </button>
+<button class="stem-mute px-2 py-0.5 rounded text-[11px] font-label-sm font-bold bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container transition-colors">
+                    M
+                  </button>
+<div class="flex flex-col">
+<span class="font-title-lg text-[13px] text-on-surface font-semibold">05 · Synths &amp; Guitars</span>
+<span class="text-[11px] text-on-surface-variant">Neve 88RS Stereo Spread</span>
+</div>
+</div>
+<span class="font-label-numeric text-[12px] font-bold text-on-surface">-1.2 dB</span>
+</div>
+<div class="flex items-center gap-2">
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg accent-primary-container cursor-pointer" max="6" min="-12" type="range" value="-1.2"/>
+<div class="w-16 h-2 bg-surface-container-lowest rounded-full overflow-hidden flex shrink-0">
+<div class="h-full bg-primary-container w-[65%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Studio A Hardware Signal Chain Telemetry -->
+<div class="p-space-md sm:p-space-lg rounded-xl bg-surface-container-low shadow-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">
+              Analog Hardware Rack
+            </h3>
+<span class="text-[11px] font-label-sm text-primary flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+              Studio A Patchbay
+            </span>
+</div>
+<!-- Hardware Device Cards -->
+<div class="grid grid-cols-1 gap-space-xs font-body-sm text-body-sm">
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="p-2 rounded bg-surface-container-lowest text-primary">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-lg text-[13px] text-on-surface font-semibold">SSL 4000G Bus Compressor</span>
+<span class="text-[11px] text-on-surface-variant">Ratio 4:1 · Attack 30ms · Auto Release · 2dB GR</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-[11px] font-label-numeric font-semibold text-primary">BUS-A</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="p-2 rounded bg-surface-container-lowest text-secondary">
+<span class="material-symbols-outlined text-[18px]">radio</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-lg text-[13px] text-on-surface font-semibold">Tube-Tech CL1B Optical</span>
+<span class="text-[11px] text-on-surface-variant">Ratio 3:1 · Optical Warmth · Tube Saturation +4dB</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-[11px] font-label-numeric font-semibold text-secondary">INS-02</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="p-2 rounded bg-surface-container-lowest text-tertiary">
+<span class="material-symbols-outlined text-[18px]">disc_full</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-lg text-[13px] text-on-surface font-semibold">Studer A800 1/2" Reel Tape</span>
+<span class="text-[11px] text-on-surface-variant">15 IPS Speed · CCIR EQ · Harmonic Glue Mode</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-[11px] font-label-numeric font-semibold text-tertiary">TAPE-M</span>
+</div>
+</div>
+</div>
+<!-- Service Guarantee & Direct Intercom Box -->
+<div class="p-space-md sm:p-space-lg rounded-xl bg-surface-container-low shadow-lg flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-full overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of Marcus Vance, senior mixing engineer wearing high end studio headphones seated at a vintage Neve recording console" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYRHIOm8RROcuy-zo0f4I0QVTSt9Gk5oauxYJWF7aweNnwSg6F0S9oPM8ZxG2QdWX8SsXp8X-pnvMGw8Or3JFsFMkefOZqa97guHlg123jBt0vk1dUs33yCk3DLRZCSnUpAfHzQFCQhH95lOEXyVXjU6VdCQPPGOIs7TgZygWSfesH3sJZF-HFiiWV0kHHgcqIOtwAB_yJFpTgu6sW2p0QrqDoCZMv1UGNaqjtsyY"/>
+</div>
+<div class="flex flex-col">
+<span class="font-title-lg text-body-md text-on-surface font-semibold">Marcus Vance</span>
+<span class="font-body-sm text-[12px] text-primary flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                In Studio A (Los Angeles, CA)
+              </span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-1">
+            "Your order includes <strong>2 complimentary revision cycles</strong>. Once submitted, revisions are completed in under 24 hours with exact delta-pass comparisons."
+          </p>
+<div class="flex items-center justify-between pt-2">
+<span class="text-on-surface-variant font-label-sm text-label-sm">
+              Revision SLA: <span class="text-on-surface font-bold">&lt; 24h</span>
+</span>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-lg text-body-sm transition-colors">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+<span>Direct Studio Intercom</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Revision Request Modal (Hidden by default, wired with inline JS) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-surface-container-lowest/80 backdrop-blur-md p-space-md hidden" id="revision-modal">
+<div class="w-full max-w-xl bg-surface-container-low rounded-xl p-space-lg shadow-2xl relative">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container-high">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Submit Revision Request (1 of 2)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Order #MIX-40982 · Pass 01 -&gt; Pass 02</p>
+</div>
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface" id="close-modal-btn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-md py-space-md">
+<div class="p-space-sm rounded-lg bg-surface-container font-body-sm text-body-sm text-on-surface-variant">
+          Your feedback will be automatically compiled with all timestamped markers posted on the audition player.
+        </div>
+<div class="flex flex-col gap-1.5">
+<label class="font-title-lg text-body-sm text-on-surface font-semibold">Priority Revision Directives</label>
+<textarea class="w-full bg-surface-container text-on-surface rounded-lg p-space-sm font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary-container resize-none" placeholder="Summarize your final Pass 1 feedback for Marcus Vance..." rows="4"></textarea>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span>Revision turnaround guaranteed: <strong>24 Hours</strong></span>
+<span class="text-primary font-medium">1 Revision Left After Submission</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-sm border-t border-surface-container-high">
+<button class="px-space-md py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-body-md text-body-md" id="cancel-modal-btn">
+          Cancel
+        </button>
+<button class="px-space-lg py-2 rounded-lg bg-primary-container text-on-primary-fixed font-title-lg text-body-md font-bold shadow-[0_0_16px_rgba(0,212,240,0.35)] hover:brightness-110" id="confirm-revision-btn">
+          Transmit to Studio A Console
+        </button>
+</div>
+</div>
+</div>
+<!-- Interactive Client-side Scripting -->
+<script>
+    (function initAuditionStudio() {
+      // Audio Master Play / Pause State
+      const playBtn = document.getElementById('master-play-trigger');
+      let isPlaying = true;
+      if (playBtn) {
+        playBtn.addEventListener('click', () => {
+          isPlaying = !isPlaying;
+          const icon = playBtn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = isPlaying ? 'pause' : 'play_arrow';
+          }
+        });
+      }
+
+      // Stream A/B Switcher
+      const streamA = document.getElementById('stream-a');
+      const streamB = document.getElementById('stream-b');
+      if (streamA && streamB) {
+        streamA.addEventListener('click', () => {
+          streamA.className = 'flex items-center gap-2 px-space-md py-1.5 rounded bg-primary-container text-on-primary-fixed font-title-lg text-body-sm shadow-[0_0_12px_rgba(0,212,240,0.35)] transition-all';
+          streamB.className = 'flex items-center gap-2 px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface font-title-lg text-body-sm transition-all';
+        });
+        streamB.addEventListener('click', () => {
+          streamB.className = 'flex items-center gap-2 px-space-md py-1.5 rounded bg-primary-container text-on-primary-fixed font-title-lg text-body-sm shadow-[0_0_12px_rgba(0,212,240,0.35)] transition-all';
+          streamA.className = 'flex items-center gap-2 px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface font-title-lg text-body-sm transition-all';
+        });
+      }
+
+      // Seek Marker Navigation
+      const seekButtons = document.querySelectorAll('[data-seek]');
+      const playhead = document.getElementById('playhead');
+      seekButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const seconds = parseInt(btn.getAttribute('data-seek'), 10);
+          const totalSeconds = 202; // 03:22
+          const percent = ((seconds / totalSeconds) * 100).toFixed(1);
+          if (playhead) {
+            playhead.style.left = percent + '%';
+            const label = playhead.querySelector('.font-label-numeric');
+            if (label) {
+              const m = Math.floor(seconds / 60);
+              const s = seconds % 60;
+              label.textContent = `0${m}:${s < 10 ? '0' : ''}${s}.00`;
+            }
+          }
+        });
+      });
+
+      // Waveform Click to Seek
+      const waveContainer = document.getElementById('waveform-container');
+      if (waveContainer && playhead) {
+        waveContainer.addEventListener('click', (e) => {
+          const rect = waveContainer.getBoundingClientRect();
+          const clickX = e.clientX - rect.left;
+          const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+          const percent = (ratio * 100).toFixed(1);
+          playhead.style.left = percent + '%';
+
+          const totalSeconds = 202;
+          const currentSec = Math.floor(ratio * totalSeconds);
+          const m = Math.floor(currentSec / 60);
+          const s = currentSec % 60;
+          const label = playhead.querySelector('.font-label-numeric');
+          if (label) {
+            label.textContent = `0${m}:${s < 10 ? '0' : ''}${s}.00`;
+          }
+        });
+      }
+
+      // Modal open / close
+      const revModal = document.getElementById('revision-modal');
+      const openModalBtn = document.getElementById('open-revision-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const cancelModalBtn = document.getElementById('cancel-modal-btn');
+      const confirmModalBtn = document.getElementById('confirm-revision-btn');
+
+      function openModal() { if (revModal) revModal.classList.remove('hidden'); }
+      function closeModal() { if (revModal) revModal.classList.add('hidden'); }
+
+      if (openModalBtn) openModalBtn.addEventListener('click', openModal);
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
+      if (confirmModalBtn) {
+        confirmModalBtn.addEventListener('click', () => {
+          alert('Revision Pass 01 directives transmitted directly to Marcus Vance in Studio A. 24h SLA activated.');
+          closeModal();
+        });
+      }
+
+      // Quick Comment Trigger
+      const quickCommentBtn = document.getElementById('btn-quick-comment');
+      const commentInput = document.getElementById('comment-input');
+      if (quickCommentBtn && commentInput) {
+        quickCommentBtn.addEventListener('click', () => {
+          commentInput.focus();
+          commentInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
+      // Approve Master Trigger
+      const approveBtn = document.getElementById('btn-approve-master');
+      if (approveBtn) {
+        approveBtn.addEventListener('click', () => {
+          if (confirm('Approve Mix Pass 1.0 as the final release master? Marcus Vance will render your 24-bit uncompressed stems and metadata package.')) {
+            approveBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: \'FILL\' 1;">check_circle</span><span>Master Approved! Packaging...</span>';
+            approveBtn.classList.remove('bg-primary-container');
+            approveBtn.classList.add('bg-surface-bright', 'text-primary');
+          }
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="w-full px-gutter py-space-xl"><div class="grid grid-cols-1 md:grid-cols-3 gap-space-xl mb-space-xl"><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Catalog</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="beats" href="beats.html">Trap Beats</a></li><li><a class="hover:text-primary transition-colors" data-path="beats" href="beats.html">R&amp;B Instrumentals</a></li><li><a class="hover:text-primary transition-colors" data-path="beats" href="beats.html">Drill Audio Kits</a></li></ul></div><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Services</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="services" href="services.html">Mixing &amp; Stems</a></li><li><a class="hover:text-primary transition-colors" data-path="services" href="services.html">Analog Mastering</a></li><li><a class="hover:text-primary transition-colors" data-path="services" href="services.html">Custom Beat Production</a></li></ul></div><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Support</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" href="#">Licensing Guide &amp; Rights</a></li><li><a class="hover:text-primary transition-colors" href="#">Studio FAQ</a></li><li><a class="hover:text-primary transition-colors" href="#">Contact Engineering</a></li></ul></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-sm text-body-sm"><p>© 2026 BeatVault Studio, 450 Soundway Ave, Los Angeles, CA</p><div class="flex items-center gap-space-md"><span class="text-primary flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px]">graphic_eq</span>24-Bit / 48kHz Master Grade</span></div></div></div></footer><script>
+(function(){
+  var box=document.getElementById('dmo-toasts');
+  function toast(title,msg,ms){
+    var el=document.createElement('div');
+    el.className='dmo-toast';
+    el.setAttribute('role','status');
+    el.innerHTML='<span class="dmo-ico">i</span><div><strong></strong><span></span></div><button class="dmo-x" aria-label="Dismiss">×</button>';
+    el.querySelector('strong').textContent=title;
+    el.querySelector('span:not(.dmo-ico)').textContent=msg;
+    box.appendChild(el);
+    requestAnimationFrame(function(){el.classList.add('show');});
+    var close=function(){el.classList.remove('show');setTimeout(function(){el.remove();},250);};
+    el.querySelector('.dmo-x').onclick=close;
+    if(ms)setTimeout(close,ms);
+    return el;
+  }
+  window.demoToast=toast;
+
+  // Welcome toast — once per browser session
+  var seen=false;
+  try{seen=sessionStorage.getItem('dmo-welcome')==='1';sessionStorage.setItem('dmo-welcome','1');}catch(e){}
+  if(!seen){
+    setTimeout(function(){
+      toast('You’re viewing a demo','BeatVault is a showcase version of a beats & production store. Browse every screen freely — nothing can be bought and no data is sent anywhere.',9000);
+    },600);
+  }
+
+  // "All screens" menu
+  var btn=document.getElementById('dmo-menu-btn'),menu=document.getElementById('dmo-menu');
+  btn.addEventListener('click',function(e){e.stopPropagation();var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+  document.addEventListener('click',function(e){if(!menu.contains(e.target)&&e.target!==btn){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+
+  var last=0;
+  function demoNote(msg){
+    var now=Date.now(); if(now-last<1500)return; last=now;
+    toast('Demo only',msg||'This action isn’t connected in the showcase version.',3500);
+  }
+
+  // Links that go nowhere
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#"]');
+    if(a&&!a.hasAttribute('onclick')){e.preventDefault();demoNote('This link isn’t wired up in the showcase version. Use “All screens” to explore.');}
+  });
+
+  // No form ever submits
+  document.addEventListener('submit',function(e){e.preventDefault();demoNote('Forms are disabled in the demo — nothing is sent or stored.');},true);
+
+  // Payment fields are read-only so nobody types a real card
+  ['card-number','card-expiry','card-cvc','cardholder-name'].forEach(function(id){
+    var f=document.getElementById(id);
+    if(f){f.readOnly=true;f.classList.add('dmo-ro');f.setAttribute('autocomplete','off');
+      f.addEventListener('focus',function(){demoNote('Payment fields are disabled in the demo. Please don’t enter real card details.');});}
+  });
+
+  // Purchase / pay buttons explain themselves
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');
+    if(!b||b.closest('#dmo-bar')||b.closest('.dmo-toast'))return;
+    var t=(b.textContent||'').toLowerCase();
+    if(/(pay|complete purchase|place order|checkout|confirm payment|pagar)/.test(t)){
+      demoNote('Checkout is disabled in the showcase version — no payment is processed.');
+    }
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,67 @@
+<script>
+(function(){
+  var box=document.getElementById('dmo-toasts');
+  function toast(title,msg,ms){
+    var el=document.createElement('div');
+    el.className='dmo-toast';
+    el.setAttribute('role','status');
+    el.innerHTML='<span class="dmo-ico">i</span><div><strong></strong><span></span></div><button class="dmo-x" aria-label="Dismiss">×</button>';
+    el.querySelector('strong').textContent=title;
+    el.querySelector('span:not(.dmo-ico)').textContent=msg;
+    box.appendChild(el);
+    requestAnimationFrame(function(){el.classList.add('show');});
+    var close=function(){el.classList.remove('show');setTimeout(function(){el.remove();},250);};
+    el.querySelector('.dmo-x').onclick=close;
+    if(ms)setTimeout(close,ms);
+    return el;
+  }
+  window.demoToast=toast;
+
+  // Welcome toast — once per browser session
+  var seen=false;
+  try{seen=sessionStorage.getItem('dmo-welcome')==='1';sessionStorage.setItem('dmo-welcome','1');}catch(e){}
+  if(!seen){
+    setTimeout(function(){
+      toast('You’re viewing a demo','BeatVault is a showcase version of a beats & production store. Browse every screen freely — nothing can be bought and no data is sent anywhere.',9000);
+    },600);
+  }
+
+  // "All screens" menu
+  var btn=document.getElementById('dmo-menu-btn'),menu=document.getElementById('dmo-menu');
+  btn.addEventListener('click',function(e){e.stopPropagation();var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+  document.addEventListener('click',function(e){if(!menu.contains(e.target)&&e.target!==btn){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+
+  var last=0;
+  function demoNote(msg){
+    var now=Date.now(); if(now-last<1500)return; last=now;
+    toast('Demo only',msg||'This action isn’t connected in the showcase version.',3500);
+  }
+
+  // Links that go nowhere
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#"]');
+    if(a&&!a.hasAttribute('onclick')){e.preventDefault();demoNote('This link isn’t wired up in the showcase version. Use “All screens” to explore.');}
+  });
+
+  // No form ever submits
+  document.addEventListener('submit',function(e){e.preventDefault();demoNote('Forms are disabled in the demo — nothing is sent or stored.');},true);
+
+  // Payment fields are read-only so nobody types a real card
+  ['card-number','card-expiry','card-cvc','cardholder-name'].forEach(function(id){
+    var f=document.getElementById(id);
+    if(f){f.readOnly=true;f.classList.add('dmo-ro');f.setAttribute('autocomplete','off');
+      f.addEventListener('focus',function(){demoNote('Payment fields are disabled in the demo. Please don’t enter real card details.');});}
+  });
+
+  // Purchase / pay buttons explain themselves
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');
+    if(!b||b.closest('#dmo-bar')||b.closest('.dmo-toast'))return;
+    var t=(b.textContent||'').toLowerCase();
+    if(/(pay|complete purchase|place order|checkout|confirm payment|pagar)/.test(t)){
+      demoNote('Checkout is disabled in the showcase version — no payment is processed.');
+    }
+  });
+})();
+</script>

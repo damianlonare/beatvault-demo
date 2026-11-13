@@ -1,0 +1,746 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>Beat details &amp; licenses · BeatVault Demo</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Outfit:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link rel="stylesheet" href="css/beat.css"/><meta name="description" content="BeatVault — showcase demo of a beats, stems and mixing-services store UI. Concept project by Damian Lonare. No real transactions."/>
+<style id="demo-chrome">
+:root{--dmo-h:40px}
+body{padding-top:var(--dmo-h)!important}
+body>header.fixed{top:var(--dmo-h)!important}
+#dmo-bar{position:fixed;top:0;left:0;right:0;height:var(--dmo-h);z-index:2147483000;display:flex;align-items:center;gap:12px;padding:0 16px;
+  background:linear-gradient(90deg,#1b1340,#0e2a33);color:#e3e2e2;font:500 13px/1 Geist,system-ui,sans-serif;border-bottom:1px solid rgba(140,235,255,.25)}
+#dmo-bar .dmo-pill{flex:none;background:#00d4f0;color:#001f25;font-weight:700;font-size:11px;letter-spacing:.08em;padding:5px 8px;border-radius:999px}
+#dmo-bar .dmo-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#bac9cd}
+#dmo-bar .dmo-txt b{color:#e3e2e2;font-weight:600}
+#dmo-bar button,#dmo-bar .dmo-link{flex:none;background:rgba(255,255,255,.08);color:#e3e2e2;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer;text-decoration:none}
+#dmo-bar button:hover,#dmo-bar .dmo-link:hover{background:rgba(140,235,255,.16)}
+#dmo-menu{position:fixed;top:calc(var(--dmo-h) + 6px);right:12px;z-index:2147483001;width:280px;max-height:calc(100vh - 70px);overflow:auto;display:none;
+  background:#1a1c1c;border:1px solid #3c494c;border-radius:12px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.6);font:14px/1.3 Geist,system-ui,sans-serif}
+#dmo-menu.open{display:block}
+#dmo-menu .dmo-grp{color:#8cebff;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:10px 10px 4px}
+#dmo-menu a{display:block;color:#e3e2e2;text-decoration:none;padding:8px 10px;border-radius:8px}
+#dmo-menu a:hover{background:#292a2a}
+#dmo-menu a.dmo-cur{background:rgba(0,212,240,.14);color:#8cebff}
+#dmo-toasts{position:fixed;right:16px;bottom:16px;z-index:2147483002;display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:none}
+.dmo-toast{pointer-events:auto;max-width:360px;background:#1f2020;color:#e3e2e2;border:1px solid rgba(140,235,255,.3);border-radius:12px;padding:14px 16px;
+  box-shadow:0 14px 40px rgba(0,0,0,.55);font:14px/1.45 Geist,system-ui,sans-serif;display:flex;gap:12px;align-items:flex-start;
+  opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s}
+.dmo-toast.show{opacity:1;transform:none}
+.dmo-toast .dmo-ico{flex:none;width:28px;height:28px;border-radius:50%;background:#00d4f0;color:#001f25;display:flex;align-items:center;justify-content:center;font-weight:800}
+.dmo-toast strong{display:block;margin-bottom:2px}
+.dmo-toast .dmo-x{flex:none;background:none;border:0;color:#859397;font-size:18px;line-height:1;cursor:pointer;padding:0 2px}
+.dmo-ro{opacity:.75;cursor:not-allowed}
+@media (max-width:640px){#dmo-bar .dmo-hide-sm{display:none}#dmo-bar .dmo-txt{font-size:12px}}
+</style>
+<script>
+/* Fallback artwork when a Stitch-hosted image can't load (they may expire). */
+(function(){
+  var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23062a33'/><stop offset='.55' stop-color='%231a1c1c'/><stop offset='1' stop-color='%23211547'/></linearGradient></defs><rect width='400' height='400' fill='url(%23g)'/><g fill='none' stroke='%2300d4f0' stroke-width='6' stroke-linecap='round' opacity='.55'><path d='M120 200v0M150 175v50M180 150v100M210 185v30M240 140v120M270 170v60M300 195v10'/></g></svg>";
+  var FALLBACK="data:image/svg+xml,"+svg.replace(/</g,'%3C').replace(/>/g,'%3E');
+  document.addEventListener('error',function(e){
+    var t=e.target;
+    if(t&&t.tagName==='IMG'&&t.src!==FALLBACK){t.src=FALLBACK;t.style.objectFit='cover';}
+  },true);
+})();
+</script>
+</head><body class="bg-background font-body-md text-on-surface antialiased min-h-screen selection:bg-primary-container selection:text-on-primary-fixed"><div id="dmo-bar" role="region" aria-label="Demo notice">
+  <span class="dmo-pill">DEMO</span>
+  <span class="dmo-txt"><b>Showcase version</b><span class="dmo-hide-sm"> · Concept UI for a beats, stems &amp; mixing store. No real purchases, payments or accounts.</span></span>
+  <button type="button" id="dmo-menu-btn" aria-expanded="false" aria-controls="dmo-menu">All screens ▾</button>
+  <a class="dmo-link dmo-hide-sm" href="https://damianlonare.com" target="_blank" rel="noopener">By Damian Lonare ↗</a>
+</div>
+<nav id="dmo-menu" aria-label="All demo screens"><div class="dmo-grp">Storefront</div><a href="index.html">Home</a><a href="beats.html">Beats catalog</a><a href="beat.html" class="dmo-cur">Beat details &amp; licenses</a><a href="packs.html">Sample packs</a><a href="services.html">Services</a><a href="checkout.html">Checkout</a><a href="order-confirmation.html">Order confirmation &amp; stems</a><div class="dmo-grp">Client area</div><a href="purchases.html">Purchases &amp; license vault</a><a href="mixing-intake.html">Mixing intake &amp; stem upload</a><a href="mixing-queue.html">Mixing session queue</a><a href="custom-beat.html">Custom beat commission</a><a href="mix-revisions.html">Mix audition &amp; revisions</a><a href="approve-delivery.html">Approve final delivery</a><a href="approve-delivery-v2.html">Approve final delivery (v2)</a><div class="dmo-grp">Studio admin</div><a href="upload-release.html">Upload release</a><a href="catalog-moderation.html">Catalog moderation &amp; rights</a><a href="studio-ops.html">Studio operations &amp; escrow</a><a href="invoices.html">Invoices &amp; fiscal vault</a></nav>
+<div id="dmo-toasts" aria-live="polite"></div>
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-20 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm group" data-path="home" href="index.html"><img alt="BeatVault Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA8TfPieyQb5GTyj5egHpmWT6b9oLAl2Yl78Q9z6TZyWxzhj_t2OmGwuVMXkPS0a-WJghVnVZTWimsSk0UmRjj0sFLIJRWJy9mZQUWkJZ-IUgugSfRMjcAWQCUdN6gl_2265lNxKIh4TkVLddkxlcht6bNd0NH6lB_bMP2hJ1M0YiAf8A-HmgwkVWrwEh8e-hScES4B9zvVolejXaTLZu7LhPy1ARGJuyFcfKrpKGWF"><span class="font-title-lg text-title-lg tracking-tight text-on-surface group-hover:text-primary transition-colors">BeatVault</span></a><nav class="hidden md:flex items-center gap-space-sm pl-space-md" data-active-classes="bg-surface-container-high text-primary font-bold rounded-lg shadow-[0_0_12px_rgba(0,212,240,0.15)]"><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="home" href="index.html">Home</a><a aria-current="page" class="px-space-md py-space-sm transition-all bg-surface-container-high text-primary font-bold rounded-lg shadow-[0_0_12px_rgba(0,212,240,0.15)]" data-path="beats" href="beats.html">Beats</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="packs" href="packs.html">Packs</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="services" href="services.html">Services</a></nav></div><div class="flex items-center gap-space-md"><a class="hidden sm:inline-flex items-center px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="login" href="purchases.html">Sign in</a><a class="inline-flex items-center justify-center px-space-lg py-space-sm bg-primary-container text-on-primary-fixed font-title-lg text-body-md rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-98 transition-all" data-path="beats" href="beats.html">Browse Catalog</a><button aria-label="View Cart" class="relative p-space-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" type="button"><span class="material-symbols-outlined">shopping_bag</span><span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-primary-container text-on-primary-fixed font-label-sm text-label-sm flex items-center justify-center font-bold">3</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background min-h-screen"><div class="flex flex-col w-full pb-32">
+<!-- Detail Header Hero Art Section -->
+<section class="relative w-full overflow-hidden bg-surface-container-lowest">
+<div class="relative w-full h-[420px] md:h-[480px] bg-cover bg-center flex items-end" data-alt="Cinematic nocturnal view of Shibuya Tokyo in pouring rain, neon reflections across wet asphalt, glowing turquoise and electric blue holographic signs, moody atmospheric haze, ultra-sharp detail, cinematic anamorphic lens, luxury music production studio aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCS4JqRWlsvMJ7jnF9EK_k_16EbNDNPrJHhUOFrRl5RT69KykaJs0yhFgZHsZTyJ2Nt9JBx5aGaI6mbg6muWlAN7QzX8JDkPGmSfNnw5jMOjpLkAP1Qu186SxL0KTpSzTDXbEUodSABysU8FH6x4q-JRvJuvN-EPpQNKF0KrIy0VWHy6VYT5kWbl7-P3KAhpPcgi0xyKMm7IFZzzLUFwTna_5rjHRz4whalOOznUhQ')">
+<!-- Gradient Scrim Stack -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/75 to-surface/30"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest/90 via-transparent to-surface-container-lowest/40"></div>
+<!-- Header Content Container -->
+<div class="relative z-10 w-full px-gutter pb-space-lg flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+<div class="flex flex-col gap-space-sm max-w-2xl">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-primary-container/20 text-primary w-fit backdrop-blur-md">
+<span class="material-symbols-outlined text-[16px] animate-pulse">radio_button_checked</span>
+<span class="font-label-numeric text-label-numeric uppercase tracking-wider">Studio Master File · 24-Bit WAV</span>
+</div>
+<h1 class="font-display-hero text-display-hero tracking-tight text-on-surface">Midnight in Tokyo</h1>
+<p class="font-title-lg text-title-lg text-on-surface-variant flex items-center gap-space-sm">
+<span>Trap Beat</span>
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span>142 BPM</span>
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span>D minor</span>
+</p>
+<!-- Spec Badges Row -->
+<div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+<div class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-high/90 backdrop-blur-md shadow-md">
+<span class="material-symbols-outlined text-primary text-[20px]">speed</span>
+<div class="flex flex-col">
+<span class="font-label-numeric text-label-numeric text-on-surface font-bold leading-none">142</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">BPM</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-high/90 backdrop-blur-md shadow-md">
+<span class="material-symbols-outlined text-secondary text-[20px]">music_note</span>
+<div class="flex flex-col">
+<span class="font-label-numeric text-label-numeric text-on-surface font-bold leading-none">D min</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Key</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-high/90 backdrop-blur-md shadow-md">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">timer</span>
+<div class="flex flex-col">
+<span class="font-label-numeric text-label-numeric text-on-surface font-bold leading-none">2:48</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Length</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Primary Header CTA Group -->
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="inline-flex items-center gap-space-sm px-space-lg py-space-sm bg-primary-container text-on-primary-fixed font-title-lg text-body-md rounded-lg shadow-[0_0_24px_rgba(0,212,240,0.45)] hover:brightness-110 active:scale-98 transition-all" onclick="document.getElementById('audio-station').scrollIntoView({behavior: 'smooth'})" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span>Preview Stems</span>
+</button>
+<button class="inline-flex items-center gap-space-sm px-space-md py-space-sm bg-surface-container-high hover:bg-surface-bright text-on-surface font-title-lg text-body-md rounded-lg transition-colors shadow-sm" onclick="navigator.clipboard?.writeText(window.location.href); alert('Link copied to clipboard');" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Share Beat</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Stem Studio Media Player -->
+<section class="w-full px-gutter -mt-8 relative z-20" id="audio-station">
+<div class="w-full bg-surface-container-low rounded-xl p-space-lg shadow-xl shadow-surface-container-lowest/80 backdrop-blur-2xl">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<!-- Track Thumbnail & Title -->
+<div class="flex items-center gap-space-md min-w-[280px]">
+<div class="relative w-16 h-16 rounded-lg overflow-hidden shrink-0 shadow-md">
+<img class="w-full h-full object-cover" data-alt="Stylized glowing purple and neon cyan Japanese kanji sign over an analog equalizer mixer, high fashion music production studio, close up shot with shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB5JSKgZjio6SKo7G42OJOrM5p2Ei3zVNZg6ZadKrsrMOwjxQUHXqDLTDkWGxjG_nbFJuf47A4ZTBQTjOD-AS26HqV1Kb-QpZcaZBB0yeDV778S1E9LxkulIhAfdMuBmVRE0QaoV-9IbEFQg6sApsxyIFo54cGGbTTjNUd980XBfjJO2svlTqoRtI9a5xdDuvk2Gr900O1rThq-fMtNIwgeuhZG2X5yGHOYbv0lWM">
+<div class="absolute inset-0 bg-primary/20 mix-blend-overlay"></div>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-sm text-label-sm text-primary uppercase font-semibold">Active Stem Playback</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Midnight in Tokyo (Beat Stem Preview)</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Produced by BeatVault</span>
+</div>
+</div>
+<!-- Master Transport Controls -->
+<div class="flex items-center justify-center gap-space-sm">
+<button class="w-10 h-10 rounded-full bg-surface-container hover:bg-surface-bright flex items-center justify-center text-on-surface transition-colors" title="Rewind 15 seconds" type="button">
+<span class="material-symbols-outlined text-[20px]">replay_10</span>
+</button>
+<button class="w-14 h-14 rounded-full bg-primary-container text-on-primary-fixed shadow-[0_0_20px_rgba(0,212,240,0.4)] flex items-center justify-center hover:scale-105 active:scale-95 transition-all" id="play-pause-btn" type="button">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container hover:bg-surface-bright flex items-center justify-center text-on-surface transition-colors" title="Fast Forward 15 seconds" type="button">
+<span class="material-symbols-outlined text-[20px]">forward_10</span>
+</button>
+</div>
+<!-- Stem Mixer Bus (Kick, Snare, Melodic, 808) -->
+<div class="flex flex-wrap items-center gap-space-xs bg-surface-container-lowest/60 p-space-xs rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase px-space-xs">Stems:</span>
+<button class="stem-toggle px-space-sm py-1 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-fixed text-primary font-label-numeric text-label-numeric transition-colors active:scale-95 shadow-sm" type="button">
+            Kick
+          </button>
+<button class="stem-toggle px-space-sm py-1 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-fixed text-primary font-label-numeric text-label-numeric transition-colors active:scale-95 shadow-sm" type="button">
+            Snare
+          </button>
+<button class="stem-toggle px-space-sm py-1 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-fixed text-primary font-label-numeric text-label-numeric transition-colors active:scale-95 shadow-sm" type="button">
+            Melodic
+          </button>
+<button class="stem-toggle px-space-sm py-1 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-fixed text-primary font-label-numeric text-label-numeric transition-colors active:scale-95 shadow-sm" type="button">
+            808
+          </button>
+</div>
+<!-- Volume Master -->
+<div class="hidden sm:flex items-center gap-space-sm min-w-[130px]">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">volume_up</span>
+<div class="w-24 h-1.5 bg-surface-container-highest rounded-full overflow-hidden relative cursor-pointer group">
+<div class="h-full w-4/5 bg-primary group-hover:bg-primary-fixed-dim transition-colors"></div>
+</div>
+</div>
+</div>
+<!-- Multi-bar Waveform Scrubber & Timestamps -->
+<div class="mt-space-md pt-space-sm flex flex-col gap-1.5">
+<div class="w-full flex items-center justify-between font-label-numeric text-label-numeric text-on-surface-variant">
+<span class="text-primary font-semibold">1:12</span>
+<span class="text-on-surface-variant">-1:36</span>
+</div>
+<!-- Waveform Visualization -->
+<div class="relative w-full h-12 flex items-center gap-[3px] cursor-pointer group py-2">
+<!-- 60 Amplitude bars representing dynamic frequency spectrum -->
+<div class="w-1 h-3 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-5 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-8 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-10 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-6 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-4 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-9 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-11 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-7 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-5 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-8 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-12 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-9 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-6 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-10 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-7 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-4 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-9 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-11 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-6 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-8 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-10 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-12 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-8 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<div class="w-1 h-5 rounded-full bg-primary shadow-[0_0_8px_rgba(0,212,240,0.5)]"></div>
+<!-- Unplayed Section from scrubber mark -->
+<div class="w-1 h-7 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-11 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-9 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-6 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-4 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-8 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-10 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-12 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-6 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-4 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-8 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-9 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-11 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-7 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-5 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-8 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-10 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-6 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-4 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-9 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-11 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-8 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-6 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-4 rounded-full bg-surface-container-highest"></div>
+<div class="w-1 h-8 rounded-full bg-surface-container-highest"></div>
+<!-- Hover Needle / Playhead Indicator -->
+<div class="absolute left-[42%] top-0 bottom-0 w-0.5 bg-primary shadow-[0_0_12px_#00d4f0] pointer-events-none"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Body Content: Specs, Legal & Recommendations -->
+<div class="w-full px-gutter mt-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Left Column: Production Specs & Studio Meta (5 Cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<div class="bg-surface-container rounded-xl p-space-lg shadow-lg">
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[24px]">tune</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Production Specs</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-space-sm py-1 rounded">ID: BV-88402</span>
+</div>
+<!-- 5 Structured Properties -->
+<dl class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between py-space-sm px-space-md rounded-lg bg-surface-container-low">
+<dt class="font-body-md text-body-md text-on-surface-variant">Genre</dt>
+<dd class="font-title-lg text-body-md text-on-surface font-semibold">Dark Trap</dd>
+</div>
+<div class="flex items-center justify-between py-space-sm px-space-md rounded-lg bg-surface-container-low">
+<dt class="font-body-md text-body-md text-on-surface-variant">DAW Project</dt>
+<dd class="font-title-lg text-body-md text-primary font-semibold">Ableton Live 12</dd>
+</div>
+<div class="flex items-center justify-between py-space-sm px-space-md rounded-lg bg-surface-container-low">
+<dt class="font-body-md text-body-md text-on-surface-variant">Included Files</dt>
+<dd class="font-title-lg text-body-md text-on-surface font-semibold">MP3, WAV, Trackouts</dd>
+</div>
+<div class="flex items-center justify-between py-space-sm px-space-md rounded-lg bg-surface-container-low">
+<dt class="font-body-md text-body-md text-on-surface-variant">Delivery</dt>
+<dd class="font-title-lg text-body-md text-secondary font-semibold">Instant digital download</dd>
+</div>
+<div class="flex items-center justify-between py-space-sm px-space-md rounded-lg bg-surface-container-low">
+<dt class="font-body-md text-body-md text-on-surface-variant">Studio</dt>
+<dd class="font-title-lg text-body-md text-on-surface font-semibold">BeatVault Studio LA</dd>
+</div>
+</dl>
+</div>
+<!-- Studio Verification Card -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center gap-space-md shadow-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[28px]">verified</span>
+</div>
+<div>
+<h4 class="font-title-lg text-body-lg text-on-surface font-semibold">Lossless Audio Pipeline</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Mastered via Neve 1073 and SSL G-Master bus compressor at 96kHz.</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Prose Block & Legal Terms (7 Cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<div class="bg-surface-container rounded-xl p-space-lg shadow-lg flex flex-col gap-space-lg">
+<!-- Section 1: Lease Agreement Terms -->
+<article class="flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[24px]">description</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Lease Agreement Terms</h3>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+            All beats include MP3, WAV, and Trackout lease options with instant delivery upon purchase. You retain 100 percent of performance royalties while bound by standard streaming and distribution limits.
+          </p>
+<!-- 3 Key Bullet Points -->
+<ul class="flex flex-col gap-space-xs mt-space-sm pt-space-xs">
+<li class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Unlimited streaming on Spotify and Apple Music</span>
+</li>
+<li class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Up to 500,000 commercial audio streams allowed</span>
+</li>
+<li class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Master clearance guaranteed for standard lease tier</span>
+</li>
+</ul>
+</article>
+<div class="w-full h-px bg-surface-variant"></div>
+<!-- Section 2: Licensing & Clearance -->
+<article class="flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-[24px]">contact_support</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Licensing &amp; Clearance</h3>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+            For major label placements or sync licensing deals, please contact our direct producer inquiry line at (310) 555-BEAT. Studio sessions can be booked directly at 450 Soundway Ave, Los Angeles, CA.
+          </p>
+</article>
+</div>
+</div>
+</div>
+<!-- Carousel / Recommendations: You Might Also Like -->
+<section class="w-full px-gutter mt-space-xl">
+<div class="flex items-center justify-between mb-space-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-widest">Recommended Sounds</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">You Might Also Like</h2>
+</div>
+<a class="inline-flex items-center gap-space-xs font-title-lg text-body-md text-primary hover:text-primary-fixed-dim transition-colors group" data-path="beats" href="beats.html">
+<span>View All</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<!-- Recommendations Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Item 1: Neon Skyline -->
+<div class="group bg-surface-container rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all flex flex-col">
+<div class="relative w-full aspect-square overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Futuristic cyber metropolis with hot magenta and cyan wireframe grids, synthwave sunset aesthetic, sharp angular high-res digital art album cover style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy3p3sgsFwzQepFZroaB7r7_LaxA1Qzp7youYxuVBoqnhhRoomDiKIoikQ8imlWmvwdNGEgnwnhtJyxpSFIMg09GkxRKCp59VtMdRtIyPumByDa2-DxmfcEL_HiQyxEvkUBRM9MIL18GDTQZKgCpn-GCm5Q-dH0ZmuWgtgW4G-wZL6QKdteqdlb---O19wjnsBVOH5pcCFpq47Z_nL_CDt0CRgVYOE32p-Q6ufgFA">
+<div class="absolute top-3 left-3 px-space-sm py-1 rounded bg-error-container text-on-error-container font-label-numeric text-label-numeric font-bold uppercase shadow-sm">
+            Hot
+          </div>
+<button class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-surface-container-high/90 text-primary flex items-center justify-center shadow-lg hover:bg-primary hover:text-on-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[22px]">play_arrow</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col justify-between flex-1">
+<div>
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Neon Skyline</h4>
+<span class="font-label-numeric text-title-lg font-bold text-primary">$39.99</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-space-xs">
+<span>130 BPM</span>
+<span>•</span>
+<span>Synthwave</span>
+</p>
+</div>
+<div class="pt-space-md mt-space-sm flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Includes WAV + Stems</span>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-fixed text-on-surface font-title-lg text-body-sm transition-colors shadow-sm" type="button">
+              Quick Buy
+            </button>
+</div>
+</div>
+</div>
+<!-- Item 2: West Coast Bounce -->
+<div class="group bg-surface-container rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all flex flex-col">
+<div class="relative w-full aspect-square overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Lowrider cruising palm tree lined boulevard in Los Angeles during golden hour dusk, deep chrome luster, golden sunset reflections, G-funk West Coast aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBakO72YngO5-gqU_19xiUQaR6sKShmC-BwsKOOIT-SzXmlaU7XglUzcjGPfb2q5Z02qvia59aipHqioHYh9ZiRUHV-P1RUxIJy-LZaO6vahz0Q1-f81z-HM0ffN2ZAJCiQj7ZhxVIPKn8pOaxbmq3hPAPzgWssXa7AfSdgmi1ZoOFG4-UoHY2u4lwXSrAbBdE7nGn5Vx8FOEeJ2xXBoJxJqEr4QzGmAPoVmAjnbAg">
+<div class="absolute top-3 left-3 px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container font-label-numeric text-label-numeric font-bold uppercase shadow-sm">
+            New
+          </div>
+<button class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-surface-container-high/90 text-primary flex items-center justify-center shadow-lg hover:bg-primary hover:text-on-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[22px]">play_arrow</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col justify-between flex-1">
+<div>
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">West Coast Bounce</h4>
+<span class="font-label-numeric text-title-lg font-bold text-primary">$49.99</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-space-xs">
+<span>95 BPM</span>
+<span>•</span>
+<span>G-Funk</span>
+</p>
+</div>
+<div class="pt-space-md mt-space-sm flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Includes WAV + Stems</span>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-fixed text-on-surface font-title-lg text-body-sm transition-colors shadow-sm" type="button">
+              Quick Buy
+            </button>
+</div>
+</div>
+</div>
+<!-- Item 3: 808 Heaven Vol 4 -->
+<div class="group bg-surface-container rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all flex flex-col">
+<div class="relative w-full aspect-square overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Abstract metallic bass speaker cone vibrating violently with dark cyan and purple sonic pressure waves, cinematic 3D sound visualizer, audio hardware packaging design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEMEHSLUTPiTKqKG5yodRup8BGV2wqdSCg_qCH06ig5_94Lgbozd9VXfFinra1fhdHmti81LCwI_q7Qruk8EaOa9_WdOYrw53lZLL-cviS3Z9PHzgFuBj-e29YZqEqq32iuVkN1r1mjmfL4F33f198nVAa6M2vjCTUoYh1NJ5LZ73Ny3snwHX0qBKK9Sg132JC9-X2e5xBW83wX78tLP3Vqxu93Mevd8kbSnDFdaI">
+<div class="absolute top-3 left-3 px-space-sm py-1 rounded bg-tertiary-container text-on-tertiary-container font-label-numeric text-label-numeric font-bold uppercase shadow-sm">
+            Sale
+          </div>
+<button class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-surface-container-high/90 text-primary flex items-center justify-center shadow-lg hover:bg-primary hover:text-on-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[22px]">play_arrow</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col justify-between flex-1">
+<div>
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">808 Heaven Vol 4</h4>
+<span class="font-label-numeric text-title-lg font-bold text-primary">$29.99</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-space-xs">
+<span>Drum Kit</span>
+<span>•</span>
+<span>150+ Sounds</span>
+</p>
+</div>
+<div class="pt-space-md mt-space-sm flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Instant Zip (.WAV)</span>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-fixed text-on-surface font-title-lg text-body-sm transition-colors shadow-sm" type="button">
+              Quick Buy
+            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Sticky Purchase Bottom Action Bar -->
+<aside class="fixed bottom-0 left-0 w-full z-40 bg-surface/90 backdrop-blur-xl shadow-[0_-8px_24px_rgba(0,0,0,0.6)]">
+<div class="h-20 w-full px-gutter flex items-center justify-between max-w-7xl mx-auto">
+<!-- Price & License Type -->
+<div class="flex items-center gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md text-on-surface font-bold leading-none">$49.99</span>
+<span class="font-label-numeric text-label-numeric text-on-surface-variant">USD</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary uppercase font-medium tracking-wide">Instant Lease</span>
+</div>
+<div class="hidden sm:flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">download</span>
+<span>WAV + MP3 Included</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-space-sm">
+<!-- Favorite Heart Icon Button -->
+<button aria-label="Add to favorites" class="w-12 h-12 rounded-lg bg-surface-container-high hover:bg-surface-bright flex items-center justify-center text-on-surface-variant hover:text-error transition-colors shadow-sm" id="fav-btn" type="button">
+<span class="material-symbols-outlined text-[24px]">favorite</span>
+</button>
+<!-- Primary Add to Cart / Checkout -->
+<button class="inline-flex items-center justify-center gap-space-sm px-space-lg py-space-sm bg-primary-container text-on-primary-fixed font-title-lg text-body-md rounded-lg shadow-[0_0_24px_rgba(0,212,240,0.45)] hover:brightness-110 active:scale-98 transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+<span>Add to Cart · $49.99</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Micro-interactions Script -->
+<script>
+    (function initBeatDetails() {
+      // Toggle play/pause icon state
+      const playBtn = document.getElementById('play-pause-btn');
+      if (playBtn) {
+        let isPlaying = false;
+        playBtn.addEventListener('click', () => {
+          isPlaying = !isPlaying;
+          const icon = playBtn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = isPlaying ? 'pause' : 'play_arrow';
+          }
+        });
+      }
+
+      // Stem toggle buttons
+      const stemButtons = document.querySelectorAll('.stem-toggle');
+      stemButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('bg-primary-container');
+          btn.classList.toggle('text-on-primary-fixed');
+          btn.classList.toggle('text-primary');
+        });
+      });
+
+      // Favorite toggle
+      const favBtn = document.getElementById('fav-btn');
+      if (favBtn) {
+        let isFav = false;
+        favBtn.addEventListener('click', () => {
+          isFav = !isFav;
+          const icon = favBtn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            if (isFav) {
+              icon.style.fontVariationSettings = "'FILL' 1";
+              favBtn.classList.add('text-error');
+              favBtn.classList.remove('text-on-surface-variant');
+            } else {
+              icon.style.fontVariationSettings = "'FILL' 0";
+              favBtn.classList.remove('text-error');
+              favBtn.classList.add('text-on-surface-variant');
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="w-full px-gutter py-space-xl"><div class="grid grid-cols-1 md:grid-cols-3 gap-space-xl mb-space-xl"><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Catalog</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="beats" href="beats.html">Trap Beats</a></li><li><a class="hover:text-primary transition-colors" data-path="beats" href="beats.html">R&amp;B Instrumentals</a></li><li><a class="hover:text-primary transition-colors" data-path="beats" href="beats.html">Drill Audio Kits</a></li></ul></div><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Services</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="services" href="services.html">Mixing &amp; Stems</a></li><li><a class="hover:text-primary transition-colors" data-path="services" href="services.html">Analog Mastering</a></li><li><a class="hover:text-primary transition-colors" data-path="services" href="services.html">Custom Beat Production</a></li></ul></div><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Support</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" href="#">Licensing Guide &amp; Rights</a></li><li><a class="hover:text-primary transition-colors" href="#">Studio FAQ</a></li><li><a class="hover:text-primary transition-colors" href="#">Contact Engineering</a></li></ul></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-sm text-body-sm"><p>© 2026 BeatVault Studio, 450 Soundway Ave, Los Angeles, CA</p><div class="flex items-center gap-space-md"><span class="text-primary flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px]">graphic_eq</span>24-Bit / 48kHz Master Grade</span></div></div></div></footer>
+
+<!-- Cart Slide-Over Drawer Modal Backdrop & Container -->
+<div id="cart-drawer-overlay" class="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm transition-opacity duration-300">
+  <!-- Drawer Panel -->
+  <aside class="w-full max-w-lg bg-[#121414] border-l border-[#262B2C] h-full flex flex-col shadow-2xl relative z-50 text-on-surface overflow-hidden">
+    
+    <!-- Drawer Header -->
+    <div class="p-5 border-b border-[#262B2C] flex items-center justify-between bg-surface-container-lowest/80 backdrop-blur-md">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-primary-container/15 flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="font-headline-sm text-[18px] font-bold text-on-surface tracking-tight leading-none">Your Cart</h2>
+            <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-fixed font-label-numeric text-[11px] font-bold">1 item</span>
+          </div>
+          <div class="flex items-center gap-1.5 mt-1 text-[12px] text-primary">
+            <span class="material-symbols-outlined text-[14px]">lock</span>
+            <span class="font-label-numeric font-medium tracking-wide uppercase text-[11px]">256-Bit SSL Encrypted Checkout</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" onclick="document.getElementById('cart-drawer-overlay').classList.add('hidden')" class="w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-bright flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" aria-label="Close cart">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <!-- Scrollable Drawer Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      
+      <!-- Cart Item Card -->
+      <div class="p-4 rounded-xl bg-surface-container border border-[#262B2C] relative group hover:border-primary/40 transition-colors shadow-sm">
+        <div class="flex gap-3.5 items-start">
+          <div class="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 shadow-md border border-[#262B2C]">
+            <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB5JSKgZjio6SKo7G42OJOrM5p2Ei3zVNZg6ZadKrsrMOwjxQUHXqDLTDkWGxjG_nbFJuf47A4ZTBQTjOD-AS26HqV1Kb-QpZcaZBB0yeDV778S1E9LxkulIhAfdMuBmVRE0QaoV-9IbEFQg6sApsxyIFo54cGGbTTjNUd980XBfjJO2svlTqoRtI9a5xdDuvk2Gr900O1rThq-fMtNIwgeuhZG2X5yGHOYbv0lWM" alt="Midnight in Tokyo cover artwork">
+            <div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-title-lg text-[16px] font-bold text-on-surface truncate">Midnight in Tokyo</h3>
+                <p class="text-body-sm text-[12px] text-on-surface-variant">Trap Beat • 142 BPM • D min</p>
+              </div>
+              <button type="button" class="text-on-surface-variant hover:text-error transition-colors p-1" title="Remove from cart">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+              </button>
+            </div>
+
+            <!-- Tier Badge & Price -->
+            <div class="mt-3 flex items-center justify-between pt-2 border-t border-[#262B2C]/70">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#181A1B] border border-[#262B2C] text-xs">
+                <span class="material-symbols-outlined text-primary text-[14px]">verified</span>
+                <span class="text-[12px] font-medium text-on-surface">Standard WAV Lease</span>
+                <span class="material-symbols-outlined text-on-surface-variant text-[14px] cursor-pointer hover:text-primary">expand_more</span>
+              </div>
+              <span class="font-label-numeric text-[16px] font-bold text-primary">$49.99</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Included Features Pill List -->
+        <div class="mt-3 pt-3 border-t border-[#262B2C]/50 flex flex-wrap gap-1.5">
+          <span class="text-[11px] px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-numeric flex items-center gap-1"><span class="material-symbols-outlined text-[12px] text-primary">check</span>Untagged WAV</span>
+          <span class="text-[11px] px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-numeric flex items-center gap-1"><span class="material-symbols-outlined text-[12px] text-primary">check</span>Tagged MP3</span>
+          <span class="text-[11px] px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-numeric flex items-center gap-1"><span class="material-symbols-outlined text-[12px] text-primary">check</span>License PDF</span>
+          <span class="text-[11px] px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-numeric flex items-center gap-1"><span class="material-symbols-outlined text-[12px] text-primary">check</span>500k Streams</span>
+        </div>
+      </div>
+
+      <!-- Lease Agreement Terms & Verification Card -->
+      <div class="rounded-xl bg-[#181A1B] border border-[#262B2C] p-4 shadow-md">
+        <div class="flex items-center justify-between pb-3 border-b border-[#262B2C]">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary text-[20px]">contract</span>
+            <h4 class="font-title-lg text-[14px] font-bold text-on-surface">Lease Agreement &amp; Rights Summary</h4>
+          </div>
+          <span class="text-[11px] uppercase font-bold tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded">Verified Contract</span>
+        </div>
+        
+        <ul class="mt-3 space-y-2 text-[12px] text-on-surface-variant">
+          <li class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5">task_alt</span>
+            <span><strong class="text-on-surface font-semibold">100% Artist Keep</strong> of Publishing &amp; Performance Royalties (50/50 Master split)</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5">task_alt</span>
+            <span>Up to <strong class="text-on-surface font-semibold">500,000 commercial streams</strong> across Spotify, Apple Music, and Amazon</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5">task_alt</span>
+            <span><strong class="text-on-surface font-semibold">1 Monetized Music Video</strong> on YouTube / Socials</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5">task_alt</span>
+            <span>Non-exclusive license with <strong class="text-on-surface font-semibold">instant direct download</strong> of stems &amp; signed agreement</span>
+          </li>
+        </ul>
+
+        <!-- Agreement Checkbox -->
+        <label class="mt-4 pt-3 border-t border-[#262B2C] flex items-start gap-2.5 cursor-pointer group">
+          <input type="checkbox" checked="" class="mt-0.5 rounded border-[#262B2C] bg-[#121414] text-primary-container focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#00d4f0] w-4 h-4">
+          <span class="text-[11px] leading-snug text-on-surface-variant group-hover:text-on-surface transition-colors">
+            I agree to the <span class="text-primary underline cursor-pointer">BeatVault Commercial Lease Terms</span> and understand that resale or unauthorized redistribution is strictly prohibited.
+          </span>
+        </label>
+      </div>
+
+      <!-- Payment Method Selector -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-label-sm text-[12px] uppercase font-semibold text-on-surface-variant tracking-wider">Payment Method</span>
+          <span class="text-[11px] text-primary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">lock</span> Encrypted</span>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" class="py-2.5 px-2 rounded-lg bg-surface-container border border-primary text-primary flex flex-col items-center justify-center gap-1 text-[11px] font-medium shadow-[0_0_12px_rgba(0,212,240,0.15)]">
+            <span class="material-symbols-outlined text-[18px]">credit_card</span>
+            <span>Card</span>
+          </button>
+          <button type="button" class="py-2.5 px-2 rounded-lg bg-surface-container border border-[#262B2C] hover:border-outline text-on-surface-variant hover:text-on-surface flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors">
+            <span class="material-symbols-outlined text-[18px]">phone_iphone</span>
+            <span>Apple Pay</span>
+          </button>
+          <button type="button" class="py-2.5 px-2 rounded-lg bg-surface-container border border-[#262B2C] hover:border-outline text-on-surface-variant hover:text-on-surface flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors">
+            <span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+            <span>PayPal</span>
+          </button>
+          <button type="button" class="py-2.5 px-2 rounded-lg bg-surface-container border border-[#262B2C] hover:border-outline text-on-surface-variant hover:text-on-surface flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors">
+            <span class="material-symbols-outlined text-[18px]">currency_bitcoin</span>
+            <span>Crypto</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Drawer Footer / Summary & Checkout -->
+    <div class="p-5 border-t border-[#262B2C] bg-surface-container-lowest space-y-4">
+      <!-- Cost Breakdown -->
+      <div class="space-y-1.5 text-[13px] font-label-numeric">
+        <div class="flex justify-between text-on-surface-variant">
+          <span>Subtotal</span>
+          <span class="text-on-surface font-semibold">$49.99</span>
+        </div>
+        <div class="flex justify-between text-on-surface-variant">
+          <span>Smart Contract Rights Clearance</span>
+          <span class="text-primary font-semibold">FREE ($0.00)</span>
+        </div>
+        <div class="flex justify-between pt-2 border-t border-[#262B2C] text-[16px] font-bold text-on-surface">
+          <span>Total</span>
+          <span class="text-primary text-[18px]">$49.99 <span class="text-[12px] font-normal text-on-surface-variant">USD</span></span>
+        </div>
+      </div>
+
+      <!-- Checkout CTA Button -->
+      <button type="button" class="w-full py-3.5 px-4 rounded-xl bg-primary-container text-on-primary-fixed font-title-lg text-[15px] font-bold flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(0,212,240,0.4)] hover:brightness-110 active:scale-98 transition-all">
+        <span class="material-symbols-outlined text-[20px]">lock</span>
+        <span>Complete Checkout · $49.99</span>
+        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+      </button>
+
+      <p class="text-center text-[11px] text-on-surface-variant flex items-center justify-center gap-1.5">
+        <span class="material-symbols-outlined text-[14px] text-secondary">mark_email_read</span>
+        <span>Instant download link &amp; stems delivered immediately to your email</span>
+      </p>
+    </div>
+
+  </aside>
+</div><script>
+(function(){
+  var box=document.getElementById('dmo-toasts');
+  function toast(title,msg,ms){
+    var el=document.createElement('div');
+    el.className='dmo-toast';
+    el.setAttribute('role','status');
+    el.innerHTML='<span class="dmo-ico">i</span><div><strong></strong><span></span></div><button class="dmo-x" aria-label="Dismiss">×</button>';
+    el.querySelector('strong').textContent=title;
+    el.querySelector('span:not(.dmo-ico)').textContent=msg;
+    box.appendChild(el);
+    requestAnimationFrame(function(){el.classList.add('show');});
+    var close=function(){el.classList.remove('show');setTimeout(function(){el.remove();},250);};
+    el.querySelector('.dmo-x').onclick=close;
+    if(ms)setTimeout(close,ms);
+    return el;
+  }
+  window.demoToast=toast;
+
+  // Welcome toast — once per browser session
+  var seen=false;
+  try{seen=sessionStorage.getItem('dmo-welcome')==='1';sessionStorage.setItem('dmo-welcome','1');}catch(e){}
+  if(!seen){
+    setTimeout(function(){
+      toast('You’re viewing a demo','BeatVault is a showcase version of a beats & production store. Browse every screen freely — nothing can be bought and no data is sent anywhere.',9000);
+    },600);
+  }
+
+  // "All screens" menu
+  var btn=document.getElementById('dmo-menu-btn'),menu=document.getElementById('dmo-menu');
+  btn.addEventListener('click',function(e){e.stopPropagation();var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+  document.addEventListener('click',function(e){if(!menu.contains(e.target)&&e.target!==btn){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+
+  var last=0;
+  function demoNote(msg){
+    var now=Date.now(); if(now-last<1500)return; last=now;
+    toast('Demo only',msg||'This action isn’t connected in the showcase version.',3500);
+  }
+
+  // Links that go nowhere
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#"]');
+    if(a&&!a.hasAttribute('onclick')){e.preventDefault();demoNote('This link isn’t wired up in the showcase version. Use “All screens” to explore.');}
+  });
+
+  // No form ever submits
+  document.addEventListener('submit',function(e){e.preventDefault();demoNote('Forms are disabled in the demo — nothing is sent or stored.');},true);
+
+  // Payment fields are read-only so nobody types a real card
+  ['card-number','card-expiry','card-cvc','cardholder-name'].forEach(function(id){
+    var f=document.getElementById(id);
+    if(f){f.readOnly=true;f.classList.add('dmo-ro');f.setAttribute('autocomplete','off');
+      f.addEventListener('focus',function(){demoNote('Payment fields are disabled in the demo. Please don’t enter real card details.');});}
+  });
+
+  // Purchase / pay buttons explain themselves
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');
+    if(!b||b.closest('#dmo-bar')||b.closest('.dmo-toast'))return;
+    var t=(b.textContent||'').toLowerCase();
+    if(/(pay|complete purchase|place order|checkout|confirm payment|pagar)/.test(t)){
+      demoNote('Checkout is disabled in the showcase version — no payment is processed.');
+    }
+  });
+})();
+</script>
+</body></html>

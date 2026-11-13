@@ -1,0 +1,1953 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>Invoices &amp; fiscal vault · BeatVault Demo</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Outfit:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link rel="stylesheet" href="css/invoices.css"/><meta name="description" content="BeatVault — showcase demo of a beats, stems and mixing-services store UI. Concept project by Damian Lonare. No real transactions."/>
+<style id="demo-chrome">
+:root{--dmo-h:40px}
+body{padding-top:var(--dmo-h)!important}
+body>header.fixed{top:var(--dmo-h)!important}
+#dmo-bar{position:fixed;top:0;left:0;right:0;height:var(--dmo-h);z-index:2147483000;display:flex;align-items:center;gap:12px;padding:0 16px;
+  background:linear-gradient(90deg,#1b1340,#0e2a33);color:#e3e2e2;font:500 13px/1 Geist,system-ui,sans-serif;border-bottom:1px solid rgba(140,235,255,.25)}
+#dmo-bar .dmo-pill{flex:none;background:#00d4f0;color:#001f25;font-weight:700;font-size:11px;letter-spacing:.08em;padding:5px 8px;border-radius:999px}
+#dmo-bar .dmo-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#bac9cd}
+#dmo-bar .dmo-txt b{color:#e3e2e2;font-weight:600}
+#dmo-bar button,#dmo-bar .dmo-link{flex:none;background:rgba(255,255,255,.08);color:#e3e2e2;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer;text-decoration:none}
+#dmo-bar button:hover,#dmo-bar .dmo-link:hover{background:rgba(140,235,255,.16)}
+#dmo-menu{position:fixed;top:calc(var(--dmo-h) + 6px);right:12px;z-index:2147483001;width:280px;max-height:calc(100vh - 70px);overflow:auto;display:none;
+  background:#1a1c1c;border:1px solid #3c494c;border-radius:12px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.6);font:14px/1.3 Geist,system-ui,sans-serif}
+#dmo-menu.open{display:block}
+#dmo-menu .dmo-grp{color:#8cebff;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:10px 10px 4px}
+#dmo-menu a{display:block;color:#e3e2e2;text-decoration:none;padding:8px 10px;border-radius:8px}
+#dmo-menu a:hover{background:#292a2a}
+#dmo-menu a.dmo-cur{background:rgba(0,212,240,.14);color:#8cebff}
+#dmo-toasts{position:fixed;right:16px;bottom:16px;z-index:2147483002;display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:none}
+.dmo-toast{pointer-events:auto;max-width:360px;background:#1f2020;color:#e3e2e2;border:1px solid rgba(140,235,255,.3);border-radius:12px;padding:14px 16px;
+  box-shadow:0 14px 40px rgba(0,0,0,.55);font:14px/1.45 Geist,system-ui,sans-serif;display:flex;gap:12px;align-items:flex-start;
+  opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s}
+.dmo-toast.show{opacity:1;transform:none}
+.dmo-toast .dmo-ico{flex:none;width:28px;height:28px;border-radius:50%;background:#00d4f0;color:#001f25;display:flex;align-items:center;justify-content:center;font-weight:800}
+.dmo-toast strong{display:block;margin-bottom:2px}
+.dmo-toast .dmo-x{flex:none;background:none;border:0;color:#859397;font-size:18px;line-height:1;cursor:pointer;padding:0 2px}
+.dmo-ro{opacity:.75;cursor:not-allowed}
+@media (max-width:640px){#dmo-bar .dmo-hide-sm{display:none}#dmo-bar .dmo-txt{font-size:12px}}
+</style>
+<script>
+/* Fallback artwork when a Stitch-hosted image can't load (they may expire). */
+(function(){
+  var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23062a33'/><stop offset='.55' stop-color='%231a1c1c'/><stop offset='1' stop-color='%23211547'/></linearGradient></defs><rect width='400' height='400' fill='url(%23g)'/><g fill='none' stroke='%2300d4f0' stroke-width='6' stroke-linecap='round' opacity='.55'><path d='M120 200v0M150 175v50M180 150v100M210 185v30M240 140v120M270 170v60M300 195v10'/></g></svg>";
+  var FALLBACK="data:image/svg+xml,"+svg.replace(/</g,'%3C').replace(/>/g,'%3E');
+  document.addEventListener('error',function(e){
+    var t=e.target;
+    if(t&&t.tagName==='IMG'&&t.src!==FALLBACK){t.src=FALLBACK;t.style.objectFit='cover';}
+  },true);
+})();
+</script>
+</head><body class="bg-background font-body-md text-on-surface antialiased min-h-screen selection:bg-primary-container selection:text-on-primary-fixed"><div id="dmo-bar" role="region" aria-label="Demo notice">
+  <span class="dmo-pill">DEMO</span>
+  <span class="dmo-txt"><b>Showcase version</b><span class="dmo-hide-sm"> · Concept UI for a beats, stems &amp; mixing store. No real purchases, payments or accounts.</span></span>
+  <button type="button" id="dmo-menu-btn" aria-expanded="false" aria-controls="dmo-menu">All screens ▾</button>
+  <a class="dmo-link dmo-hide-sm" href="https://damianlonare.com" target="_blank" rel="noopener">By Damian Lonare ↗</a>
+</div>
+<nav id="dmo-menu" aria-label="All demo screens"><div class="dmo-grp">Storefront</div><a href="index.html">Home</a><a href="beats.html">Beats catalog</a><a href="beat.html">Beat details &amp; licenses</a><a href="packs.html">Sample packs</a><a href="services.html">Services</a><a href="checkout.html">Checkout</a><a href="order-confirmation.html">Order confirmation &amp; stems</a><div class="dmo-grp">Client area</div><a href="purchases.html">Purchases &amp; license vault</a><a href="mixing-intake.html">Mixing intake &amp; stem upload</a><a href="mixing-queue.html">Mixing session queue</a><a href="custom-beat.html">Custom beat commission</a><a href="mix-revisions.html">Mix audition &amp; revisions</a><a href="approve-delivery.html">Approve final delivery</a><a href="approve-delivery-v2.html">Approve final delivery (v2)</a><div class="dmo-grp">Studio admin</div><a href="upload-release.html">Upload release</a><a href="catalog-moderation.html">Catalog moderation &amp; rights</a><a href="studio-ops.html">Studio operations &amp; escrow</a><a href="invoices.html" class="dmo-cur">Invoices &amp; fiscal vault</a></nav>
+<div id="dmo-toasts" aria-live="polite"></div>
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-20 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm group" data-path="home" href="index.html"><img alt="BeatVault Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA8TfPieyQb5GTyj5egHpmWT6b9oLAl2Yl78Q9z6TZyWxzhj_t2OmGwuVMXkPS0a-WJghVnVZTWimsSk0UmRjj0sFLIJRWJy9mZQUWkJZ-IUgugSfRMjcAWQCUdN6gl_2265lNxKIh4TkVLddkxlcht6bNd0NH6lB_bMP2hJ1M0YiAf8A-HmgwkVWrwEh8e-hScES4B9zvVolejXaTLZu7LhPy1ARGJuyFcfKrpKGWF"><span class="font-title-lg text-title-lg tracking-tight text-on-surface group-hover:text-primary transition-colors">BeatVault</span></a><nav class="hidden md:flex items-center gap-space-xs pl-space-md" data-active-classes="bg-surface-container-high text-primary font-bold rounded-lg shadow-[0_0_12px_rgba(0,212,240,0.15)]"><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="home" href="index.html">Home</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="beats" href="beats.html">Beats</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="packs" href="packs.html">Packs</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="services" href="services.html">Services</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="my-purchases-&amp;-license-vault" href="purchases.html">Purchases</a><a aria-current="page" class="px-space-md py-space-sm transition-all bg-surface-container-high text-primary font-bold rounded-lg shadow-[0_0_12px_rgba(0,212,240,0.15)]" data-path="invoices-&amp;-fiscal-vault" href="invoices.html">Invoices &amp; Fiscal Vault</a></nav></div><div class="flex items-center gap-space-md"><div class="relative group"><button aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 text-on-surface transition-all" id="admin-console-trigger" type="button"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-numeric text-label-numeric uppercase tracking-wider text-primary font-semibold text-[11px]">Admin Console</span><span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-transform group-hover:rotate-180">expand_more</span></button><div class="absolute right-0 top-full mt-2 w-64 bg-surface-container-low border border-outline-variant/40 rounded-xl shadow-[0_12px_32px_-4px_rgba(0,0,0,0.7)] backdrop-blur-xl p-1.5 flex flex-col gap-0.5 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 z-50"><div class="px-3 py-2 border-b border-outline-variant/20 mb-1"><span class="block font-label-sm text-[10px] uppercase tracking-widest text-outline font-semibold">Studio Management</span><span class="block font-body-sm text-[11px] text-on-surface-variant">BeatVault Admin Suite</span></div><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface hover:bg-surface-container-high hover:text-primary font-body-md text-body-sm transition-all group/item" data-path="studio-operations-&amp;-escrow-command-center" href="studio-ops.html"><span class="font-medium">Studio Ops &amp; Escrow</span><span class="material-symbols-outlined text-[14px] text-primary opacity-0 group-hover/item:opacity-100 transition-opacity">arrow_forward</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface hover:bg-surface-container-high hover:text-primary font-body-md text-body-sm transition-all group/item" data-path="invoices-&amp;-fiscal-vault" href="invoices.html"><span class="font-medium">Invoices &amp; Fiscal Vault</span><span class="material-symbols-outlined text-[14px] text-primary opacity-0 group-hover/item:opacity-100 transition-opacity">arrow_forward</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface hover:bg-surface-container-high hover:text-primary font-body-md text-body-sm transition-all group/item" data-path="catalog-moderation" href="catalog-moderation.html"><span class="font-medium">Catalog &amp; Moderation</span><span class="material-symbols-outlined text-[14px] text-primary opacity-0 group-hover/item:opacity-100 transition-opacity">arrow_forward</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface hover:bg-surface-container-high hover:text-primary font-body-md text-body-sm transition-all group/item" data-path="producer-roster" href="#"><span class="font-medium">Producer Roster</span><span class="material-symbols-outlined text-[14px] text-primary opacity-0 group-hover/item:opacity-100 transition-opacity">arrow_forward</span></a></div></div><a class="hidden sm:inline-flex items-center px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="login" href="purchases.html">Sign in</a><a class="inline-flex items-center justify-center px-space-lg py-space-sm bg-primary-container text-on-primary-fixed font-title-lg text-body-md rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-98 transition-all" data-path="commissions" href="custom-beat.html">Commission Beat</a><button aria-label="View Cart" class="relative p-space-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" data-path="cart" type="button"><span class="material-symbols-outlined">shopping_bag</span><span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-primary-container text-on-primary-fixed font-label-sm text-label-sm flex items-center justify-center font-bold">3</span></button><a aria-label="User Profile" class="w-8 h-8 rounded-full bg-primary flex items-center justify-center cursor-pointer hover:brightness-110 transition-all" data-path="profile" href="purchases.html"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></a></div></div></header><main class="w-full pt-20 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Toast Notification System -->
+<div class="fixed bottom-6 right-6 z-[120] transform translate-y-32 opacity-0 pointer-events-none transition-all duration-300 max-w-md w-full" id="fiscal-toast">
+<div class="bg-surface-container-high rounded-xl p-4 shadow-2xl flex items-start gap-3 backdrop-blur-xl">
+<div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0" id="fiscal-toast-icon-wrap">
+<span class="material-symbols-outlined text-[18px]" id="fiscal-toast-icon">verified</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-title-lg text-title-lg text-on-surface font-semibold" id="fiscal-toast-title">Acción Fiscal Completada</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate" id="fiscal-toast-desc">Descarga iniciada con éxito.</p>
+</div>
+<button class="text-outline hover:text-on-surface p-1 transition-colors" onclick="hideFiscalToast()">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<!-- Top Hero / Context Overview -->
+<div class="w-full px-gutter py-space-lg flex flex-col gap-space-lg">
+<!-- Breadcrumb & Header Title -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 font-label-numeric text-label-sm text-primary uppercase tracking-widest font-semibold">
+<span class="material-symbols-outlined text-[16px]">account_balance</span>
+<span>Fiscal &amp; Tax Compliance Engine · CFDI 4.0</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="text-on-surface-variant normal-case">PAC Finkok Direct API</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Invoices &amp; Fiscal Vault</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+          Manage Mexican SAT electronic invoicing (CFDI 4.0), cross-border withholding tax certificates, and verified audit trails for music commissions, beat licenses, and multitrack stem deliveries.
+        </p>
+</div>
+<!-- Quick Action Buttons -->
+<div class="flex items-center gap-space-sm shrink-0 flex-wrap">
+<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-lg text-body-md transition-all" onclick="openExportZipModal()">
+<span class="material-symbols-outlined text-[18px] text-primary">folder_zip</span>
+<span>Export Monthly Package (.ZIP)</span>
+</button>
+<button class="inline-flex items-center gap-2 px-space-lg py-2.5 rounded-lg bg-primary-container text-on-primary-fixed font-title-lg text-body-md font-semibold hover:brightness-110 active:scale-95 transition-all shadow-md" onclick="openManualInvoiceModal()">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>+ Generate Manual CFDI 4.0</span>
+</button>
+</div>
+</div>
+<!-- KPI Metrics Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-sm">
+<!-- Metric 1: Tax Profile -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-2 justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Tax Profile Status</span>
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">RFC Verificado</span>
+</div>
+<div class="flex items-center gap-1 mt-1 text-primary">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span class="font-label-numeric text-[11px] font-semibold">Lista 69-B Sin Incidencias</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<!-- Metric 2: Fiscal Year YTD -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-2 justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">YTD Invoiced (2026)</span>
+<span class="material-symbols-outlined text-primary text-[18px]">monetization_on</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-1 font-label-numeric">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">$14,892.50</span>
+<span class="text-on-surface-variant font-label-sm text-[11px]">USD</span>
+</div>
+<span class="font-label-numeric text-[11px] text-secondary font-medium mt-0.5">≈ $253,172.50 MXN</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-label-numeric text-outline">
+<span>Target: $25k</span>
+<span class="text-primary font-semibold">59.5%</span>
+</div>
+</div>
+<!-- Metric 3: IVA Accounted -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-2 justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">IVA 16% Trasladado</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">receipt_long</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-1 font-label-numeric">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">$2,382.80</span>
+<span class="text-on-surface-variant font-label-sm text-[11px]">USD</span>
+</div>
+<span class="font-label-numeric text-[11px] text-on-surface-variant mt-0.5">≈ $40,507.60 MXN Declarado</span>
+</div>
+<div class="flex items-center gap-1 text-[10px] font-label-numeric text-primary">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+<span>Próxima Declaración: 17 Marzo</span>
+</div>
+</div>
+<!-- Metric 4: ISR Withheld -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-2 justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Retención ISR (RESICO)</span>
+<span class="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-label-numeric font-semibold">1.25%</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-1 font-label-numeric">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">$186.15</span>
+<span class="text-on-surface-variant font-label-sm text-[11px]">USD</span>
+</div>
+<span class="font-label-numeric text-[11px] text-on-surface-variant mt-0.5">Tasa preferencial aplicada</span>
+</div>
+<div class="flex items-center gap-1 text-[10px] font-label-numeric text-outline">
+<span class="material-symbols-outlined text-[12px] text-primary">check</span>
+<span>4 Retenciones timbradas</span>
+</div>
+</div>
+<!-- Metric 5: Auto Stamping status -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-2 justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">PAC Timbrado Directo</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-fixed text-[10px] font-label-numeric font-bold uppercase">Online</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-lg text-title-lg font-bold text-on-surface">Finkok / SAT</span>
+<span class="font-label-numeric text-[11px] text-primary font-semibold mt-0.5">Timbrado Ilimitado CFDI 4.0</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-label-numeric text-outline">
+<span>Latencia PAC: 142ms</span>
+<span class="text-primary font-semibold">SSL 256-Bit</span>
+</div>
+</div>
+</div>
+<!-- Segmented Navigation Tabs -->
+<div class="flex items-center gap-1 p-1 bg-surface-container-low rounded-xl overflow-x-auto">
+<button class="tab-button flex items-center gap-2 px-space-md py-2.5 rounded-lg font-title-lg text-body-md font-semibold transition-all shadow-sm shrink-0 text-on-surface-variant" id="tab-btn-invoices" onclick="switchTab('invoices')">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+<span>Issued &amp; Received Invoices (Facturas)</span>
+<span class="px-1.5 py-0.5 rounded-full bg-primary/20 text-primary font-label-numeric text-[10px]">25</span>
+</button>
+<button class="tab-button flex items-center gap-2 px-space-md py-2.5 rounded-lg hover:bg-surface-container hover:text-on-surface font-title-lg text-body-md transition-all shrink-0 bg-surface-container-high text-primary" id="tab-btn-sat-config" onclick="switchTab('sat-config')">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+<span>Mexican SAT Fiscal Setup (RFC &amp; CSD)</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<button class="tab-button flex items-center gap-2 px-space-md py-2.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-title-lg text-body-md transition-all shrink-0" id="tab-btn-withholding" onclick="switchTab('withholding')">
+<span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>
+<span>Tax Withholding &amp; Annual Constancias</span>
+</button>
+<button class="tab-button flex items-center gap-2 px-space-md py-2.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-title-lg text-body-md transition-all shrink-0" id="tab-btn-intl-vat" onclick="switchTab('intl-vat')">
+<span class="material-symbols-outlined text-[18px]">public</span>
+<span>International VAT &amp; W-8BEN / 1099</span>
+</button>
+</div>
+<!-- TAB 1: Invoices Ledger (Active by Default) -->
+<div class="flex flex-col gap-space-lg hidden" id="tab-content-invoices">
+<!-- Search & Filtering Hub -->
+<div class="p-3.5 px-4 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-between gap-3 animate-fadeIn"><div class="flex items-center gap-3"><div class="w-7 h-7 rounded-lg bg-primary-container text-on-primary-fixed flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">verified</span></div><div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2"><span class="font-title-lg text-body-sm font-bold text-on-surface">Checkout Factura CFDI 4.0 Timbrada</span><span class="hidden sm:inline text-outline">•</span><span class="font-body-sm text-[12px] text-on-surface-variant">Orden <strong class="text-primary font-label-numeric">#BV-2026-0845</strong> (STERLING AUDIO LABS SA DE CV) · Timbrado via Finkok PAC en 118ms</span></div></div><div class="flex items-center gap-2"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary-container text-on-primary-fixed font-label-numeric text-[10px] font-bold uppercase tracking-wider"><span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest animate-pulse"></span> En Vivo</span><button onclick="this.closest('.animate-fadeIn').remove()" class="text-outline hover:text-on-surface p-1 transition-colors"><span class="material-symbols-outlined text-[16px]">close</span></button></div></div><div class="p-space-md rounded-2xl bg-surface-container flex flex-col gap-space-md">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-sm">
+<!-- Search input -->
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-body-md text-body-md placeholder-outline focus:outline-none focus:ring-1 focus:ring-primary shadow-inner" id="invoice-search-input" onkeyup="filterInvoicesTable()" placeholder="Search by UUID Folio Fiscal, Beat title, buyer name, or invoice #..." type="text">
+</div>
+<!-- Quick Dropdowns -->
+<div class="flex items-center gap-space-xs flex-wrap">
+<select class="px-3 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-body-md text-body-sm focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer" id="filter-fiscal-type" onchange="filterInvoicesTable()">
+<option value="all">All Invoice Types</option>
+<option value="ingreso">Ingreso (Sales / Beats)</option>
+<option value="egreso">Egreso (Royalty Payouts)</option>
+<option value="global">Factura Global SAT</option>
+</select>
+<select class="px-3 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-body-md text-body-sm focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer" id="filter-status" onchange="filterInvoicesTable()">
+<option value="all">All Statuses</option>
+<option value="timbrada">Timbrada SAT (Valid)</option>
+<option value="pendiente">Pendiente Timbrado</option>
+<option value="cancelada">Cancelada</option>
+</select>
+<select class="px-3 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-body-md text-body-sm focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer" id="filter-currency" onchange="filterInvoicesTable()">
+<option value="all">All Currencies</option>
+<option value="USD">USD ($)</option>
+<option value="MXN">MXN ($)</option>
+</select>
+<button class="p-2.5 rounded-xl bg-surface-container-high hover:bg-surface-bright text-outline hover:text-on-surface transition-colors" onclick="resetFilters()" title="Reset Filters">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+</button>
+</div>
+</div>
+<!-- Filter tag presets -->
+<div class="flex items-center gap-space-xs overflow-x-auto text-body-sm">
+<span class="font-label-sm text-outline uppercase tracking-wider text-[11px] mr-1">Rápidos:</span>
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-numeric text-[12px] transition-colors" onclick="applyPresetFilter('ingreso')">Ventas Beats (Ingreso)</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-numeric text-[12px] transition-colors" onclick="applyPresetFilter('egreso')">Retenciones Productores</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-numeric text-[12px] transition-colors" onclick="applyPresetFilter('resico')">RESICO 1.25%</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-numeric text-[12px] transition-colors" onclick="applyPresetFilter('global')">Venta Mostrador Público</button>
+</div>
+</div>
+<!-- Main Ledger Table View -->
+<div class="rounded-2xl bg-surface-container overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-4">Folio / Emisión</th>
+<th class="py-3 px-4">UUID Timbre Fiscal (SAT)</th>
+<th class="py-3 px-4">Concepto / Servicio de Audio</th>
+<th class="py-3 px-4">Receptor / RFC</th>
+<th class="py-3 px-4 text-right">Subtotal &amp; Impuestos</th>
+<th class="py-3 px-4 text-center">Estado Fiscal</th>
+<th class="py-3 px-4 text-center">Archivos CFDI</th>
+<th class="py-3 px-4 text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high font-body-md text-body-sm text-on-surface" id="invoices-table-body"><tr class="hover:bg-surface-container-high/60 transition-colors invoice-row bg-primary/[0.03]" data-currency="USD" data-status="timbrada" data-text="midnight in tokyo 808 mafia essentials sterling audio labs sira950124tr3 bv-2026-0845 7f129b84-4e10-4821-b892-f19024bce601" data-type="ingreso"><td class="py-3.5 px-4"><div class="flex flex-col"><div class="flex items-center gap-1.5"><span class="font-label-numeric font-bold text-primary">BV-2026-0845</span><span class="px-1.5 py-0.2 rounded bg-primary/20 text-primary text-[9px] font-label-numeric font-bold uppercase tracking-wider flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Recién Pagado</span></div><span class="text-[11px] font-label-numeric text-outline mt-0.5">18 Feb 2026 · 14:48</span></div></td><td class="py-3.5 px-4"><div class="flex items-center gap-1 font-label-numeric text-[11px] text-on-surface-variant max-w-[190px]"><span class="material-symbols-outlined text-primary text-[14px]">shield</span><span class="truncate" title="7F129B84-4E10-4821-B892-F19024BCE601">7F129B84-4E10-4821-B892...</span></div><span class="text-[10px] font-label-numeric text-primary">Certificado SAT: Finkok PAC</span></td><td class="py-3.5 px-4"><div class="flex flex-col max-w-xs"><span class="font-semibold text-on-surface truncate">Midnight In Tokyo (Trap Beat) + 808 Mafia Essentials V2</span><div class="flex items-center gap-1.5 mt-0.5"><span class="px-1.5 py-0.2 rounded bg-surface-container-high text-[10px] font-label-numeric text-outline">Clave SAT: 82131603</span><span class="text-[10px] text-on-surface-variant truncate">24-Bit WAV + Stems Unpacker</span></div></div></td><td class="py-3.5 px-4"><div class="flex flex-col"><span class="font-medium text-on-surface truncate">STERLING AUDIO LABS SA DE CV</span><div class="flex items-center gap-1 font-label-numeric text-[11px] text-primary"><span>SIRA950124TR3</span><span class="text-outline text-[10px]">(Uso: G03 · RESICO)</span></div></div></td><td class="py-3.5 px-4 text-right"><div class="flex flex-col items-end font-label-numeric"><span class="font-bold text-on-surface text-body-md">$59.19 USD</span><span class="text-[10px] text-outline">Sub: $51.03 + IVA $8.16</span><span class="text-[10px] text-secondary">≈ $1,006.23 MXN</span></div></td><td class="py-3.5 px-4 text-center"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-label-numeric font-semibold"><span class="material-symbols-outlined text-[13px] text-primary">check_circle</span><span>Timbrada SAT</span></span></td><td class="py-3.5 px-4 text-center"><div class="inline-flex items-center gap-1"><button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-primary font-label-numeric text-[11px] font-bold transition-colors" onclick="downloadCfdiFile('BV-2026-0845', 'PDF')" title="Descargar Representación Impresa PDF">PDF</button><button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-secondary font-label-numeric text-[11px] font-bold transition-colors" onclick="downloadCfdiFile('BV-2026-0845', 'XML')" title="Descargar XML CFDI 4.0 Timbrado">XML</button></div></td><td class="py-3.5 px-4 text-right"><div class="flex items-center justify-end gap-1"><button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary transition-colors" onclick="openCfdiInspector('BV-2026-0845')" title="Ver Detalle y Sellos SAT"><span class="material-symbols-outlined text-[18px]">visibility</span></button><button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" onclick="resendCfdiEmail('BV-2026-0845', 'accounting@sterlingaudio.com')" title="Reenviar por Correo Electrónico"><span class="material-symbols-outlined text-[18px]">mail</span></button></div></td></tr>
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors invoice-row" data-currency="USD" data-status="timbrada" data-text="exclusive beat license midnight tokyo alejandro silva sira950124tr3 bv-2026-0842 4a8b3c12-98f1-4e7b-a320-1d8a9f32bc44" data-type="ingreso">
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-label-numeric font-bold text-primary">BV-2026-0842</span>
+<span class="text-[11px] font-label-numeric text-outline">18 Feb 2026 · 14:32</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1 font-label-numeric text-[11px] text-on-surface-variant max-w-[190px]">
+<span class="material-symbols-outlined text-primary text-[14px]">shield</span>
+<span class="truncate">4A8B3C12-98F1-4E7B-A320...</span>
+</div>
+<span class="text-[10px] font-label-numeric text-outline">Certificado SAT: Finkok PAC</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col max-w-xs">
+<span class="font-semibold text-on-surface truncate">Exclusive Beat License: 'Midnight Tokyo'</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-[10px] font-label-numeric text-outline">Clave SAT: 82131603</span>
+<span class="text-[10px] text-on-surface-variant truncate">24-Bit Lossless WAV Stems</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Alejandro Silva</span>
+<div class="flex items-center gap-1 font-label-numeric text-[11px] text-primary">
+<span>SIRA950124TR3</span>
+<span class="text-outline text-[10px]">(Uso: G03)</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex flex-col items-end font-label-numeric">
+<span class="font-bold text-on-surface text-body-md">$522.00 USD</span>
+<span class="text-[10px] text-outline">Sub: $450.00 + IVA $72.00</span>
+<span class="text-[10px] text-secondary">≈ $7,650 MXN (TC 17.00)</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-label-numeric font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span>Timbrada SAT</span>
+</span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="inline-flex items-center gap-1">
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-primary font-label-numeric text-[11px] font-bold transition-colors" onclick="downloadCfdiFile('BV-2026-0842', 'PDF')" title="Descargar Representación Impresa PDF">
+                      PDF
+                    </button>
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-secondary font-label-numeric text-[11px] font-bold transition-colors" onclick="downloadCfdiFile('BV-2026-0842', 'XML')" title="Descargar XML CFDI 4.0 Timbrado">
+                      XML
+                    </button>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary transition-colors" onclick="openCfdiInspector('BV-2026-0842')" title="Ver Detalle y Sellos SAT">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" onclick="resendCfdiEmail('BV-2026-0842', 'alejandro@silvamusic.mx')" title="Reenviar por Correo Electrónico">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors invoice-row" data-currency="USD" data-status="timbrada" data-text="custom mixing pass marcus vance mateo ruiz neon trap lab ruma9108129b1 bv-2026-0839 e2f109aa-1234-4cba-b901-776655443322" data-type="ingreso">
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-label-numeric font-bold text-primary">BV-2026-0839</span>
+<span class="text-[11px] font-label-numeric text-outline">14 Feb 2026 · 11:15</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1 font-label-numeric text-[11px] text-on-surface-variant max-w-[190px]">
+<span class="material-symbols-outlined text-primary text-[14px]">shield</span>
+<span class="truncate">E2F109AA-1234-4CBA-B901...</span>
+</div>
+<span class="text-[10px] font-label-numeric text-outline">Certificado SAT: Finkok PAC</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col max-w-xs">
+<span class="font-semibold text-on-surface truncate">Custom Mixing Pass #2 (Vance Lab)</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-[10px] font-label-numeric text-outline">Clave SAT: 82131600</span>
+<span class="text-[10px] text-on-surface-variant truncate">Grabación &amp; Postproducción</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Mateo Ruiz / Neon Trap Lab</span>
+<div class="flex items-center gap-1 font-label-numeric text-[11px] text-primary">
+<span>RUMA9108129B1</span>
+<span class="text-outline text-[10px]">(Uso: G03)</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex flex-col items-end font-label-numeric">
+<span class="font-bold text-on-surface text-body-md">$315.56 USD</span>
+<span class="text-[10px] text-outline">Sub: $275 + IVA $44 - Ret: $3.44</span>
+<span class="text-[10px] text-primary">RESICO Retención 1.25%</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-label-numeric font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span>Timbrada SAT</span>
+</span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="inline-flex items-center gap-1">
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-primary font-label-numeric text-[11px] font-bold transition-colors" onclick="downloadCfdiFile('BV-2026-0839', 'PDF')">
+                      PDF
+                    </button>
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-secondary font-label-numeric text-[11px] font-bold transition-colors" onclick="downloadCfdiFile('BV-2026-0839', 'XML')">
+                      XML
+                    </button>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary transition-colors" onclick="openCfdiInspector('BV-2026-0839')">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" onclick="resendCfdiEmail('BV-2026-0839', 'mateo@neontrap.io')">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors invoice-row" data-currency="USD" data-status="timbrada" data-text="producer royalty payout drum kit stems sofia valdes vams940304aa2 bv-2026-0811 9c874b21-8812-4211-9a33-ffee11223344" data-type="egreso">
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-label-numeric font-bold text-secondary">BV-2026-0811</span>
+<span class="text-[11px] font-label-numeric text-outline">08 Feb 2026 · 18:40</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1 font-label-numeric text-[11px] text-on-surface-variant max-w-[190px]">
+<span class="material-symbols-outlined text-secondary text-[14px]">shield</span>
+<span class="truncate">9C874B21-8812-4211-9A33...</span>
+</div>
+<span class="text-[10px] font-label-numeric text-outline">Constancia Retención CFDI</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col max-w-xs">
+<span class="font-semibold text-on-surface truncate">Producer Royalty: 808 Dynasty Stems</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-secondary/15 text-[10px] font-label-numeric text-secondary font-semibold">Egreso / Retención</span>
+<span class="text-[10px] text-on-surface-variant truncate">Liquidación Productor</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Sofia Valdés</span>
+<div class="flex items-center gap-1 font-label-numeric text-[11px] text-primary">
+<span>VAMS940304AA2</span>
+<span class="text-outline text-[10px]">(RESICO)</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex flex-col items-end font-label-numeric">
+<span class="font-bold text-secondary text-body-md">$722.34 USD</span>
+<span class="text-[10px] text-outline">Bruto: $820.00 - Ret. Total $97.66</span>
+<span class="text-[10px] text-outline">Neto dispersado a Banco</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary/10 text-secondary text-[11px] font-label-numeric font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Retención OK</span>
+</span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="inline-flex items-center gap-1">
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-primary font-label-numeric text-[11px] font-bold transition-colors" onclick="downloadCfdiFile('BV-2026-0811', 'PDF')">
+                      PDF
+                    </button>
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-secondary font-label-numeric text-[11px] font-bold transition-colors" onclick="downloadCfdiFile('BV-2026-0811', 'XML')">
+                      XML
+                    </button>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary transition-colors" onclick="openCfdiInspector('BV-2026-0811')">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" onclick="resendCfdiEmail('BV-2026-0811', 'sofia@valdesaudio.com')">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors invoice-row" data-currency="USD" data-status="timbrada" data-text="sound pack vintage soul tape loops publico general xaxx010101000 bv-2026-0792 3d4e5f6a-7b8c-9d0e-1f2a-3b4c5d6e7f8a" data-type="global">
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-label-numeric font-bold text-on-surface">BV-2026-0792</span>
+<span class="text-[11px] font-label-numeric text-outline">28 Ene 2026 · 23:59</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1 font-label-numeric text-[11px] text-on-surface-variant max-w-[190px]">
+<span class="material-symbols-outlined text-outline text-[14px]">public</span>
+<span class="truncate">3D4E5F6A-7B8C-9D0E-1F2A...</span>
+</div>
+<span class="text-[10px] font-label-numeric text-outline">Factura Global Diaria</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col max-w-xs">
+<span class="font-semibold text-on-surface truncate">Sound Pack: Vintage Soul Tape Loops</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-[10px] font-label-numeric text-outline">Clave SAT: 43232502</span>
+<span class="text-[10px] text-on-surface-variant truncate">Comercio Electrónico Digital</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Público en General (SAT)</span>
+<div class="flex items-center gap-1 font-label-numeric text-[11px] text-outline">
+<span>XAXX010101000</span>
+<span class="text-[10px]">(Uso: S01)</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex flex-col items-end font-label-numeric">
+<span class="font-bold text-on-surface text-body-md">$49.00 USD</span>
+<span class="text-[10px] text-outline">IVA 16% Incluido ($6.76 USD)</span>
+<span class="text-[10px] text-secondary">≈ $833.00 MXN</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[11px] font-label-numeric font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Global Diaria</span>
+</span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="inline-flex items-center gap-1">
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-primary font-label-numeric text-[11px] font-bold transition-colors" onclick="downloadCfdiFile('BV-2026-0792', 'PDF')">
+                      PDF
+                    </button>
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-secondary font-label-numeric text-[11px] font-bold transition-colors" onclick="downloadCfdiFile('BV-2026-0792', 'XML')">
+                      XML
+                    </button>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary transition-colors" onclick="openCfdiInspector('BV-2026-0792')">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" onclick="resendCfdiEmail('BV-2026-0792', 'sat.global@beatvault.io')">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination & Count Strip -->
+<div class="p-space-sm bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-sm text-outline font-label-numeric text-[12px]">
+<div class="flex items-center gap-2">
+<span>Showing <strong class="text-on-surface" id="visible-rows-count">5</strong> of 25 electronic documents</span>
+<span>•</span>
+<span class="text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+              All XML digests encrypted &amp; stored for 5 fiscal years
+            </span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-surface-bright disabled:opacity-40" disabled="">Previous</button>
+<span class="px-3 py-1 rounded bg-primary-container text-on-primary-fixed font-bold">1</span>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-surface-bright">2</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-surface-bright">3</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-surface-bright">Next</button>
+</div>
+</div>
+</div>
+<!-- Compliance Information Card -->
+<div class="p-space-lg rounded-2xl bg-surface-container flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg">
+<div class="flex items-start gap-4 max-w-3xl">
+<div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">gavel</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-lg text-title-lg font-semibold text-on-surface">Mexican Digital Services &amp; Withholding Tax Shield (Art. 18-B y 18-J LIVA)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              BeatVault automatically executes withholding taxes (ISR 1.25% under RESICO, and 16% IVA split) when Mexican producers receive payout distributions for sample packs, custom stems, or audio mixing services, generating immediate legal CFDI retention certificates.
+            </p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-space-md shrink-0 w-full md:w-auto justify-end">
+<label class="flex items-center gap-3 cursor-pointer p-2 rounded-xl bg-surface-container-high hover:bg-surface-bright transition-colors">
+<input checked="" class="w-4 h-4 accent-primary rounded cursor-pointer" onchange="toggleAutoWithhold(this)" type="checkbox">
+<div class="flex flex-col">
+<span class="font-title-lg text-body-sm font-semibold text-on-surface">Auto-Retener Impuestos SAT</span>
+<span class="font-body-sm text-[11px] text-outline">Activar cálculo en cada dispersión</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- TAB 2: Mexican SAT / CFDI 4.0 Profile Configuration Card -->
+<div class="flex flex-col gap-space-lg" id="tab-content-sat-config"><!-- SAT & PAC Connection Telemetry Strip -->
+<div class="p-4 rounded-2xl bg-surface-container border border-primary/20 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 shadow-sm">
+  <div class="flex items-center gap-3.5">
+    <div class="w-10 h-10 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center text-primary shrink-0">
+      <span class="material-symbols-outlined text-[24px]">verified</span>
+    </div>
+    <div class="flex flex-col">
+      <div class="flex items-center gap-2 flex-wrap">
+        <h3 class="font-title-lg text-title-lg font-bold text-on-surface">Conexión PAC Finkok &amp; SAT Activa</h3>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/15 text-primary font-label-numeric text-[11px] font-semibold border border-primary/30">
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> Producción SAT (Anexo 20 CFDI 4.0)
+        </span>
+      </div>
+      <div class="flex items-center gap-3 text-body-sm text-[12px] text-on-surface-variant mt-0.5 flex-wrap">
+        <span>SAT Webhook: <strong class="text-primary font-label-numeric">Online (SLA 99.98%)</strong></span>
+        <span>•</span>
+        <span>PAC Primario: <strong class="text-on-surface">Finkok Direct API</strong></span>
+        <span>•</span>
+        <span>Latencia: <strong class="text-primary font-label-numeric">118 ms</strong></span>
+      </div>
+    </div>
+  </div>
+  <div class="flex items-center gap-2 w-full lg:w-auto justify-end flex-wrap">
+    <button type="button" onclick="showFiscalToast('Diagnóstico SAT en Proceso', 'Enviando ping de salud a Finkok PAC y Webhook de validación de LCO.', 'sync'); setTimeout(() =&gt; showFiscalToast('PAC Finkok en Línea', 'Servicios 100% operativos con tiempo de respuesta de 118ms.', 'check_circle'), 800);" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-title-lg text-body-sm transition-colors border border-outline-variant/30">
+      <span class="material-symbols-outlined text-[16px] text-primary">bolt</span>
+      <span>Validar Estatus en SAT</span>
+    </button>
+    <button type="button" onclick="showFiscalToast('CFDI 4.0 Sandbox Generado', 'Documento de prueba timbrado con PAC Finkok en ambiente de certificación.', 'task_alt');" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-secondary font-title-lg text-body-sm transition-colors border border-secondary/30">
+      <span class="material-symbols-outlined text-[16px]">terminal</span>
+      <span>Generar CFDI 4.0 de Prueba (Sandbox)</span>
+    </button>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+  <!-- Left 2 Columns: RFC & Emisor Data + CFDI Default Parameters -->
+  <div class="lg:col-span-2 flex flex-col gap-space-lg">
+    <!-- Card: RFC & Datos Fiscales del Emisor -->
+    <div class="p-space-lg rounded-2xl bg-surface-container flex flex-col gap-space-md border border-outline-variant/30">
+      <div class="flex items-center justify-between pb-space-sm border-b border-surface-container-highest">
+        <div class="flex flex-col">
+          <h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">RFC &amp; Datos Fiscales del Emisor</h2>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">Identidad legal registrada ante el SAT para emisión de comprobantes digitales por venta de licencias de audio y stems.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-numeric text-[12px] font-semibold border border-primary/20">
+          <span class="material-symbols-outlined text-[15px]">verified</span>
+          LCO Validado
+        </span>
+      </div>
+
+      <form class="flex flex-col gap-space-md" onsubmit="event.preventDefault(); showFiscalToast('Configuración Fiscal Guardada', 'Datos del emisor y parámetros CFDI 4.0 actualizados.', 'check_circle');">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+          <!-- RFC Emisor -->
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">RFC del Emisor</label>
+            <div class="relative">
+              <input type="text" value="BVA220415KZ9" id="rfc-emisor-input" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-label-numeric text-body-md uppercase font-bold tracking-wider focus:outline-none focus:ring-1 focus:ring-primary shadow-inner">
+              <span class="absolute right-3 top-1/2 -translate-y-1/2 text-primary material-symbols-outlined text-[18px]">verified</span>
+            </div>
+            <span class="text-[11px] text-primary font-label-numeric flex items-center gap-1">
+              <span class="material-symbols-outlined text-[13px]">check_circle</span> RFC Válido en LCO (Lista de Contribuyentes Obligados)
+            </span>
+          </div>
+
+          <!-- Razón Social -->
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Razón Social / Nombre Legal</label>
+            <input type="text" value="BEATVAULT AUDIO LABS S DE RL DE CV" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-body-md text-body-md uppercase font-semibold focus:outline-none focus:ring-1 focus:ring-primary shadow-inner">
+            <span class="text-[10px] text-outline">Coincide 1:1 con la Cédula de Situación Fiscal (CSF) SAT</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+          <!-- Régimen Fiscal -->
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Régimen Fiscal (Catálogo SAT)</label>
+            <select class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-body-md text-body-sm focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+              <option value="601" selected="">601 - General de Ley Personas Morales</option>
+              <option value="626">626 - Régimen Simplificado de Confianza (RESICO)</option>
+              <option value="612">612 - Personas Físicas con Actividades Empresariales</option>
+            </select>
+            <span class="text-[10px] text-primary font-label-numeric">Tasa corporativa estándar aplicable a plataformas de comercio de audio</span>
+          </div>
+
+          <!-- Código Postal Fiscal -->
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Código Postal Fiscal</label>
+            <input type="text" value="06700" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-label-numeric text-body-md font-bold focus:outline-none focus:ring-1 focus:ring-primary shadow-inner">
+            <span class="text-[10px] text-on-surface-variant font-body-sm">Colonia Roma Norte, Cuauhtémoc, CDMX</span>
+          </div>
+        </div>
+
+        <!-- Constancia de Situación Fiscal (CSF) Strip -->
+        <div class="p-space-md rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[22px]">description</span>
+            </div>
+            <div class="flex flex-col">
+              <div class="flex items-center gap-2">
+                <span class="font-title-lg text-body-md font-semibold text-on-surface">Constancia de Situación Fiscal (CSF)</span>
+                <span class="px-2 py-0.2 rounded bg-primary/10 text-primary font-label-numeric text-[10px] font-bold">Vigente</span>
+              </div>
+              <span class="font-body-sm text-[11px] text-outline font-label-numeric">Actualizada al 10 Ene 2026 · CSF_BVA220415KZ9.pdf</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="showFiscalToast('Descargando Constancia SAT', 'Archivo CSF_BVA220415KZ9.pdf listo para descarga.', 'download');" class="px-3 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-title-lg text-body-sm transition-colors border border-outline-variant/30 flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-primary">download</span>
+              <span>Descargar PDF</span>
+            </button>
+            <label class="px-3.5 py-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary font-title-lg text-body-sm font-semibold cursor-pointer transition-colors border border-primary/30 flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">upload_file</span>
+              <span>Actualizar Constancia</span>
+              <input type="file" accept=".pdf" class="hidden" onchange="showFiscalToast('Constancia Recibida', 'Analizando datos fiscales mediante OCR SAT...', 'document_scanner');">
+            </label>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Card: Parámetros CFDI 4.0 Predeterminados -->
+    <div class="p-space-lg rounded-2xl bg-surface-container flex flex-col gap-space-md border border-outline-variant/30">
+      <div class="flex items-center justify-between pb-space-sm border-b border-surface-container-highest">
+        <div class="flex flex-col">
+          <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Parámetros CFDI 4.0 Predeterminados</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">Reglas de facturación automática aplicables a licencias, multitracks y servicios de producción en el marketplace.</p>
+        </div>
+        <span class="material-symbols-outlined text-primary text-[22px]">tune</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Clave Producto SAT Predeterminada</label>
+          <div class="p-2.5 rounded-xl bg-surface-container-high border border-outline-variant/20 flex flex-col">
+            <span class="font-label-numeric font-bold text-primary text-[13px]">82131603</span>
+            <span class="text-[11px] text-on-surface-variant leading-tight mt-0.5">Producción de grabaciones maestras y pistas de audio</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Clave de Unidad SAT</label>
+          <div class="p-2.5 rounded-xl bg-surface-container-high border border-outline-variant/20 flex flex-col">
+            <span class="font-label-numeric font-bold text-on-surface text-[13px]">E48 - Unidad de servicio</span>
+            <span class="text-[11px] text-outline leading-tight mt-0.5">Descarga digital y licencias de audio intangible</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Objeto de Impuesto SAT</label>
+          <div class="p-2.5 rounded-xl bg-surface-container-high border border-outline-variant/20 flex flex-col">
+            <span class="font-label-numeric font-bold text-primary text-[13px]">02 - Sí objeto de impuesto</span>
+            <span class="text-[11px] text-on-surface-variant leading-tight mt-0.5">Causa IVA 16% bajo legislación de comercio digital</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-surface-container-low border border-primary/20 flex items-start gap-3">
+        <span class="material-symbols-outlined text-primary text-[20px] mt-0.5">policy</span>
+        <div class="flex-1">
+          <span class="font-title-lg text-body-sm font-bold text-on-surface block">Desglose Automático de Impuestos</span>
+          <p class="font-body-sm text-[11px] text-on-surface-variant leading-relaxed mt-0.5">
+            Se aplica <strong class="text-primary">IVA 16% Trasladado</strong> a todas las ventas digitales a compradores mexicanos y <strong class="text-secondary">Retención ISR RESICO 1.25%</strong> en pagos y comisiones liquidadas a creadores nacionales registrados bajo régimen simplificado.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column: CSD Vault & PAC Configuration -->
+  <div class="flex flex-col gap-space-lg">
+    <!-- Card: Certificados de Sello Digital (CSD) Cryptographic Vault -->
+    <div class="p-space-lg rounded-2xl bg-surface-container flex flex-col gap-space-md border border-outline-variant/30">
+      <div class="flex items-center justify-between pb-space-sm border-b border-surface-container-highest">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-[20px]">shield_lock</span>
+          <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">CSD Vault (Sellos Digitales)</h3>
+        </div>
+        <span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-label-numeric text-[11px] font-bold border border-primary/20">Activo</span>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <!-- CSD Serial & Validity -->
+        <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/20 flex flex-col gap-2 font-label-numeric">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-outline uppercase tracking-wider font-semibold">No. Serie CSD</span>
+            <span class="text-primary font-bold">Válido · 755 días restantes</span>
+          </div>
+          <span class="font-bold text-on-surface text-[14px] tracking-wide">00001000000508912443</span>
+          <div class="flex items-center justify-between text-[10px] text-outline">
+            <span>14 Mar 2024</span>
+            <span class="text-primary font-semibold">14 Mar 2028</span>
+          </div>
+          <div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+            <div class="bg-primary h-full rounded-full" style="width: 68%"></div>
+          </div>
+        </div>
+
+        <!-- Uploaded CSD Certificate Files -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Archivos CSD en Vault Cifrado</span>
+          <div class="p-2.5 rounded-lg bg-surface-container-high border border-outline-variant/20 flex items-center justify-between">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-primary text-[18px]">workspace_premium</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label-numeric font-bold text-on-surface text-[12px] truncate">CSD_BEATVAULT_2024.cer</span>
+                <span class="text-[10px] text-outline font-label-numeric">X.509 v3 SHA-256</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+          </div>
+          <div class="p-2.5 rounded-lg bg-surface-container-high border border-outline-variant/20 flex items-center justify-between">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-secondary text-[18px]">key</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label-numeric font-bold text-on-surface text-[12px] truncate">CSD_BEATVAULT_2024.key</span>
+                <span class="text-[10px] text-outline font-label-numeric">RSA 2048-bit Encrypted HSM</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-secondary text-[16px]">lock</span>
+          </div>
+        </div>
+
+        <!-- Password verification -->
+        <div class="flex flex-col gap-1.5 pt-1">
+          <label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Contraseña de la Llave Privada</label>
+          <div class="flex items-center gap-2">
+            <input type="password" value="SuperSecretVault2026" readonly="" class="flex-1 px-3 py-2 rounded-lg bg-surface-container-high text-on-surface font-label-numeric text-[13px] tracking-widest focus:outline-none">
+            <button type="button" onclick="showFiscalToast('Sello Criptográfico Válido', 'Llave privada y certificado SAT validados con éxito.', 'verified');" class="px-3 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-primary font-title-lg text-[12px] font-semibold transition-colors border border-outline-variant/30 shrink-0">
+              Probar Sello
+            </button>
+          </div>
+        </div>
+
+        <button type="button" onclick="showFiscalToast('Carga de CSD', 'Selecciona tus archivos .CER y .KEY oficiales expedidos por el SAT.', 'upload_file');" class="w-full py-2.5 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-title-lg text-body-sm font-semibold transition-colors border border-outline-variant/40 flex items-center justify-center gap-2 mt-1">
+          <span class="material-symbols-outlined text-[18px] text-primary">sync</span>
+          <span>Reemplazar / Actualizar CSD SAT</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card: Configuración de PAC Timbrado & Anexo 20 -->
+    <div class="p-space-lg rounded-2xl bg-surface-container flex flex-col gap-space-md border border-outline-variant/30">
+      <div class="flex items-center justify-between pb-space-sm border-b border-surface-container-highest">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-[20px]">hub</span>
+          <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">PAC Timbrado &amp; Anexo 20</h3>
+        </div>
+        <span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-fixed text-[10px] font-label-numeric font-bold uppercase">Live</span>
+      </div>
+
+      <div class="flex flex-col gap-3 font-label-numeric text-body-sm">
+        <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/20 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-outline uppercase tracking-wider font-semibold">PAC Autorizado SAT</span>
+            <span class="text-primary font-semibold">No. Aut. 55805</span>
+          </div>
+          <span class="font-bold text-on-surface text-[14px]">Finkok PAC</span>
+          <span class="text-[11px] text-on-surface-variant">Fallback automático configurado hacia: <strong class="text-secondary">Edicom PAC</strong></span>
+        </div>
+
+        <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/20 flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[12px]">
+            <span class="text-outline font-semibold">Timbres Disponibles</span>
+            <span class="text-primary font-bold">4,850 / 5,000 (97%)</span>
+          </div>
+          <div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+            <div class="bg-primary h-full rounded-full" style="width: 97%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[10px] text-outline">
+            <span>Recarga automática activada</span>
+            <span class="text-primary">+2,500 al caer de 500</span>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/20 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-outline uppercase tracking-wider font-semibold">Modo de Emisión</span>
+            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          </div>
+          <span class="font-semibold text-on-surface text-[12px]">Timbrado Inmediato en Checkout &amp; Cobro de Comisiones</span>
+          <span class="text-[11px] text-outline">PAC Latencia: 118 ms · Emisión síncrona</span>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-surface-container-highest flex items-center justify-end gap-2">
+        <button type="button" onclick="showFiscalToast('Configuración Fiscal Guardada', 'Todos los parámetros SAT y CSD han sido guardados en el vault cifrado.', 'verified');" class="w-full inline-flex items-center justify-center gap-2 px-space-md py-2.5 bg-primary-container text-on-primary-fixed font-title-lg text-body-sm font-semibold rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-95 transition-all">
+          <span class="material-symbols-outlined text-[18px]">save</span>
+          <span>Guardar Cambios Fiscales SAT</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div></div>
+<!-- TAB 3: Tax Withholding & Annual Certificates (Constancias) -->
+<div class="hidden flex flex-col gap-space-lg" id="tab-content-withholding">
+<div class="p-space-lg rounded-2xl bg-surface-container flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container-highest">
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Constancias de Retención e Información de Pagos (SAT)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Descarga los comprobantes fiscales anuales y mensuales de retenciones de ISR e IVA para tu declaración anual.</p>
+</div>
+<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-lg bg-primary-container text-on-primary-fixed font-title-lg text-body-sm font-semibold hover:brightness-110 transition-all" onclick="generateAnnualConstancia()">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Generar Constancia Anual 2025</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-3 justify-between">
+<div class="flex items-center justify-between">
+<span class="font-title-lg text-[14px] font-bold text-on-surface">Ejercicio Fiscal 2025 (Cerrado)</span>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-label-numeric text-[10px] font-bold">Oficial SAT</span>
+</div>
+<div class="flex flex-col gap-1 font-label-numeric text-[12px]">
+<div class="flex justify-between"><span class="text-outline">Total Retenido ISR:</span> <strong class="text-primary">$1,142.90 USD</strong></div>
+<div class="flex justify-between"><span class="text-outline">Total Retenido IVA:</span> <strong class="text-on-surface">$12,480.00 MXN</strong></div>
+<div class="flex justify-between"><span class="text-outline">Folio Fiscal Constancia:</span> <span class="truncate text-on-surface-variant">RET-2025-00412</span></div>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-surface-container-highest">
+<button class="flex-1 py-1.5 rounded bg-surface-container-high hover:bg-surface-bright text-primary font-label-numeric text-[11px] font-semibold transition-colors" onclick="downloadCfdiFile('CONSTANCIA-2025', 'PDF')">Descargar PDF</button>
+<button class="flex-1 py-1.5 rounded bg-surface-container-high hover:bg-surface-bright text-secondary font-label-numeric text-[11px] font-semibold transition-colors" onclick="downloadCfdiFile('CONSTANCIA-2025', 'XML')">Descargar XML</button>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-3 justify-between">
+<div class="flex items-center justify-between">
+<span class="font-title-lg text-[14px] font-bold text-on-surface">Enero 2026 (Mensual)</span>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-label-numeric text-[10px] font-bold">Timbrada</span>
+</div>
+<div class="flex flex-col gap-1 font-label-numeric text-[12px]">
+<div class="flex justify-between"><span class="text-outline">Total Retenido ISR:</span> <strong class="text-primary">$89.40 USD</strong></div>
+<div class="flex justify-between"><span class="text-outline">Total Retenido IVA:</span> <strong class="text-on-surface">$980.00 MXN</strong></div>
+<div class="flex justify-between"><span class="text-outline">UUID:</span> <span class="truncate text-on-surface-variant">88FA...12B9</span></div>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-surface-container-highest">
+<button class="flex-1 py-1.5 rounded bg-surface-container-high hover:bg-surface-bright text-primary font-label-numeric text-[11px] font-semibold transition-colors" onclick="downloadCfdiFile('RET-ENE-2026', 'PDF')">Descargar PDF</button>
+<button class="flex-1 py-1.5 rounded bg-surface-container-high hover:bg-surface-bright text-secondary font-label-numeric text-[11px] font-semibold transition-colors" onclick="downloadCfdiFile('RET-ENE-2026', 'XML')">Descargar XML</button>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-3 justify-between">
+<div class="flex items-center justify-between">
+<span class="font-title-lg text-[14px] font-bold text-on-surface">Febrero 2026 (En Proceso)</span>
+<span class="px-2 py-0.5 rounded bg-secondary/15 text-secondary font-label-numeric text-[10px] font-bold">Corte 28 Feb</span>
+</div>
+<div class="flex flex-col gap-1 font-label-numeric text-[12px]">
+<div class="flex justify-between"><span class="text-outline">Total Acumulado ISR:</span> <strong class="text-primary">$96.75 USD</strong></div>
+<div class="flex justify-between"><span class="text-outline">Total Acumulado IVA:</span> <strong class="text-on-surface">$1,040.00 MXN</strong></div>
+<div class="flex justify-between"><span class="text-outline">Estatus:</span> <span class="text-secondary font-semibold">Calculándose en tiempo real</span></div>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-surface-container-highest">
+<button class="w-full py-1.5 rounded bg-surface-container-high text-outline font-label-numeric text-[11px] opacity-50 cursor-not-allowed" disabled="">Corte Mensual Pendiente</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 4: International VAT & W-8BEN / 1099 -->
+<div class="hidden flex flex-col gap-space-lg" id="tab-content-intl-vat">
+<div class="p-space-lg rounded-2xl bg-surface-container flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container-highest">
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">United States IRS &amp; International Tax Treaties</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Foreign producer tax status, treaty rate benefits (0% - 10% withholding under US-Mexico Double Tax Convention), and VAT OSS registration.</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-numeric text-[12px] font-semibold">
+<span class="material-symbols-outlined text-[14px]">public</span>
+            W-8BEN Certified
+          </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">description</span>
+<span class="font-title-lg text-body-md font-semibold text-on-surface">Form W-8BEN (Foreign Status)</span>
+</div>
+<span class="text-primary font-label-numeric text-[11px] font-bold">Valid through Dec 2027</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Claiming Treaty Benefits: Article 12 (Royalties). Withholding reduced from 30% statutory rate to 10% for digital master licenses disbursed from US purchasers.
+            </p>
+<div class="flex items-center gap-2 pt-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-title-lg text-body-sm transition-colors" onclick="showFiscalToast('Descargando Formulario W-8BEN', 'Archivo PDF firmado digitalmente con DocuSign.');">
+                Ver Formulario Firmado
+              </button>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">euro</span>
+<span class="font-title-lg text-body-md font-semibold text-on-surface">European Union VAT (One-Stop Shop)</span>
+</div>
+<span class="text-secondary font-label-numeric text-[11px] font-bold">OSS Active</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              B2C digital downloads across EU member states are reverse-charged or routed with appropriate destination VAT (19% DE, 20% FR, 21% ES).
+            </p>
+<div class="flex items-center gap-2 pt-2">
+<span class="font-label-numeric text-[11px] text-outline">EU Intermediary ID: EU849201994</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Detail Modal / CFDI 4.0 Inspector -->
+<div class="hidden fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md" id="cfdi-inspector-modal">
+<div class="absolute inset-0 cursor-pointer" onclick="closeCfdiInspector()"></div>
+<div class="relative w-full max-w-3xl bg-surface-container-low rounded-2xl p-space-lg shadow-2xl flex flex-col gap-space-md z-10 max-h-[92vh] overflow-hidden">
+<!-- Modal Header -->
+<div class="flex items-start justify-between pb-space-sm border-b border-surface-container-highest">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">verified</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Inspección de Timbre CFDI 4.0 (SAT)</h3>
+</div>
+<span class="font-label-numeric text-label-sm text-on-surface-variant" id="modal-folio-display">Folio: BV-2026-0842</span>
+</div>
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors" onclick="closeCfdiInspector()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Modal Scrollable Content -->
+<div class="flex flex-col gap-space-md overflow-y-auto pr-1">
+<!-- Top QR & Validation Stamp Grid -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col sm:flex-row items-center gap-space-md">
+<!-- Live QR Code representation -->
+<div class="w-32 h-32 rounded-xl bg-white p-2 shrink-0 flex flex-col items-center justify-center shadow-md">
+<svg class="w-full h-full text-black" fill="currentColor" viewBox="0 0 100 100">
+<!-- Geometric QR mock -->
+<rect height="30" width="30" x="0" y="0"></rect>
+<rect fill="white" height="20" width="20" x="5" y="5"></rect>
+<rect height="12" width="12" x="9" y="9"></rect>
+<rect height="30" width="30" x="70" y="0"></rect>
+<rect fill="white" height="20" width="20" x="75" y="5"></rect>
+<rect height="12" width="12" x="79" y="9"></rect>
+<rect height="30" width="30" x="0" y="70"></rect>
+<rect fill="white" height="20" width="20" x="5" y="75"></rect>
+<rect height="12" width="12" x="9" y="79"></rect>
+<rect height="8" width="8" x="36" y="10"></rect>
+<rect height="18" width="6" x="50" y="12"></rect>
+<rect height="24" width="24" x="38" y="38"></rect>
+<rect fill="white" height="16" width="16" x="42" y="42"></rect>
+<rect height="8" width="8" x="46" y="46"></rect>
+<rect height="10" width="20" x="70" y="44"></rect>
+<rect height="16" width="12" x="15" y="40"></rect>
+<rect height="24" width="14" x="70" y="70"></rect>
+<rect height="10" width="18" x="42" y="75"></rect>
+</svg>
+</div>
+<div class="flex flex-col gap-1.5 flex-1 min-w-0 font-label-numeric text-[12px]">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-primary/15 text-primary text-[11px] font-bold">Verificación SAT Exitosa</span>
+<span class="text-outline text-[11px]">Código HTTP 200 (Vigente)</span>
+</div>
+<div class="text-outline text-[11px] truncate">
+              URL Oficial: <span class="text-on-surface">https://verificacfdi.facturaelectronica.sat.gob.mx/default.aspx?id=...</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-1">
+<div><span class="text-outline">RFC Emisor:</span> <span class="text-on-surface font-bold">BVX920415KZ8</span></div>
+<div><span class="text-outline">RFC Receptor:</span> <span class="text-on-surface font-bold">SIRA950124TR3</span></div>
+<div><span class="text-outline">Certificado Emisor:</span> <span class="text-on-surface">30001000000500003412</span></div>
+<div><span class="text-outline">Certificado SAT:</span> <span class="text-on-surface">00001000000504465028</span></div>
+</div>
+</div>
+</div>
+<!-- Sello Digital Emisor -->
+<div class="p-space-sm rounded-xl bg-surface-container flex flex-col gap-1">
+<span class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Sello Digital del Emisor</span>
+<div class="w-full p-2.5 rounded bg-surface-container-high font-label-numeric text-[10px] text-on-surface-variant break-all select-all leading-relaxed">
+            fK9y+Jp2N9aXkLq7w1Vb8M0zX5yU4v3T2r1Q0p9O8n7M6l5K4j3I2h1G0f9E8d7C6b5A4Z3Y2X1W0v9U8t7S6r5Q4p3O2n1M0l9K8j7I6h5G4f3E2d1C0b9A8z7Y6X5W4V3U2T1S0R9Q8P7O6N5M4L3K2J1I0H9G8F7E6D5C4B3A2==
+          </div>
+</div>
+<!-- Sello Digital SAT -->
+<div class="p-space-sm rounded-xl bg-surface-container flex flex-col gap-1">
+<span class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Sello Digital del SAT (PAC Finkok Aut. 00017)</span>
+<div class="w-full p-2.5 rounded bg-surface-container-high font-label-numeric text-[10px] text-on-surface-variant break-all select-all leading-relaxed">
+            qW8e7R6t5Y4u3I2o1P0a9S8d7F6g5H4j3K2l1Z0x9C8v7B6n5M4q3W2e1R0t9Y8u7I6o5P4a3S2d1F0g9H8j7K6l5Z4x3C2v1B0n9M8q7W6e5R4t3Y2u1I0o9P8a7S6d5F4g3H2j1K0l9Z8x7C6v5B4n3M2q1W0e9R8t7Y6u5I4==
+          </div>
+</div>
+<!-- Cadena Original -->
+<div class="p-space-sm rounded-xl bg-surface-container flex flex-col gap-1">
+<span class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Cadena Original del Complemento de Certificación Digital del SAT</span>
+<div class="w-full p-2.5 rounded bg-surface-container-high font-label-numeric text-[10px] text-on-surface-variant break-all select-all leading-relaxed">
+            ||1.1|4A8B3C12-98F1-4E7B-A320-1D8A9F32BC44|2026-02-18T14:32:10|FIN1203015JA|fK9y+Jp2N9aXkLq7w1Vb8M0zX5yU4v3T2r1Q0p9O8n7M6l5K4j3I2h1G0f9E8d7C6b5A4Z3Y2X1W0v9U8t7S6r5Q4p3O2n1M0l9K8j7I6h5G4f3E2d1C0b9A8z7Y6X5W4V3U2T1S0R9Q8P7O6N5M4L3K2J1I0H9G8F7E6D5C4B3A2==|00001000000504465028||
+          </div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="flex items-center justify-between pt-space-xs border-t border-surface-container-highest">
+<span class="font-label-numeric text-[11px] text-outline">Versión de Anexo 20: CFDI 4.0</span>
+<div class="flex items-center gap-space-sm">
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-secondary font-title-lg text-body-sm transition-colors" onclick="downloadCfdiFile('BV-2026-0842', 'XML')">
+<span class="material-symbols-outlined text-[16px]">code</span>
+<span>Descargar XML</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-primary-container text-on-primary-fixed font-title-lg text-body-sm font-semibold hover:brightness-110 transition-all" onclick="downloadCfdiFile('BV-2026-0842', 'PDF')">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Descargar PDF</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Manual CFDI Generation Modal -->
+<div class="hidden fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md" id="manual-invoice-modal">
+<div class="absolute inset-0 cursor-pointer" onclick="closeManualInvoiceModal()"></div>
+<div class="relative w-full max-w-2xl bg-surface-container-low rounded-2xl p-space-lg shadow-2xl flex flex-col gap-space-md z-10 max-h-[92vh] overflow-hidden">
+<div class="flex items-start justify-between pb-space-sm border-b border-surface-container-highest">
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Generar Factura Manual CFDI 4.0</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Timbra directamente un comprobante por un servicio de audio o venta directa de stems.</p>
+</div>
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors" onclick="closeManualInvoiceModal()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<form class="flex flex-col gap-space-md overflow-y-auto pr-1" onsubmit="submitManualCfdi(event)">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">RFC del Receptor</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container-high text-on-surface font-label-numeric uppercase text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" id="manual-rfc" placeholder="e.g. SIRA950124TR3" required="" type="text">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Nombre o Razón Social</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container-high text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" id="manual-name" placeholder="Nombre completo o empresa" required="" type="text">
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Código Postal</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container-high text-on-surface font-label-numeric text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" id="manual-cp" placeholder="06700" required="" type="text">
+</div>
+<div class="flex flex-col gap-1 sm:col-span-2">
+<label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Régimen Fiscal del Receptor</label>
+<select class="w-full px-3 py-2 rounded-lg bg-surface-container-high text-on-surface font-body-md text-body-sm focus:outline-none focus:ring-1 focus:ring-primary">
+<option value="605">605 - Sueldos y Salarios</option>
+<option selected="" value="612">612 - Personas Físicas Actividades Empresariales</option>
+<option value="626">626 - RESICO</option>
+<option value="601">601 - Personas Morales General</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Concepto / Descripción del Beat o Servicio</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container-high text-on-surface font-body-md text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" id="manual-concept" placeholder="e.g. Producción de Beat Exclusivo + Sesión de Mezcla" required="" type="text">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Clave Producto SAT</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container text-outline font-body-md text-body-sm" readonly="" type="text" value="82131603 - Producción de audio">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Monto Subtotal ($ USD)</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container-high text-on-surface font-label-numeric text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" id="manual-amount" oninput="calculateManualTaxes()" placeholder="350.00" required="" step="0.01" type="number">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">IVA 16% Calculado</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container text-primary font-label-numeric text-body-sm font-semibold" id="manual-iva" readonly="" type="text" value="$0.00 USD">
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container flex items-center justify-between font-label-numeric text-[13px]">
+<span class="text-on-surface font-semibold">Total a Timbrar:</span>
+<span class="text-primary font-bold text-headline-sm" id="manual-total">$0.00 USD</span>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs border-t border-surface-container-highest">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-title-lg text-body-sm transition-colors" onclick="closeManualInvoiceModal()" type="button">
+            Cancelar
+          </button>
+<button class="inline-flex items-center gap-2 px-space-lg py-2 rounded-lg bg-primary-container text-on-primary-fixed font-title-lg text-body-sm font-semibold hover:brightness-110 active:scale-95 transition-all" id="submit-cfdi-btn" type="submit">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Timbrar CFDI 4.0 con Finkok</span>
+</button>
+</div>
+</form>
+</div>
+</div><!-- Export Monthly Fiscal Package (.ZIP) Active Modal -->
+<div class="fixed inset-0 z-[115] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden" id="export-zip-modal">
+  <div class="absolute inset-0 cursor-pointer" onclick="closeExportZipModal()"></div>
+  <div class="relative w-full max-w-3xl bg-surface-container-low border border-outline-variant/40 rounded-2xl p-space-lg shadow-2xl flex flex-col gap-space-md z-10 max-h-[92vh] overflow-hidden">
+    <!-- Background Ambient Glow -->
+    <div class="absolute top-0 right-0 w-80 h-32 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-32 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Modal Header -->
+    <div class="flex items-start justify-between pb-space-sm border-b border-surface-container-highest relative z-10">
+      <div class="flex flex-col gap-1">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-lg bg-primary/15 text-primary flex items-center justify-center shrink-0 border border-primary/30">
+            <span class="material-symbols-outlined text-[22px]">folder_zip</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Paquete Fiscal Mensual CFDI 4.0 (.ZIP)</h3>
+              <span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-fixed text-[10px] font-label-numeric font-bold uppercase tracking-wider">Febrero 2026</span>
+            </div>
+            <p class="font-body-sm text-[12px] text-on-surface-variant">Contabilidad Electrónica SAT &amp; Balanza de Comprobación · Período: Febrero 2026 (1 - 28 Feb)</p>
+          </div>
+        </div>
+      </div>
+      <button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" onclick="closeExportZipModal()" type="button">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </div>
+
+    <!-- Scrollable Body Content -->
+    <div class="flex flex-col gap-space-md overflow-y-auto pr-1 relative z-10">
+      <!-- Callout: Freshly Issued Invoice Notification -->
+      <div class="p-3 px-3.5 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-between gap-3 animate-fadeIn">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+          <p class="font-body-sm text-[12px] text-on-surface leading-tight">
+            <strong class="text-primary font-semibold">✓ Incluye la factura recién emitida:</strong> Orden <span class="font-label-numeric font-bold text-primary">#BV-2026-0845</span> (STERLING AUDIO LABS SA DE CV · $59.19 USD / $1,006.23 MXN) con UUID <span class="font-label-numeric text-on-surface-variant font-medium">7F129B84-4E10-4821-B892...</span>
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/20 text-primary text-[10px] font-label-numeric font-semibold shrink-0 uppercase tracking-wider">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Incluido
+        </span>
+      </div>
+
+      <!-- Period & Scope Selector -->
+      <div class="flex flex-col gap-2">
+        <span class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Seleccionar Período de Comprobantes</span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <label class="p-3 rounded-xl bg-surface-container border border-primary/40 flex items-center justify-between cursor-pointer hover:bg-surface-container-high transition-colors">
+            <div class="flex items-center gap-2">
+              <input type="radio" name="export_scope" checked="" class="accent-primary-container w-4 h-4 cursor-pointer">
+              <div class="flex flex-col">
+                <span class="font-title-lg text-body-sm font-semibold text-on-surface">Febrero 2026</span>
+                <span class="font-body-sm text-[11px] text-primary font-label-numeric">25 Documentos · 14.8 MB</span>
+              </div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded bg-primary/15 text-primary text-[9px] font-bold uppercase tracking-wider font-label-numeric">Actual</span>
+          </label>
+          <label class="p-3 rounded-xl bg-surface-container border border-outline-variant/30 flex items-center justify-between cursor-pointer hover:bg-surface-container-high transition-colors">
+            <div class="flex items-center gap-2">
+              <input type="radio" name="export_scope" class="accent-primary-container w-4 h-4 cursor-pointer">
+              <div class="flex flex-col">
+                <span class="font-title-lg text-body-sm font-semibold text-on-surface">Enero 2026</span>
+                <span class="font-body-sm text-[11px] text-outline font-label-numeric">38 Documentos · 21.2 MB</span>
+              </div>
+            </div>
+            <span class="text-outline text-[11px] font-label-numeric">Cerrado</span>
+          </label>
+          <label class="p-3 rounded-xl bg-surface-container border border-outline-variant/30 flex items-center justify-between cursor-pointer hover:bg-surface-container-high transition-colors">
+            <div class="flex items-center gap-2">
+              <input type="radio" name="export_scope" class="accent-primary-container w-4 h-4 cursor-pointer">
+              <div class="flex flex-col">
+                <span class="font-title-lg text-body-sm font-semibold text-on-surface">Personalizado</span>
+                <span class="font-body-sm text-[11px] text-outline">Rango de Fechas SAT</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[16px] text-outline">calendar_month</span>
+          </label>
+        </div>
+
+        <!-- Included Types Badges -->
+        <div class="flex items-center gap-1.5 flex-wrap pt-1 text-[11px] font-label-numeric">
+          <span class="text-outline text-[10px] uppercase font-semibold mr-1">Filtros incluidos:</span>
+          <span class="px-2.5 py-1 rounded-full bg-surface-container-high text-primary border border-primary/20 flex items-center gap-1 font-medium">
+            <span class="material-symbols-outlined text-[13px]">check</span> Facturas Emitidas (Ingresos)
+          </span>
+          <span class="px-2.5 py-1 rounded-full bg-surface-container-high text-secondary border border-secondary/20 flex items-center gap-1 font-medium">
+            <span class="material-symbols-outlined text-[13px]">check</span> Retenciones a Productores (Egresos)
+          </span>
+          <span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface border border-outline-variant/40 flex items-center gap-1 font-medium">
+            <span class="material-symbols-outlined text-[13px]">check</span> Venta al Público en General (CFDI Global)
+          </span>
+          <span class="px-2.5 py-1 rounded-full bg-surface-container-high text-outline-variant flex items-center gap-1 font-medium">
+            <span class="material-symbols-outlined text-[13px]">check</span> Comprobantes de Pago (REP)
+          </span>
+        </div>
+      </div>
+
+      <!-- Package Contents Breakdown & File Tree Manifest -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Estructura de Archivos en el Paquete .ZIP</span>
+          <span class="text-primary font-label-numeric text-[11px] font-semibold">4 Contenedores · 52 Archivos Totales</span>
+        </div>
+        <div class="p-space-md rounded-xl bg-surface-container border border-outline-variant/30 flex flex-col gap-2.5 text-body-sm font-label-numeric shadow-inner">
+          <!-- Tree Item 1 -->
+          <div class="flex items-start gap-2.5 p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high/60 transition-colors">
+            <span class="material-symbols-outlined text-primary text-[18px] mt-0.5">folder</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-on-surface text-[12px] tracking-wide">CFDI_4.0_XML_Validados/</span>
+                <span class="text-primary text-[11px] font-semibold">25 archivos .XML</span>
+              </div>
+              <p class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Certificados con Sello Digital SAT, Cadena Original y Timbre Fiscal UUID de Finkok PAC.</p>
+            </div>
+          </div>
+          <!-- Tree Item 2 -->
+          <div class="flex items-start gap-2.5 p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high/60 transition-colors">
+            <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">folder</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-on-surface text-[12px] tracking-wide">Representaciones_Impresas_PDF/</span>
+                <span class="text-secondary text-[11px] font-semibold">25 archivos .PDF</span>
+              </div>
+              <p class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Formato oficial con código bidimensional QR SAT, desglose de IVA 16% e ISR RESICO 1.25%.</p>
+            </div>
+          </div>
+          <!-- Tree Item 3 -->
+          <div class="flex items-start gap-2.5 p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high/60 transition-colors">
+            <span class="material-symbols-outlined text-primary text-[18px] mt-0.5">table_view</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-on-surface text-[12px] tracking-wide">Reporte_Fiscal_SAT_Feb2026.xlsx</span>
+                <span class="text-outline text-[11px]">Hoja de Cálculo · 210 KB</span>
+              </div>
+              <p class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Resumen acumulado para declaración DIOT, desglose de clientes, proveedores y cálculo de pago provisional mensual.</p>
+            </div>
+          </div>
+          <!-- Tree Item 4 -->
+          <div class="flex items-start gap-2.5 p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high/60 transition-colors">
+            <span class="material-symbols-outlined text-outline text-[18px] mt-0.5">description</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-on-surface text-[12px] tracking-wide">Manifiesto_Criptografico_SHA256.txt</span>
+                <span class="text-outline text-[11px]">Sello Criptográfico · 12 KB</span>
+              </div>
+              <p class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Hashes y sellos de integridad documental para auditoría SAT y archivo fiscal de 5 años conforme al CFF.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compression & Security Settings -->
+      <div class="p-space-sm rounded-xl bg-surface-container-highest/60 flex flex-col gap-2">
+        <span class="font-label-sm text-outline uppercase tracking-wider text-[11px] font-semibold">Opciones de Empaquetado &amp; Seguridad SAT</span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <label class="flex items-center gap-2 p-2 rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer transition-colors">
+            <input type="checkbox" checked="" class="w-4 h-4 accent-primary rounded cursor-pointer">
+            <span class="font-body-sm text-[11px] text-on-surface leading-tight">Incluir desglose de retenciones RESICO 1.25%</span>
+          </label>
+          <label class="flex items-center gap-2 p-2 rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer transition-colors">
+            <input type="checkbox" checked="" class="w-4 h-4 accent-primary rounded cursor-pointer">
+            <span class="font-body-sm text-[11px] text-on-surface leading-tight">Agrupar por RFC de Receptor en subcarpetas</span>
+          </label>
+          <label class="flex items-center gap-2 p-2 rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer transition-colors">
+            <input type="checkbox" checked="" class="w-4 h-4 accent-primary rounded cursor-pointer">
+            <span class="font-body-sm text-[11px] text-on-surface leading-tight">Generar archivo de metadatos SAT (.TXT)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Telemetry Status Strip -->
+      <div class="p-2.5 rounded-xl bg-surface-container flex items-center justify-between font-label-numeric text-[11px] text-outline border border-outline-variant/30">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          <span class="text-on-surface font-semibold">Estado del empaquetado: <span class="text-primary">100% Compilado</span></span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span>Tamaño final: <strong class="text-on-surface">14.8 MB</strong></span>
+          <span>•</span>
+          <span class="text-on-surface-variant">Algoritmo: ZIP (Deflate64)</span>
+          <span>•</span>
+          <span class="text-primary font-medium flex items-center gap-1">
+            <span class="material-symbols-outlined text-[13px]">lock</span> SSL Cifrado
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Footer Actions -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-xs border-t border-surface-container-highest relative z-10">
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-title-lg text-body-sm transition-colors" onclick="copyTemporaryZipLink(this)">
+          <span class="material-symbols-outlined text-[16px] text-primary">link</span>
+          <span>Copiar Enlace Seguro (48h)</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-title-lg text-body-sm transition-colors" onclick="sendZipToAccountant()">
+          <span class="material-symbols-outlined text-[16px] text-secondary">outgoing_mail</span>
+          <span>Enviar a Contador</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-space-sm w-full sm:w-auto justify-end">
+        <button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface font-title-lg text-body-sm transition-colors" onclick="closeExportZipModal()" type="button">
+          Cerrar
+        </button>
+        <button class="inline-flex items-center justify-center gap-2 px-space-lg py-2.5 bg-primary-container text-on-primary-fixed font-title-lg text-body-sm font-semibold rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-95 transition-all" id="confirm-download-zip-btn" onclick="executeDownloadFiscalZip()" type="button">
+          <span class="material-symbols-outlined text-[18px]">download</span>
+          <span>Descargar Paquete Fiscal (.ZIP) · 14.8 MB</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.openExportZipModal = function() {
+    const modal = document.getElementById('export-zip-modal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+  };
+
+  window.closeExportZipModal = function() {
+    const modal = document.getElementById('export-zip-modal');
+    if (modal) {
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+  };
+
+  window.executeDownloadFiscalZip = function() {
+    const btn = document.getElementById('confirm-download-zip-btn');
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">sync</span><span>Generando Descarga...</span>';
+    }
+    setTimeout(() => {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">download</span><span>Descargar Paquete Fiscal (.ZIP) · 14.8 MB</span>';
+      }
+      closeExportZipModal();
+      showFiscalToast(
+        'Paquete Fiscal Descargado',
+        'Archivo Paquete_Fiscal_SAT_Feb2026.zip (14.8 MB) descargado con éxito.',
+        'folder_zip'
+      );
+    }, 1200);
+  };
+
+  window.copyTemporaryZipLink = function(btn) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText('https://vault.beatvault.io/fiscal/download/token=BV2026-SAT-FEB-99A82');
+    }
+    const origHtml = btn.innerHTML;
+    btn.innerHTML = '<span class="material-symbols-outlined text-[16px] text-primary">check</span><span>¡Enlace Copiado!</span>';
+    setTimeout(() => {
+      btn.innerHTML = origHtml;
+    }, 2000);
+    showFiscalToast('Enlace Seguro Generado', 'Enlace de descarga de 48 horas copiado al portapapeles.', 'link');
+  };
+
+  window.sendZipToAccountant = function() {
+    showFiscalToast('Despachando a Contador', 'Enviando notificación y enlace de descarga firmado a contabilidad@beatvault.io.', 'mark_email_read');
+  };
+</script>
+</div>
+<script>
+  // Tab Switching Logic
+  function switchTab(tabKey) {
+    const tabs = ['invoices', 'sat-config', 'withholding', 'intl-vat'];
+    tabs.forEach(t => {
+      const content = document.getElementById('tab-content-' + t);
+      const btn = document.getElementById('tab-btn-' + t);
+      if (content && btn) {
+        if (t === tabKey) {
+          content.classList.remove('hidden');
+          btn.classList.add('bg-surface-container-high', 'text-primary', 'font-semibold');
+          btn.classList.remove('text-on-surface-variant');
+        } else {
+          content.classList.add('hidden');
+          btn.classList.remove('bg-surface-container-high', 'text-primary', 'font-semibold');
+          btn.classList.add('text-on-surface-variant');
+        }
+      }
+    });
+  }
+
+  // Toast Notification Controller
+  let toastTimer = null;
+  function showFiscalToast(title, desc, icon = 'verified') {
+    const toast = document.getElementById('fiscal-toast');
+    const titleEl = document.getElementById('fiscal-toast-title');
+    const descEl = document.getElementById('fiscal-toast-desc');
+    const iconEl = document.getElementById('fiscal-toast-icon');
+
+    if (!toast) return;
+
+    if (titleEl) titleEl.textContent = title;
+    if (descEl) descEl.textContent = desc;
+    if (iconEl) iconEl.textContent = icon;
+
+    toast.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+    toast.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      hideFiscalToast();
+    }, 4500);
+  }
+
+  function hideFiscalToast() {
+    const toast = document.getElementById('fiscal-toast');
+    if (!toast) return;
+    toast.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+    toast.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+  }
+
+  // Table Filtering logic
+  function filterInvoicesTable() {
+    const searchInput = document.getElementById('invoice-search-input');
+    const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+    const typeVal = document.getElementById('filter-fiscal-type').value;
+    const statusVal = document.getElementById('filter-status').value;
+    const currVal = document.getElementById('filter-currency').value;
+
+    const rows = document.querySelectorAll('.invoice-row');
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+      const rowText = row.getAttribute('data-text') || '';
+      const rowType = row.getAttribute('data-type') || '';
+      const rowStatus = row.getAttribute('data-status') || '';
+      const rowCurrency = row.getAttribute('data-currency') || '';
+
+      const matchesSearch = !query || rowText.includes(query);
+      const matchesType = typeVal === 'all' || rowType === typeVal;
+      const matchesStatus = statusVal === 'all' || rowStatus === statusVal;
+      const matchesCurrency = currVal === 'all' || rowCurrency === currVal;
+
+      if (matchesSearch && matchesType && matchesStatus && matchesCurrency) {
+        row.style.display = '';
+        visibleCount++;
+      } else {
+        row.style.display = 'none';
+      }
+    });
+
+    const countDisplay = document.getElementById('visible-rows-count');
+    if (countDisplay) countDisplay.textContent = visibleCount;
+  }
+
+  function resetFilters() {
+    const searchInput = document.getElementById('invoice-search-input');
+    if (searchInput) searchInput.value = '';
+    document.getElementById('filter-fiscal-type').value = 'all';
+    document.getElementById('filter-status').value = 'all';
+    document.getElementById('filter-currency').value = 'all';
+    filterInvoicesTable();
+  }
+
+  function applyPresetFilter(type) {
+    if (type === 'ingreso' || type === 'egreso' || type === 'global') {
+      document.getElementById('filter-fiscal-type').value = type;
+    }
+    filterInvoicesTable();
+  }
+
+  // CFDI Action Triggers
+  function downloadCfdiFile(folio, format) {
+    showFiscalToast(
+      `Descargando CFDI ${format}`, 
+      `Archivo ${folio}.${format.toLowerCase()} generado y validado contra el esquema 4.0 del SAT.`
+    );
+  }
+
+  function resendCfdiEmail(folio, email) {
+    showFiscalToast(
+      'Comprobante CFDI Reenviado',
+      `Los archivos XML y PDF de ${folio} han sido despachados a ${email}.`,
+      'mark_email_read'
+    );
+  }
+
+  function triggerExportZip() {
+    showFiscalToast(
+      'Exportando Paquete Fiscal',
+      'Generando archivo ZIP con los 24 archivos XML y representaciones impresas PDF del mes.',
+      'folder_zip'
+    );
+  }
+
+  // CFDI Inspector Modal
+  function openCfdiInspector(folio) {
+    const modal = document.getElementById('cfdi-inspector-modal');
+    const display = document.getElementById('modal-folio-display');
+    if (display) display.textContent = `Folio Fiscal: ${folio} · Sello Validado ante Finkok PAC`;
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  function closeCfdiInspector() {
+    const modal = document.getElementById('cfdi-inspector-modal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  // Manual Invoicing Modal
+  function openManualInvoiceModal() {
+    const modal = document.getElementById('manual-invoice-modal');
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  function closeManualInvoiceModal() {
+    const modal = document.getElementById('manual-invoice-modal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function calculateManualTaxes() {
+    const amountInput = document.getElementById('manual-amount');
+    const ivaEl = document.getElementById('manual-iva');
+    const totalEl = document.getElementById('manual-total');
+    const sub = parseFloat(amountInput ? amountInput.value : 0) || 0;
+    const iva = sub * 0.16;
+    const total = sub + iva;
+
+    if (ivaEl) ivaEl.value = `$${iva.toFixed(2)} USD`;
+    if (totalEl) totalEl.textContent = `$${total.toFixed(2)} USD`;
+  }
+
+  function submitManualCfdi(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-cfdi-btn');
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">sync</span><span>Timbrando en SAT...</span>';
+    }
+
+    setTimeout(() => {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">bolt</span><span>Timbrar CFDI 4.0 con Finkok</span>';
+      }
+      closeManualInvoiceModal();
+      showFiscalToast(
+        'Factura Timbrada Exitosamente',
+        'UUID: 7B12C45E-9021-4E11-BC43-AA12FF567890 generado ante el SAT.',
+        'task_alt'
+      );
+    }, 1200);
+  }
+
+  // SAT Config Form
+  function saveFiscalProfile(e) {
+    e.preventDefault();
+    showFiscalToast(
+      'Perfil Fiscal SAT Guardado',
+      'Régimen 626 (RESICO) y CSD actualizados para timbrado continuo.',
+      'check_circle'
+    );
+  }
+
+  function resetFiscalForm() {
+    document.getElementById('rfc-input').value = 'BVX920415KZ8';
+    document.getElementById('razon-social-input').value = 'BEATVAULT STUDIOS MEXICO';
+    document.getElementById('cp-fiscal-input').value = '06700';
+    showFiscalToast('Datos Fiscales Reestablecidos', 'Valores restaurados desde la base de datos.');
+  }
+
+  function testSatConnection() {
+    showFiscalToast('Verificando Conexión SAT', 'Conectando con webservice de validación del SAT y PAC Finkok...', 'sync');
+    setTimeout(() => {
+      showFiscalToast('Conexión SAT Óptima', 'Respuesta HTTP 200 en 118ms. Matriz de sellos criptográficos activa.');
+    }, 900);
+  }
+
+  function handleCsfUpload(input) {
+    if (input.files && input.files[0]) {
+      showFiscalToast(
+        'Constancia Procesada (OCR)',
+        `Leído archivo ${input.files[0].name}. Datos de RFC y Razón Social coincidentes al 100%.`,
+        'document_scanner'
+      );
+    }
+  }
+
+  function toggleAutoWithhold(checkbox) {
+    const status = checkbox.checked ? 'activada' : 'desactivada';
+    showFiscalToast('Retención Automática', `La retención automática de ISR e IVA ha sido ${status}.`);
+  }
+
+  function generateAnnualConstancia() {
+    showFiscalToast('Generando Constancia 2025', 'Compilando comprobante de retenciones CFDI anual con firma SAT.', 'assignment');
+  }
+</script></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="w-full px-gutter py-space-xl"><div class="grid grid-cols-1 md:grid-cols-4 gap-space-xl mb-space-xl"><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Catalog</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="beats" href="beats.html">Trap Beats</a></li><li><a class="hover:text-primary transition-colors" data-path="beats" href="beats.html">R&amp;B Instrumentals</a></li><li><a class="hover:text-primary transition-colors" data-path="beats" href="beats.html">Drill Audio Kits</a></li><li><a class="hover:text-primary transition-colors" data-path="packs" href="packs.html">Sample Packs &amp; Presets</a></li></ul></div><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Custom &amp; Collabs</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="commissions" href="custom-beat.html">Producer Commissions</a></li><li><a class="hover:text-primary transition-colors" data-path="commissions" href="custom-beat.html">Custom Beat Production</a></li><li><a class="hover:text-primary transition-colors" data-path="commissions" href="custom-beat.html">Stem Revision Workspaces</a></li><li><a class="hover:text-primary transition-colors" data-path="commissions" href="custom-beat.html">Collaborator Split Sheets</a></li></ul></div><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Services &amp; Accounting</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="services" href="services.html">Mixing &amp; Stems</a></li><li><a class="hover:text-primary transition-colors" data-path="services" href="services.html">Analog Mastering</a></li><li><a class="hover:text-primary transition-colors" data-path="my-purchases-&amp;-license-vault" href="purchases.html">Purchases &amp; Master Delivery</a></li><li><a class="hover:text-primary transition-colors" data-path="invoices-&amp;-fiscal-vault" href="invoices.html">Invoices &amp; Fiscal Vault</a></li></ul></div><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Support &amp; Trust</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" href="#">Licensing Guide &amp; Rights</a></li><li><a class="hover:text-primary transition-colors" href="#">Escrow &amp; Milestones FAQ</a></li><li><a class="hover:text-primary transition-colors" href="#">Contact Engineering</a></li><li><a class="hover:text-primary transition-colors" data-path="studio-operations-&amp;-escrow-command-center" href="studio-ops.html">Admin Console</a></li></ul></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-sm text-body-sm"><p>© 2026 BeatVault Studio, 450 Soundway Ave, Los Angeles, CA</p><div class="flex items-center gap-space-md"><span class="text-primary flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px]">graphic_eq</span>24-Bit / 48kHz Master Grade</span></div></div></div></footer>
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md" id="download-package-modal"><div class="absolute inset-0" onclick="document.getElementById('download-package-modal').classList.add('hidden')"></div><div class="relative w-full max-w-2xl bg-surface-container-low rounded-xl p-space-lg shadow-2xl flex flex-col gap-space-md z-10 overflow-hidden"><div class="absolute top-0 right-0 w-64 h-32 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div><div class="flex items-start justify-between relative z-10"><div class="flex flex-col gap-1"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[22px]">folder_zip</span><h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Master Delivery Package (.ZIP)</h3></div><p class="font-body-sm text-body-sm text-on-surface-variant">Order #MIX-40982 · After Midnight ft. Elena · Total Archive: <span class="text-primary font-label-numeric font-medium">2.84 GB</span></p></div><button class="p-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" onclick="document.getElementById('download-package-modal').classList.add('hidden')"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div class="flex flex-col gap-space-md" id="modal-config-view"><div class="flex flex-col gap-space-xs"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Archive Package Contents</span><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="p-space-sm bg-surface-container rounded-lg flex flex-col gap-1"><div class="flex items-center gap-1.5 text-primary"><span class="material-symbols-outlined text-[16px]">album</span><span class="font-title-lg text-[13px] font-semibold text-on-surface">6 Master Prints</span></div><span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">WAV, Club, Apple ADM, Sync Inst, Acapella, MP3</span></div><div class="p-space-sm bg-surface-container rounded-lg flex flex-col gap-1"><div class="flex items-center gap-1.5 text-primary"><span class="material-symbols-outlined text-[16px]">layers</span><span class="font-title-lg text-[13px] font-semibold text-on-surface">6 Multitrack Stems</span></div><span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Zero-aligned 24-bit / 48kHz discrete WAV audio</span></div><div class="p-space-sm bg-surface-container rounded-lg flex flex-col gap-1"><div class="flex items-center gap-1.5 text-primary"><span class="material-symbols-outlined text-[16px]">verified_user</span><span class="font-title-lg text-[13px] font-semibold text-on-surface">Hardware &amp; Seal</span></div><span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Studio Recall PDF &amp; SHA-256 Authenticity</span></div></div></div><div class="flex flex-col gap-space-xs"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Select Download Scope</span><div class="flex flex-col gap-2"><label class="flex items-center justify-between p-space-sm bg-surface-container rounded-lg cursor-pointer hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-space-sm"><input checked="" class="accent-primary-container w-4 h-4 cursor-pointer" name="download-scope" type="radio"><div class="flex flex-col"><span class="font-body-md text-body-md text-on-surface font-medium">Full Studio Vault Archive (.ZIP)</span><span class="font-body-sm text-body-sm text-on-surface-variant">All 6 audio masters, 6 stems, and hardware recall sheet</span></div></div><span class="font-label-numeric text-label-numeric bg-primary/10 text-primary px-2 py-0.5 rounded font-semibold">2.84 GB</span></label><label class="flex items-center justify-between p-space-sm bg-surface-container rounded-lg cursor-pointer hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-space-sm"><input class="accent-primary-container w-4 h-4 cursor-pointer" name="download-scope" type="radio"><div class="flex flex-col"><span class="font-body-md text-body-md text-on-surface font-medium">Audio Masters Only (.ZIP)</span><span class="font-body-sm text-body-sm text-on-surface-variant">Lossless WAV, Club, Apple ADM, Instrumental &amp; MP3</span></div></div><span class="font-label-numeric text-label-numeric bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded">380 MB</span></label><label class="flex items-center justify-between p-space-sm bg-surface-container rounded-lg cursor-pointer hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-space-sm"><input class="accent-primary-container w-4 h-4 cursor-pointer" name="download-scope" type="radio"><div class="flex flex-col"><span class="font-body-md text-body-md text-on-surface font-medium">Multitrack Stems Only (.ZIP)</span><span class="font-body-sm text-body-sm text-on-surface-variant">All 6 zero-aligned stems in 24-bit / 48kHz WAV</span></div></div><span class="font-label-numeric text-label-numeric bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded">2.45 GB</span></label></div></div><div class="p-space-sm bg-surface-container-highest/60 rounded-lg flex flex-col gap-1.5 font-label-numeric text-label-numeric"><div class="flex items-center justify-between text-outline text-[11px]"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">bolt</span> Cloudflare Global Edge CDN · High-Speed SSL Stream</span><span class="text-primary font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Verified Node</span></div><div class="flex items-center justify-between gap-2 bg-surface-container p-1.5 rounded"><span class="truncate text-on-surface-variant text-[11px]">SHA-256: 7f89b431e5f8a02c918a220e8b15d0fa8194cf34ae928b9c...</span><button class="flex-shrink-0 px-2 py-0.5 rounded bg-surface-container-highest hover:bg-surface-bright text-primary font-body-sm text-[11px] transition-colors" onclick="navigator.clipboard &amp;&amp; navigator.clipboard.writeText('7f89b431e5f8a02c918a220e8b15d0fa8194cf34ae928b9c02d18721e4a2'); this.textContent = 'Copied! '; setTimeout(() =&gt; { this.textContent = 'Copy SHA'; }, 1500);">Copy SHA</button></div></div><div class="flex items-center justify-end gap-space-sm pt-space-xs"><button class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-md text-body-md transition-colors" onclick="document.getElementById('download-package-modal').classList.add('hidden')" type="button">Cancel</button><button class="inline-flex items-center justify-center gap-2 px-space-lg py-space-sm bg-primary-container text-on-primary-fixed font-title-lg text-body-md rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-98 transition-all font-semibold" id="modal-start-download-btn" onclick="window.triggerLiveDownloadTelemetry &amp;&amp; window.triggerLiveDownloadTelemetry();" type="button"><span class="material-symbols-outlined text-[18px]">download</span><span>Begin Secure Download (2.84 GB)</span></button></div></div><div class="hidden flex flex-col gap-space-md animate-fadeIn" id="modal-telemetry-view"><div class="p-space-md bg-surface-container rounded-xl flex flex-col gap-space-sm"><div class="flex items-center justify-between font-label-numeric text-label-numeric"><div class="flex items-center gap-2" id="telemetry-status-badge"><span class="w-2 h-2 rounded-full bg-primary animate-ping"></span><span class="text-primary font-semibold uppercase tracking-wider text-[12px]">Live Encrypted Stream</span></div><div class="flex items-center gap-1.5 text-on-surface font-semibold text-[15px]"><span id="telemetry-percent">0%</span><span class="text-outline font-normal text-[12px]">(<span id="telemetry-transferred">0.00 GB</span> / 2.84 GB)</span></div></div><div class="relative w-full h-3 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-secondary-fixed via-primary-container to-primary rounded-full shadow-[0_0_16px_rgba(0,212,240,0.38)] transition-all duration-300" id="telemetry-progress-bar" style="width: 0%"></div><div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-pulse pointer-events-none"></div></div><div class="flex items-center justify-between text-[11px] font-label-numeric text-outline"><span id="telemetry-chunks">Streaming Chunk 0 / 720</span><span class="text-primary font-medium flex items-center gap-1" id="telemetry-eta"><span class="material-symbols-outlined text-[13px]">schedule</span> ~3s remaining</span></div></div><div class="grid grid-cols-2 sm:grid-cols-3 gap-2"><div class="bg-surface-container p-space-sm rounded-lg flex flex-col gap-1"><span class="text-[10px] uppercase font-label-sm text-outline tracking-wider">Transfer Rate</span><div class="flex items-baseline gap-1 font-label-numeric"><span class="text-headline-sm font-semibold text-primary" id="telemetry-speed">88.4</span><span class="text-[11px] text-on-surface-variant font-medium">MB/s</span></div><span class="text-[10px] text-outline truncate">Edge Direct Stream</span></div><div class="bg-surface-container p-space-sm rounded-lg flex flex-col gap-1"><span class="text-[10px] uppercase font-label-sm text-outline tracking-wider">Active Node &amp; Protocol</span><div class="flex items-center gap-1 text-[13px] font-label-numeric text-on-surface font-semibold truncate"><span class="material-symbols-outlined text-[14px] text-primary">hub</span><span>LAX-04 (HTTP/3)</span></div><span class="text-[10px] text-outline truncate">QUIC 0-RTT Verified</span></div><div class="col-span-2 sm:col-span-1 bg-surface-container p-space-sm rounded-lg flex flex-col gap-1"><span class="text-[10px] uppercase font-label-sm text-outline tracking-wider">Integrity Digest</span><div class="flex items-center gap-1 text-[13px] font-label-numeric text-primary font-semibold truncate"><span class="material-symbols-outlined text-[14px]">verified</span><span>SHA-256 Passed</span></div><span class="text-[10px] text-outline truncate">CRC32 Multi-Block Match</span></div></div><div class="flex items-center justify-between p-space-sm bg-surface-container-highest/60 rounded-lg"><label class="flex items-center gap-2 cursor-pointer"><input checked="" class="w-4 h-4 accent-primary-container rounded cursor-pointer" type="checkbox"><span class="font-body-sm text-[12px] text-on-surface-variant">Open folder when archive extraction finishes</span></label><span class="font-label-numeric text-[11px] text-primary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">volume_up</span> Audio chime</span></div><div class="flex items-center justify-between pt-space-xs" id="telemetry-actions-bar"><button class="inline-flex items-center gap-1.5 px-space-md py-space-sm bg-surface-container-high hover:bg-surface-bright text-on-surface rounded-lg font-body-md text-body-md transition-colors" id="telemetry-pause-btn" onclick="window.toggleDownloadPause &amp;&amp; window.toggleDownloadPause(this);" type="button"><span class="material-symbols-outlined text-[18px]">pause</span><span>Pause Stream</span></button><div class="flex items-center gap-2"><button class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-md text-body-md transition-colors" onclick="window.resetDownloadModalView &amp;&amp; window.resetDownloadModalView();" type="button">Cancel Stream</button><button class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-primary font-body-md text-body-md transition-colors" onclick="document.getElementById('download-package-modal').classList.add('hidden');" type="button">Run in Background</button></div></div></div></div></div>
+<!-- Download Completion Toast Notification -->
+<div class="fixed bottom-6 right-6 z-[100] transform translate-y-32 opacity-0 pointer-events-none transition-all duration-500 ease-out max-w-md w-full" id="download-complete-toast"><div class="bg-[#121414] border border-[#00d4f0]/40 shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_20px_rgba(0,212,240,0.25)] rounded-xl p-4 flex items-start gap-3.5 relative overflow-hidden backdrop-blur-xl"><div class="absolute top-0 right-0 w-32 h-20 bg-primary/10 rounded-full blur-xl pointer-events-none"></div><div class="w-8 h-8 rounded-full bg-[#00d4f0]/15 text-[#00d4f0] border border-[#00d4f0]/30 flex items-center justify-center shrink-0 mt-0.5"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span></div><div class="flex-1 flex flex-col gap-1 min-w-0"><div class="flex items-start justify-between gap-2"><h4 class="font-title-lg text-title-lg text-on-surface font-semibold leading-tight">Master Archive Download Complete</h4><button class="text-outline hover:text-on-surface p-0.5 rounded transition-colors -mr-1 -mt-0.5" onclick="window.hideCompletionToast &amp;&amp; window.hideCompletionToast();" title="Dismiss notification" type="button"><span class="material-symbols-outlined text-[18px]">close</span></button></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">After Midnight ft. Elena (2.84 GB .ZIP) verified via SHA-256 and saved to your device.</p><div class="flex items-center gap-space-sm pt-2"><button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-fixed font-title-lg text-body-sm font-semibold hover:brightness-110 active:scale-95 transition-all shadow-[0_0_12px_rgba(0,212,240,0.3)]" onclick="window.hideCompletionToast &amp;&amp; window.hideCompletionToast();" type="button"><span class="material-symbols-outlined text-[16px]">folder_open</span><span>Open Downloads</span></button><button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-sm text-body-sm transition-colors" onclick="window.hideCompletionToast &amp;&amp; window.hideCompletionToast();" type="button"><span>View in Vault</span><span class="material-symbols-outlined text-[14px]">arrow_forward</span></button></div></div><div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container-highest overflow-hidden"><div class="h-full bg-gradient-to-r from-primary to-primary-container w-full transition-all duration-[6000ms] ease-linear" id="toast-progress-bar"></div></div></div></div>
+<script>
+window.showCompletionToast = function() {
+  const toast = document.getElementById('download-complete-toast');
+  const toastBar = document.getElementById('toast-progress-bar');
+  if (!toast) return;
+
+  toast.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+  toast.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+
+  if (toastBar) {
+    toastBar.style.width = '100%';
+    setTimeout(() => {
+      toastBar.style.width = '0%';
+    }, 50);
+  }
+
+  if (window._toastTimeout) clearTimeout(window._toastTimeout);
+  window._toastTimeout = setTimeout(() => {
+    window.hideCompletionToast();
+  }, 6000);
+};
+
+window.hideCompletionToast = function() {
+  const toast = document.getElementById('download-complete-toast');
+  if (!toast) return;
+  toast.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+  toast.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+};
+
+window.triggerLiveDownloadTelemetry = function() {
+  const configView = document.getElementById('modal-config-view');
+  const telemetryView = document.getElementById('modal-telemetry-view');
+  if (configView) configView.classList.add('hidden');
+  if (telemetryView) telemetryView.classList.remove('hidden');
+
+  let pct = 0;
+  let currentGB = 0;
+  const totalGB = 2.84;
+  const totalChunks = 720;
+  const bar = document.getElementById('telemetry-progress-bar');
+  const pctEl = document.getElementById('telemetry-percent');
+  const transEl = document.getElementById('telemetry-transferred');
+  const speedEl = document.getElementById('telemetry-speed');
+  const etaEl = document.getElementById('telemetry-eta');
+  const chunksEl = document.getElementById('telemetry-chunks');
+  const statusBadge = document.getElementById('telemetry-status-badge');
+  const actionsBar = document.getElementById('telemetry-actions-bar');
+
+  if (statusBadge) {
+    statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span><span class="text-primary font-semibold uppercase tracking-wider text-[12px]">Live Encrypted Stream</span>';
+  }
+  if (actionsBar) {
+    actionsBar.innerHTML = `
+      <button type="button" id="telemetry-pause-btn" onclick="window.toggleDownloadPause && window.toggleDownloadPause(this);" class="inline-flex items-center gap-1.5 px-space-md py-space-sm bg-surface-container-high hover:bg-surface-bright text-on-surface rounded-lg font-body-md text-body-md transition-colors">
+        <span class="material-symbols-outlined text-[18px]">pause</span>
+        <span>Pause Stream</span>
+      </button>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="window.resetDownloadModalView && window.resetDownloadModalView();" class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-md text-body-md transition-colors">Cancel Stream</button>
+        <button type="button" onclick="document.getElementById('download-package-modal').classList.add('hidden');" class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-primary font-body-md text-body-md transition-colors">Run in Background</button>
+      </div>`;
+  }
+
+  if (bar) bar.style.width = '0%';
+  if (pctEl) pctEl.textContent = '0%';
+  if (transEl) transEl.textContent = '0.00 GB';
+  if (chunksEl) chunksEl.textContent = 'Streaming Chunk 0 / 720';
+
+  if (window._telemetryInterval) clearInterval(window._telemetryInterval);
+  window._telemetryPaused = false;
+
+  window._telemetryInterval = setInterval(() => {
+    if (window._telemetryPaused) return;
+    if (pct < 100) {
+      pct += 4;
+      if (pct > 100) pct = 100;
+      currentGB = ((pct / 100) * totalGB).toFixed(2);
+      const currentChunk = Math.min(totalChunks, Math.round((pct / 100) * totalChunks));
+      const remainingSec = Math.max(0, ((100 - pct) * 0.035).toFixed(1));
+      const speed = (82 + Math.random() * 8).toFixed(1);
+      
+      if (bar) bar.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (transEl) transEl.textContent = currentGB + ' GB';
+      if (speedEl) speedEl.textContent = speed;
+      if (chunksEl) chunksEl.textContent = 'Streaming Chunk ' + currentChunk + ' / ' + totalChunks;
+      if (etaEl) etaEl.innerHTML = '<span class="material-symbols-outlined text-[13px]">schedule</span> ~' + remainingSec + 's remaining';
+    } else {
+      clearInterval(window._telemetryInterval);
+      if (bar) bar.style.width = '100%';
+      if (pctEl) pctEl.textContent = '100%';
+      if (transEl) transEl.textContent = '2.84 GB';
+      if (chunksEl) chunksEl.textContent = 'Streaming Chunk 720 / 720 (Verified)';
+      if (statusBadge) {
+        statusBadge.innerHTML = '<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-primary/15 text-primary text-[11px] font-semibold uppercase tracking-wider border border-primary/30"><span class="material-symbols-outlined text-[14px]">check_circle</span> Download Complete &amp; Verified (2.84 GB)</span>';
+      }
+      if (etaEl) etaEl.innerHTML = '<span class="material-symbols-outlined text-[14px] text-primary">verified</span> Archive Ready in Downloads';
+      if (actionsBar) {
+        actionsBar.innerHTML = `
+          <button type="button" onclick="document.getElementById('download-package-modal').classList.add('hidden');" class="inline-flex items-center gap-1.5 px-space-md py-space-sm bg-surface-container-high hover:bg-surface-bright text-on-surface rounded-lg font-body-md text-body-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]">check</span>
+            <span>Done</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="window.resetDownloadModalView && window.resetDownloadModalView();" class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface font-body-md text-body-md transition-colors">Download Again</button>
+            <button type="button" onclick="document.getElementById('download-package-modal').classList.add('hidden'); window.showCompletionToast();" class="inline-flex items-center gap-2 px-space-lg py-space-sm bg-primary-container text-on-primary-fixed font-title-lg text-body-md rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-98 transition-all font-semibold">
+              <span class="material-symbols-outlined text-[18px]">folder_open</span>
+              <span>Open Stems Folder</span>
+            </button>
+          </div>`;
+      }
+      window.showCompletionToast();
+    }
+  }, 110);
+};
+
+window.toggleDownloadPause = function(btn) {
+  window._telemetryPaused = !window._telemetryPaused;
+  const icon = btn.querySelector('.material-symbols-outlined');
+  const label = btn.querySelector('span:last-child');
+  if (window._telemetryPaused) {
+    if (icon) icon.textContent = 'play_arrow';
+    if (label) label.textContent = 'Resume Stream';
+  } else {
+    if (icon) icon.textContent = 'pause';
+    if (label) label.textContent = 'Pause Stream';
+  }
+};
+
+window.resetDownloadModalView = function() {
+  if (window._telemetryInterval) clearInterval(window._telemetryInterval);
+  const configView = document.getElementById('modal-config-view');
+  const telemetryView = document.getElementById('modal-telemetry-view');
+  if (configView) configView.classList.remove('hidden');
+  if (telemetryView) telemetryView.classList.add('hidden');
+};
+</script>
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md" id="contract-escrow-modal"><div class="absolute inset-0 cursor-pointer" onclick="window.closeContractModal()"></div><div class="relative w-full max-w-3xl bg-surface-container-low rounded-2xl border border-outline-variant/40 p-space-lg shadow-2xl flex flex-col gap-space-md z-10 max-h-[942px] overflow-hidden"><div class="absolute top-0 right-0 w-80 h-32 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div><div class="flex items-start justify-between relative z-10 border-b border-outline-variant/30 pb-space-sm"><div class="flex flex-col gap-1"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[22px]">history_edu</span><h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Bespoke Production Agreement &amp; Escrow Deposit</h3></div><div class="flex items-center gap-2 font-label-numeric text-[12px] text-on-surface-variant"><span class="text-primary font-medium">Midnight Velocity ft. Kaelen</span><span>·</span><span>Lead Producer: <span class="text-on-surface font-semibold" id="modal-producer-name">Marcus Vance</span></span><span class="px-2 py-0.2 rounded bg-primary/10 text-primary uppercase text-[10px] font-bold">Exclusive Buyout</span></div></div><button class="p-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" onclick="window.closeContractModal()" type="button"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div class="grid grid-cols-3 gap-2 py-1"><div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container border-l-2 border-primary"><span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-numeric text-[11px] font-bold">1</span><span class="font-label-numeric text-[12px] text-on-surface font-medium truncate">WFH Agreement</span></div><div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container border-l-2 border-primary"><span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-numeric text-[11px] font-bold">2</span><span class="font-label-numeric text-[12px] text-on-surface font-medium truncate">Digital Signature</span></div><div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container border-l-2 border-primary-container"><span class="w-5 h-5 rounded-full bg-primary-container text-on-primary-fixed flex items-center justify-center font-label-numeric text-[11px] font-bold">3</span><span class="font-label-numeric text-[12px] text-primary font-semibold truncate">Milestone Escrow</span></div></div><div class="flex flex-col gap-space-md overflow-y-auto pr-1" id="contract-scrollable-content"><div class="flex flex-col gap-1.5"><div class="flex items-center justify-between text-outline text-[11px] font-label-numeric uppercase tracking-wider"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">gavel</span> Certified Legal Terms (Work-for-Hire 17 U.S.C. § 101)</span><span>Draft ID: BV-2026-WFH-8841</span></div><div class="p-space-md rounded-xl bg-surface-container border border-outline-variant/30 font-body-sm text-[12px] text-on-surface-variant leading-relaxed flex flex-col gap-3 max-h-44 overflow-y-auto shadow-inner"><p><strong class="text-on-surface font-semibold">1. Exclusive Master Ownership &amp; Worldwide Buyout:</strong> Upon execution of Milestone 2 file delivery, the Lead Producer irrevocably assigns, transfers, and conveys to Purchaser (Vance Records / A&amp;R Scouting) 100% of all worldwide right, title, and master copyright interest in perpetuity.</p><p><strong class="text-on-surface font-semibold">2. Work-Made-For-Hire Acknowledgment:</strong> All composition arrangements, melodic motifs, audio multitracks, and sound design shall be deemed 'Work-Made-For-Hire' under the United States Copyright Act (17 U.S.C. § 101). No secondary master streaming royalties or mechanical royalties remain payable under the 100% Exclusive Tier.</p><p><strong class="text-on-surface font-semibold">3. Milestone Escrow Protection &amp; 48-Hour SLA:</strong> Milestone 1 deposit ($325.00 USD) is secured in the BeatVault Stripe Escrow Vault. Funds are restricted and are not disbursed until Client expressly approves the 45s-60s concept demo snippet. In the event of non-delivery within the guaranteed SLA window, Client retains immediate 100% unilateral refund entitlement.</p><p><strong class="text-on-surface font-semibold">4. Technical Audio Deliverables:</strong> Deliverable stems shall be zero-aligned, 24-bit / 96kHz or 48kHz discrete lossless WAV files (wet and dry sub-busses), along with accompanying MIDI arrangement data and signed WFH certificate.</p></div></div><div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-3 border border-outline-variant/20"><span class="font-title-lg text-[13px] font-semibold text-on-surface flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-[17px]">draw</span><span>Digital Signature &amp; Signer Identification</span></span><div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md"><div class="flex flex-col gap-1"><label class="font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider" for="signer-name-input">Authorized Signer Full Legal Name</label><input class="w-full px-3 py-2 rounded-lg bg-surface-container-high text-on-surface text-body-sm font-body-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-inner" id="signer-name-input" placeholder="Your legal full name" type="text" value="Julian Vance"></div><div class="flex flex-col gap-1"><label class="font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider" for="signer-role-input">Title / Commissioning Entity</label><input class="w-full px-3 py-2 rounded-lg bg-surface-container-high text-on-surface text-body-sm font-body-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-inner" id="signer-role-input" type="text" value="Executive A&amp;R Director · Vance Records"></div></div><div class="flex flex-col gap-1.5"><div class="flex items-center justify-between"><span class="font-label-sm text-[11px] text-outline uppercase tracking-wider">Simulated Cryptographic Signature Pad</span><span class="text-[10px] font-label-numeric text-primary flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">verified</span> SHA-256 e-Sign Compliant</span></div><div class="w-full h-16 rounded-lg bg-surface-container-low border border-dashed border-outline-variant/60 flex items-center justify-between px-space-md relative overflow-hidden"><span class="text-primary text-[24px] tracking-wide font-headline-md italic select-none" id="signature-preview-text">Julian Vance</span><div class="flex flex-col items-end text-[10px] font-label-numeric text-outline leading-tight"><span>UTC: May 2026 · E-SIGN ACT</span><span>HASH: 8f2c8d...00d4f0</span><span class="text-primary">BEATVAULT SMART-SEAL</span></div></div></div></div><div class="p-space-md rounded-xl bg-surface-container-highest/60 flex flex-col gap-2.5"><div class="flex items-center justify-between font-label-numeric text-label-numeric"><span class="font-title-lg text-[13px] font-semibold text-on-surface">Milestone 1 Escrow Funding Breakdown</span><span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-fixed text-[11px] font-bold">50% Escrow Hold</span></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[12px] font-label-numeric"><div class="p-2 rounded bg-surface-container flex flex-col"><span class="text-outline text-[10px]">Total Rate</span><span class="text-on-surface font-semibold" id="modal-total-commission">$650.00</span></div><div class="p-2 rounded bg-surface-container flex flex-col"><span class="text-outline text-[10px]">Milestone 1 (Now)</span><span class="text-primary font-bold" id="modal-m1-deposit">$325.00</span></div><div class="p-2 rounded bg-surface-container flex flex-col"><span class="text-outline text-[10px]">Milestone 2 (Stems)</span><span class="text-on-surface-variant font-medium" id="modal-m2-deposit">$325.00</span></div><div class="p-2 rounded bg-surface-container flex flex-col"><span class="text-outline text-[10px]">Escrow Fee</span><span class="text-primary font-semibold">$0.00 (Waived)</span></div></div><div class="flex flex-col gap-1.5 pt-1"><span class="font-label-sm text-[11px] text-outline uppercase tracking-wider">Payment Method for Vault Hold</span><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><label class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-primary/40 flex items-center gap-2 cursor-pointer transition-colors"><input checked="" class="accent-primary-container" name="modal-payment" type="radio"><span class="material-symbols-outlined text-[16px] text-primary">credit_card</span><span class="font-label-numeric text-[12px] text-on-surface font-medium truncate">Visa ···· 4092</span></label><label class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center gap-2 cursor-pointer transition-colors"><input class="accent-primary-container" name="modal-payment" type="radio"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">phone_iphone</span><span class="font-label-numeric text-[12px] text-on-surface font-medium truncate">Apple Pay</span></label><label class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center gap-2 cursor-pointer transition-colors"><input class="accent-primary-container" name="modal-payment" type="radio"><span class="material-symbols-outlined text-[16px] text-secondary">account_balance_wallet</span><span class="font-label-numeric text-[12px] text-on-surface font-medium truncate">Stripe Vault Balance</span></label></div></div><label class="flex items-start gap-2 pt-1 cursor-pointer"><input checked="" class="mt-1 accent-primary-container w-4 h-4 rounded cursor-pointer" id="modal-agree-checkbox" type="checkbox"><span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">I have reviewed the Work-For-Hire Agreement terms and authorize an escrow authorization hold of <strong class="text-primary font-label-numeric" id="modal-agree-amount">$325.00</strong> to the BeatVault Studio Vault. Release occurs only upon my explicit approval of Milestone 1.</span></label></div><div class="hidden p-space-md rounded-xl bg-primary/10 border border-primary/30 flex items-center gap-3 animate-fadeIn" id="modal-success-banner"><span class="material-symbols-outlined text-primary text-[24px]">verified</span><div class="flex flex-col gap-0.5 flex-1"><span class="font-title-lg text-[13px] font-semibold text-primary">Contract Executed &amp; Escrow Deposit Confirmed!</span><span class="font-body-sm text-[11px] text-on-surface-variant">Transaction Vault ID: #ESC-99214 · Work-For-Hire PDF and multitrack brief dispatched to lead producer.</span></div></div></div><div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-2 border-t border-outline-variant/30"><div class="flex items-center gap-3 text-[11px] font-label-numeric text-outline"><span class="flex items-center gap-1 text-on-surface-variant"><span class="material-symbols-outlined text-[14px] text-primary">lock</span> Stripe Studio Vault</span><span class="text-outline-variant">•</span><span>256-Bit TLS</span><span class="text-outline-variant">•</span><span class="text-primary">Instant PDF Download</span></div><div class="flex items-center gap-2 w-full sm:w-auto justify-end"><button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface font-body-md text-body-sm transition-colors" onclick="window.closeContractModal()" type="button">Cancel</button><button class="inline-flex items-center justify-center gap-2 px-space-lg py-2.5 bg-primary-container text-on-primary-fixed font-title-lg text-body-sm rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-98 transition-all font-semibold" id="modal-confirm-submit-btn" onclick="window.executeEscrowSignature()" type="button"><span class="material-symbols-outlined text-[18px]">verified_user</span><span id="modal-submit-text">Sign Contract &amp; Deposit $325.00 to Escrow</span></button></div></div></div></div><script>
+window.confirmEscrowModal = function() {
+  const modal = document.getElementById('contract-escrow-modal');
+  if (!modal) return;
+
+  // Synchronize dynamic values from form
+  const todayDeposit = document.getElementById('today-deposit-display');
+  const totalCommission = document.getElementById('total-commission-display');
+  const m1Display = document.getElementById('milestone-1-amount');
+  const m2Display = document.getElementById('milestone-2-amount');
+  const checkedProducer = document.querySelector('input[name="selected_producer"]:checked');
+
+  let producerName = 'Marcus Vance';
+  if (checkedProducer) {
+    if (checkedProducer.value === 'aris-thorne') producerName = 'Aris Thorne';
+    if (checkedProducer.value === 'kwave-labs') producerName = 'K-Wave Labs';
+  }
+
+  const depositText = todayDeposit ? todayDeposit.textContent.trim() : '$325.00';
+  const totalText = totalCommission ? totalCommission.textContent.trim() : '$650.00';
+  const m1Text = m1Display ? m1Display.textContent.trim() : '$325.00';
+  const m2Text = m2Display ? m2Display.textContent.trim() : '$325.00';
+
+  const modalProducer = document.getElementById('modal-producer-name');
+  const modalTotal = document.getElementById('modal-total-commission');
+  const modalM1 = document.getElementById('modal-m1-deposit');
+  const modalM2 = document.getElementById('modal-m2-deposit');
+  const modalAgree = document.getElementById('modal-agree-amount');
+  const submitText = document.getElementById('modal-submit-text');
+
+  if (modalProducer) modalProducer.textContent = producerName;
+  if (modalTotal) modalTotal.textContent = totalText;
+  if (modalM1) modalM1.textContent = m1Text;
+  if (modalM2) modalM2.textContent = m2Text;
+  if (modalAgree) modalAgree.textContent = depositText;
+  if (submitText) submitText.textContent = `Sign Contract & Deposit ${depositText} to Escrow`;
+
+  // Reset state
+  const successBanner = document.getElementById('modal-success-banner');
+  if (successBanner) successBanner.classList.add('hidden');
+  const submitBtn = document.getElementById('modal-confirm-submit-btn');
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.classList.remove('opacity-50', 'pointer-events-none');
+  }
+
+  modal.classList.remove('hidden');
+};
+
+window.closeContractModal = function() {
+  const modal = document.getElementById('contract-escrow-modal');
+  if (!modal) modal.classList.add('hidden');
+};
+
+// Live signer name sync to cursive preview
+const signerInput = document.getElementById('signer-name-input');
+if (signerInput) {
+  signerInput.addEventListener('input', function() {
+    const preview = document.getElementById('signature-preview-text');
+    if (preview) {
+      preview.textContent = this.value || 'Julian Vance';
+    }
+  });
+}
+
+window.executeEscrowSignature = function() {
+  const checkbox = document.getElementById('modal-agree-checkbox');
+  if (checkbox && !checkbox.checked) {
+    alert('Please confirm that you agree to the Work-For-Hire terms and escrow authorization.');
+    return;
+  }
+
+  const submitBtn = document.getElementById('modal-confirm-submit-btn');
+  const submitText = document.getElementById('modal-submit-text');
+  const banner = document.getElementById('modal-success-banner');
+
+  if (submitBtn && submitText) {
+    submitBtn.disabled = true;
+    submitBtn.classList.add('opacity-50', 'pointer-events-none');
+    submitText.textContent = 'Processing Cryptographic Hold...';
+  }
+
+  setTimeout(() => {
+    if (banner) banner.classList.remove('hidden');
+    if (submitText) submitText.textContent = 'Escrow Funded & Vault Locked';
+    setTimeout(() => {
+      window.closeContractModal();
+      window.showCompletionToast();
+    }, 2200);
+  }, 900);
+};
+</script>
+<div class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-black/80 backdrop-blur-md" id="payment-gateways-modal"><div class="absolute inset-0 cursor-pointer" onclick="window.closeGatewaysModal()"></div><div class="relative w-full max-w-3xl bg-surface-container-low rounded-2xl border border-outline-variant/40 p-space-lg shadow-2xl flex flex-col gap-space-md z-10 max-h-[92vh] overflow-hidden"><div class="absolute top-0 right-0 w-80 h-32 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div><div class="absolute bottom-0 left-0 w-64 h-32 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div><div class="flex items-start justify-between relative z-10 border-b border-outline-variant/30 pb-space-sm"><div class="flex flex-col gap-1"><div class="flex items-center gap-2"><div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shadow-sm"><span class="material-symbols-outlined text-[22px]">account_tree</span></div><div><h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Payment Gateways &amp; Escrow Settlement Rails</h3><p class="font-body-sm text-[12px] text-on-surface-variant">Configure primary processor, multi-currency fallbacks, Webhook pings, and smart escrow routing.</p></div></div></div><button class="p-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" onclick="window.closeGatewaysModal()" type="button"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div class="flex flex-col gap-space-md overflow-y-auto pr-1 relative z-10" id="gateways-modal-scroll"><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-surface-container p-space-sm rounded-xl border border-outline-variant/30"><div class="p-2.5 rounded-lg bg-surface-container-high flex flex-col"><span class="text-outline text-[10px] uppercase font-label-sm tracking-wider">Active Rails</span><div class="flex items-baseline gap-1 mt-0.5"><span class="font-headline-sm text-headline-sm font-bold text-primary font-label-numeric">5</span><span class="text-[11px] text-on-surface-variant font-medium">/ 5 Online</span></div><span class="text-[10px] text-primary font-label-numeric mt-0.5">99.98% Gateway Uptime</span></div><div class="p-2.5 rounded-lg bg-surface-container-high flex flex-col"><span class="text-outline text-[10px] uppercase font-label-sm tracking-wider">Primary Vault Rail</span><div class="flex items-center gap-1 mt-0.5"><span class="font-title-lg text-[13px] font-bold text-on-surface truncate">Stripe Connect</span></div><span class="text-[10px] text-on-surface-variant font-label-numeric mt-0.5">Multi-Sig Treasury</span></div><div class="p-2.5 rounded-lg bg-surface-container-high flex flex-col"><span class="text-outline text-[10px] uppercase font-label-sm tracking-wider">Smart Failover</span><div class="flex items-baseline gap-1 mt-0.5"><span class="font-headline-sm text-headline-sm font-bold text-secondary font-label-numeric">Enabled</span></div><span class="text-[10px] text-on-surface-variant font-label-numeric mt-0.5">Adyen &amp; Wise Direct</span></div><div class="p-2.5 rounded-lg bg-surface-container-high flex flex-col"><span class="text-outline text-[10px] uppercase font-label-sm tracking-wider">Crypto Escrow</span><div class="flex items-baseline gap-1 mt-0.5"><span class="font-headline-sm text-headline-sm font-bold text-primary font-label-numeric">USDC</span></div><span class="text-[10px] text-primary font-label-numeric mt-0.5">Polygon / Base L2</span></div></div><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Configured Settlement Rails</span><button class="text-primary hover:underline text-[12px] font-label-numeric flex items-center gap-1" onclick="window.pingAllGateways()" type="button"><span class="material-symbols-outlined text-[14px]">sync</span><span>Ping All Gateway Webhooks</span></button></div><div class="p-3 rounded-xl bg-surface-container border border-primary/40 flex flex-col gap-2.5"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-lg bg-primary/20 text-primary flex items-center justify-center font-label-numeric text-[13px] font-bold shrink-0">ST</div><div><div class="flex items-center gap-2"><h4 class="font-title-lg text-[14px] font-semibold text-on-surface">Stripe Treasury &amp; Connect</h4><span class="px-2 py-0.2 rounded bg-primary/15 text-primary text-[10px] font-label-numeric font-bold uppercase tracking-wider">Primary Escrow</span><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span></div><span class="text-outline text-[11px] font-label-numeric">acct_1Nv8Clearing... · Multi-Currency ACH/SEPA/Cards · 12 Producer Direct Wallets</span></div></div><div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded bg-surface-container-high text-primary text-[11px] font-label-numeric font-semibold flex items-center gap-1" id="ping-stripe-badge"><span class="material-symbols-outlined text-[13px]">check_circle</span> 42ms</span><label class="relative inline-flex items-center cursor-pointer"><input checked="" class="sr-only peer" disabled="" type="checkbox"><div class="w-9 h-5 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container opacity-80 cursor-not-allowed"></div></label></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-outline-variant/20 text-[11px] font-label-numeric text-on-surface-variant"><div><span class="text-outline">Webhook Endpoint:</span> <span class="text-on-surface">api.beatvault.io/v1/stripe</span></div><div><span class="text-outline">Auto-Sweep:</span> <span class="text-primary font-medium">Daily at 23:00 UTC</span></div><div class="flex items-center justify-end gap-2"><button class="hover:text-primary transition-colors text-outline" onclick="showQuickAlert('Stripe Test Ping', 'HTTP 200 OK — Stripe Treasury API v2024-04-15 responsive with 42ms latency.', 'bolt')" type="button">Test Ping</button><span>•</span><button class="text-primary hover:underline" onclick="showQuickAlert('API Credentials', 'Live Secret Key: rk_live_99...4d · Webhook Secret: whsec_88...12', 'key')" type="button">Keys</button></div></div></div><div class="p-3 rounded-xl bg-surface-container border border-outline-variant/30 flex flex-col gap-2.5 hover:border-secondary/40 transition-all"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-lg bg-secondary/20 text-secondary flex items-center justify-center font-label-numeric text-[13px] font-bold shrink-0">PP</div><div><div class="flex items-center gap-2"><h4 class="font-title-lg text-[14px] font-semibold text-on-surface">PayPal Commercial Escrow &amp; Payouts</h4><span class="px-2 py-0.2 rounded bg-secondary/15 text-secondary text-[10px] font-label-numeric font-bold uppercase tracking-wider">Active Gateway</span></div><span class="text-outline text-[11px] font-label-numeric">Client ID: live_beatvault_pp_88 · Mass Payouts REST API v2 · Instant balance sweep</span></div></div><div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded bg-surface-container-high text-secondary text-[11px] font-label-numeric font-semibold flex items-center gap-1" id="ping-paypal-badge"><span class="material-symbols-outlined text-[13px]">check_circle</span> 68ms</span><label class="relative inline-flex items-center cursor-pointer"><input checked="" class="sr-only peer" onchange="showQuickAlert('PayPal Rail Toggled', 'PayPal Mass Payouts gateway status updated.', 'payments')" type="checkbox"><div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div></label></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-outline-variant/20 text-[11px] font-label-numeric text-on-surface-variant"><div><span class="text-outline">Webhook:</span> <span class="text-on-surface">PAYPAL-IPN-VERIFIED</span></div><div><span class="text-outline">Producer Rate:</span> <span class="text-on-surface font-medium">2.9% + $0.30 Payout</span></div><div class="flex items-center justify-end gap-2"><button class="hover:text-primary transition-colors text-outline" onclick="showQuickAlert('PayPal Test Ping', 'HTTP 200 OK — PayPal Sandbox &amp; Live endpoints matched with 68ms latency.', 'bolt')" type="button">Test Ping</button><span>•</span><button class="text-primary hover:underline" onclick="showQuickAlert('Credentials Safe', 'Client Secret encrypted via BeatVault Vault HSM.', 'lock')" type="button">Config</button></div></div></div><div class="p-3 rounded-xl bg-surface-container border border-outline-variant/30 flex flex-col gap-2.5 hover:border-primary/40 transition-all"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-lg bg-primary/20 text-primary flex items-center justify-center font-label-numeric text-[13px] font-bold shrink-0">WS</div><div><div class="flex items-center gap-2"><h4 class="font-title-lg text-[14px] font-semibold text-on-surface">Wise Platform Direct (Multi-Currency)</h4><span class="px-2 py-0.2 rounded bg-primary/10 text-primary text-[10px] font-label-numeric font-bold uppercase tracking-wider">Cross-Border Rail</span></div><span class="text-outline text-[11px] font-label-numeric">Profile #882901 · Direct mid-market rate payouts in GBP, EUR, CAD, JPY &amp; AUD</span></div></div><div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded bg-surface-container-high text-primary text-[11px] font-label-numeric font-semibold flex items-center gap-1" id="ping-wise-badge"><span class="material-symbols-outlined text-[13px]">check_circle</span> 55ms</span><label class="relative inline-flex items-center cursor-pointer"><input checked="" class="sr-only peer" onchange="showQuickAlert('Wise Platform Toggled', 'Wise cross-border multi-currency settlement toggled.', 'public')" type="checkbox"><div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div></label></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-outline-variant/20 text-[11px] font-label-numeric text-on-surface-variant"><div><span class="text-outline">FX Margin:</span> <span class="text-primary font-medium">0.35% (Wholesale Interbank)</span></div><div><span class="text-outline">Delivery:</span> <span class="text-on-surface">Instant UK Faster / SEPA Instant</span></div><div class="flex items-center justify-end gap-2"><button class="hover:text-primary transition-colors text-outline" onclick="showQuickAlert('Wise Test Ping', 'Wise Business API v3 connected. Multi-currency balances healthy.', 'bolt')" type="button">Test Ping</button><span>•</span><button class="text-primary hover:underline" onclick="showQuickAlert('Wise Recipient Rules', '12 producer IBAN / Sort Codes automatically linked to W-8BEN profiles.', 'verified_user')" type="button">Profiles</button></div></div></div><div class="p-3 rounded-xl bg-surface-container border border-outline-variant/30 flex flex-col gap-2.5 hover:border-secondary/40 transition-all"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-lg bg-surface-container-highest text-on-surface flex items-center justify-center font-label-numeric text-[13px] font-bold shrink-0">AD</div><div><div class="flex items-center gap-2"><h4 class="font-title-lg text-[14px] font-semibold text-on-surface">Adyen Global Marketplace Engine</h4><span class="px-2 py-0.2 rounded bg-surface-container-high text-outline text-[10px] font-label-numeric font-bold uppercase tracking-wider">Backup Failover</span></div><span class="text-outline text-[11px] font-label-numeric">Merchant: BeatVaultGlobal · Smart Routing fallback when Stripe risk triggers 3DS</span></div></div><div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded bg-surface-container-high text-outline text-[11px] font-label-numeric font-semibold flex items-center gap-1" id="ping-adyen-badge"><span class="material-symbols-outlined text-[13px]">check_circle</span> 82ms</span><label class="relative inline-flex items-center cursor-pointer"><input checked="" class="sr-only peer" onchange="showQuickAlert('Adyen Failover Toggled', 'Adyen global fall-through routing status updated.', 'tune')" type="checkbox"><div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div></label></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-outline-variant/20 text-[11px] font-label-numeric text-on-surface-variant"><div><span class="text-outline">Protocol:</span> <span class="text-on-surface">Adyen v68 Webhooks</span></div><div><span class="text-outline">Smart Route:</span> <span class="text-secondary font-medium">Auto on 2+ Card Declines</span></div><div class="flex items-center justify-end gap-2"><button class="hover:text-primary transition-colors text-outline" onclick="showQuickAlert('Adyen Test Ping', 'Adyen Checkout API HMAC test message validated successfully.', 'bolt')" type="button">Test Ping</button><span>•</span><button class="text-primary hover:underline" onclick="showQuickAlert('Adyen Rules', '3D Secure 2.0 dynamic routing active for EU payments.', 'security')" type="button">Rules</button></div></div></div><div class="p-3 rounded-xl bg-surface-container border border-outline-variant/30 flex flex-col gap-2.5 hover:border-primary/40 transition-all"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-lg bg-primary/20 text-primary flex items-center justify-center font-label-numeric text-[13px] font-bold shrink-0">CB</div><div><div class="flex items-center gap-2"><h4 class="font-title-lg text-[14px] font-semibold text-on-surface">Coinbase Commerce &amp; Circle USDC Escrow</h4><span class="px-2 py-0.2 rounded bg-primary/10 text-primary text-[10px] font-label-numeric font-bold uppercase tracking-wider">Web3 Smart Escrow</span></div><span class="text-outline text-[11px] font-label-numeric">Smart Contract: 0x8f2c...00d4f0 (Polygon / Base) · Programmable milestone locks</span></div></div><div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded bg-surface-container-high text-primary text-[11px] font-label-numeric font-semibold flex items-center gap-1" id="ping-crypto-badge"><span class="material-symbols-outlined text-[13px]">check_circle</span> 28ms</span><label class="relative inline-flex items-center cursor-pointer"><input checked="" class="sr-only peer" onchange="showQuickAlert('Crypto Escrow Toggled', 'USDC smart contract milestone escrow toggled.', 'currency_bitcoin')" type="checkbox"><div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div></label></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-outline-variant/20 text-[11px] font-label-numeric text-on-surface-variant"><div><span class="text-outline">Gas Sponsorship:</span> <span class="text-primary font-medium">Paymaster Biconomy (Gasless)</span></div><div><span class="text-outline">Settlement:</span> <span class="text-on-surface">Circle USDC 1:1 USD Peg</span></div><div class="flex items-center justify-end gap-2"><button class="hover:text-primary transition-colors text-outline" onclick="showQuickAlert('Blockchain Ping', 'Polygon RPC block #57291048 confirmed. Smart contract escrow synchronized.', 'bolt')" type="button">RPC Ping</button><span>•</span><button class="text-primary hover:underline" onclick="showQuickAlert('Contract Audit', 'Smart contract audited by OpenZeppelin. Multi-sig recovery timelock set to 48h.', 'verified')" type="button">Audit</button></div></div></div></div><div class="p-space-sm rounded-xl bg-surface-container border border-outline-variant/30 flex flex-col gap-2.5 text-body-sm"><div class="flex items-center justify-between font-label-numeric text-label-numeric"><span class="flex items-center gap-1.5 text-on-surface font-semibold text-[12px]"><span class="material-symbols-outlined text-[16px] text-primary">alt_route</span><span>Smart Fallback &amp; Escrow Failover Routing</span></span><span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">Automated Logic</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-label-numeric"><label class="flex items-center gap-2 p-2 rounded bg-surface-container-high cursor-pointer"><input checked="" class="accent-primary-container" type="checkbox"><span class="text-on-surface">Auto-reroute to Wise on non-US producer accounts to eliminate 3.5% cross-border fees</span></label><label class="flex items-center gap-2 p-2 rounded bg-surface-container-high cursor-pointer"><input checked="" class="accent-primary-container" type="checkbox"><span class="text-on-surface">Trigger Adyen backup if Stripe webhook acknowledges &gt; 1200ms API degradation</span></label></div></div></div><div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-2 border-t border-outline-variant/30 relative z-10"><div class="flex items-center gap-3 text-[11px] font-label-numeric text-outline"><span class="flex items-center gap-1 text-primary"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 5 Rails Encrypted</span><span class="text-outline-variant">•</span><span>PCI-DSS Level 1</span><span class="text-outline-variant">•</span><span class="text-on-surface">AES-256 HSM Keys</span></div><div class="flex items-center gap-2 w-full sm:w-auto justify-end"><button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface font-body-md text-body-sm transition-colors" onclick="window.closeGatewaysModal()" type="button">Close</button><button class="inline-flex items-center justify-center gap-2 px-space-lg py-2.5 bg-primary-container text-on-primary-fixed font-title-lg text-body-sm rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-98 transition-all font-semibold" id="save-gateways-config-btn" onclick="window.saveGatewaysConfig()" type="button"><span class="material-symbols-outlined text-[18px]">save</span><span>Save Gateways Configuration</span></button></div></div></div></div><script>window.openGatewaysModal = function() { const modal = document.getElementById('payment-gateways-modal'); if (modal) { modal.classList.remove('hidden'); document.body.classList.add('overflow-hidden'); } }; window.closeGatewaysModal = function() { const modal = document.getElementById('payment-gateways-modal'); if (modal) { modal.classList.add('hidden'); document.body.classList.remove('overflow-hidden'); } }; window.pingAllGateways = function() { showQuickAlert('Pinging Settlement Rails', 'Dispatched test webhook signals to Stripe, PayPal, Wise, Adyen, and Coinbase.', 'sync'); const badges = [ { id: 'ping-stripe-badge', ms: '38ms' }, { id: 'ping-paypal-badge', ms: '61ms' }, { id: 'ping-wise-badge', ms: '52ms' }, { id: 'ping-adyen-badge', ms: '76ms' }, { id: 'ping-crypto-badge', ms: '24ms' } ]; badges.forEach(item => { const el = document.getElementById(item.id); if (el) { el.innerHTML = '<span class="material-symbols-outlined text-[13px] animate-spin">sync</span> Pinging...'; } }); setTimeout(() => { badges.forEach(item => { const el = document.getElementById(item.id); if (el) { el.innerHTML = '<span class="material-symbols-outlined text-[13px]">check_circle</span> ' + item.ms; } }); showQuickAlert('All Gateways Healthy', 'All 5 payment rails responded with HTTP 200 OK.', 'verified'); }, 950); }; window.saveGatewaysConfig = function() { const btn = document.getElementById('save-gateways-config-btn'); if (btn) { btn.disabled = true; btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">sync</span><span>Syncing Rails...</span>'; } setTimeout(() => { if (btn) { btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span><span>Configuration Saved</span>'; btn.classList.remove('bg-primary-container', 'text-on-primary-fixed'); btn.classList.add('bg-surface-container-high', 'text-primary'); } showQuickAlert('Gateway Settings Saved', 'Multi-processor routing parameters and webhook failover policies active.', 'verified_user'); setTimeout(() => { window.closeGatewaysModal(); }, 1200); }, 800); };</script>
+
+<script>
+(function(){
+  var box=document.getElementById('dmo-toasts');
+  function toast(title,msg,ms){
+    var el=document.createElement('div');
+    el.className='dmo-toast';
+    el.setAttribute('role','status');
+    el.innerHTML='<span class="dmo-ico">i</span><div><strong></strong><span></span></div><button class="dmo-x" aria-label="Dismiss">×</button>';
+    el.querySelector('strong').textContent=title;
+    el.querySelector('span:not(.dmo-ico)').textContent=msg;
+    box.appendChild(el);
+    requestAnimationFrame(function(){el.classList.add('show');});
+    var close=function(){el.classList.remove('show');setTimeout(function(){el.remove();},250);};
+    el.querySelector('.dmo-x').onclick=close;
+    if(ms)setTimeout(close,ms);
+    return el;
+  }
+  window.demoToast=toast;
+
+  // Welcome toast — once per browser session
+  var seen=false;
+  try{seen=sessionStorage.getItem('dmo-welcome')==='1';sessionStorage.setItem('dmo-welcome','1');}catch(e){}
+  if(!seen){
+    setTimeout(function(){
+      toast('You’re viewing a demo','BeatVault is a showcase version of a beats & production store. Browse every screen freely — nothing can be bought and no data is sent anywhere.',9000);
+    },600);
+  }
+
+  // "All screens" menu
+  var btn=document.getElementById('dmo-menu-btn'),menu=document.getElementById('dmo-menu');
+  btn.addEventListener('click',function(e){e.stopPropagation();var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+  document.addEventListener('click',function(e){if(!menu.contains(e.target)&&e.target!==btn){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+
+  var last=0;
+  function demoNote(msg){
+    var now=Date.now(); if(now-last<1500)return; last=now;
+    toast('Demo only',msg||'This action isn’t connected in the showcase version.',3500);
+  }
+
+  // Links that go nowhere
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#"]');
+    if(a&&!a.hasAttribute('onclick')){e.preventDefault();demoNote('This link isn’t wired up in the showcase version. Use “All screens” to explore.');}
+  });
+
+  // No form ever submits
+  document.addEventListener('submit',function(e){e.preventDefault();demoNote('Forms are disabled in the demo — nothing is sent or stored.');},true);
+
+  // Payment fields are read-only so nobody types a real card
+  ['card-number','card-expiry','card-cvc','cardholder-name'].forEach(function(id){
+    var f=document.getElementById(id);
+    if(f){f.readOnly=true;f.classList.add('dmo-ro');f.setAttribute('autocomplete','off');
+      f.addEventListener('focus',function(){demoNote('Payment fields are disabled in the demo. Please don’t enter real card details.');});}
+  });
+
+  // Purchase / pay buttons explain themselves
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');
+    if(!b||b.closest('#dmo-bar')||b.closest('.dmo-toast'))return;
+    var t=(b.textContent||'').toLowerCase();
+    if(/(pay|complete purchase|place order|checkout|confirm payment|pagar)/.test(t)){
+      demoNote('Checkout is disabled in the showcase version — no payment is processed.');
+    }
+  });
+})();
+</script>
+</body></html>

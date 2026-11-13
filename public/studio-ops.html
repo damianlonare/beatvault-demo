@@ -1,0 +1,1249 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>Studio operations &amp; escrow · BeatVault Demo</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Outfit:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link rel="stylesheet" href="css/studio-ops.css"/><meta name="description" content="BeatVault — showcase demo of a beats, stems and mixing-services store UI. Concept project by Damian Lonare. No real transactions."/>
+<style id="demo-chrome">
+:root{--dmo-h:40px}
+body{padding-top:var(--dmo-h)!important}
+body>header.fixed{top:var(--dmo-h)!important}
+#dmo-bar{position:fixed;top:0;left:0;right:0;height:var(--dmo-h);z-index:2147483000;display:flex;align-items:center;gap:12px;padding:0 16px;
+  background:linear-gradient(90deg,#1b1340,#0e2a33);color:#e3e2e2;font:500 13px/1 Geist,system-ui,sans-serif;border-bottom:1px solid rgba(140,235,255,.25)}
+#dmo-bar .dmo-pill{flex:none;background:#00d4f0;color:#001f25;font-weight:700;font-size:11px;letter-spacing:.08em;padding:5px 8px;border-radius:999px}
+#dmo-bar .dmo-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#bac9cd}
+#dmo-bar .dmo-txt b{color:#e3e2e2;font-weight:600}
+#dmo-bar button,#dmo-bar .dmo-link{flex:none;background:rgba(255,255,255,.08);color:#e3e2e2;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer;text-decoration:none}
+#dmo-bar button:hover,#dmo-bar .dmo-link:hover{background:rgba(140,235,255,.16)}
+#dmo-menu{position:fixed;top:calc(var(--dmo-h) + 6px);right:12px;z-index:2147483001;width:280px;max-height:calc(100vh - 70px);overflow:auto;display:none;
+  background:#1a1c1c;border:1px solid #3c494c;border-radius:12px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.6);font:14px/1.3 Geist,system-ui,sans-serif}
+#dmo-menu.open{display:block}
+#dmo-menu .dmo-grp{color:#8cebff;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:10px 10px 4px}
+#dmo-menu a{display:block;color:#e3e2e2;text-decoration:none;padding:8px 10px;border-radius:8px}
+#dmo-menu a:hover{background:#292a2a}
+#dmo-menu a.dmo-cur{background:rgba(0,212,240,.14);color:#8cebff}
+#dmo-toasts{position:fixed;right:16px;bottom:16px;z-index:2147483002;display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:none}
+.dmo-toast{pointer-events:auto;max-width:360px;background:#1f2020;color:#e3e2e2;border:1px solid rgba(140,235,255,.3);border-radius:12px;padding:14px 16px;
+  box-shadow:0 14px 40px rgba(0,0,0,.55);font:14px/1.45 Geist,system-ui,sans-serif;display:flex;gap:12px;align-items:flex-start;
+  opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s}
+.dmo-toast.show{opacity:1;transform:none}
+.dmo-toast .dmo-ico{flex:none;width:28px;height:28px;border-radius:50%;background:#00d4f0;color:#001f25;display:flex;align-items:center;justify-content:center;font-weight:800}
+.dmo-toast strong{display:block;margin-bottom:2px}
+.dmo-toast .dmo-x{flex:none;background:none;border:0;color:#859397;font-size:18px;line-height:1;cursor:pointer;padding:0 2px}
+.dmo-ro{opacity:.75;cursor:not-allowed}
+@media (max-width:640px){#dmo-bar .dmo-hide-sm{display:none}#dmo-bar .dmo-txt{font-size:12px}}
+</style>
+<script>
+/* Fallback artwork when a Stitch-hosted image can't load (they may expire). */
+(function(){
+  var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23062a33'/><stop offset='.55' stop-color='%231a1c1c'/><stop offset='1' stop-color='%23211547'/></linearGradient></defs><rect width='400' height='400' fill='url(%23g)'/><g fill='none' stroke='%2300d4f0' stroke-width='6' stroke-linecap='round' opacity='.55'><path d='M120 200v0M150 175v50M180 150v100M210 185v30M240 140v120M270 170v60M300 195v10'/></g></svg>";
+  var FALLBACK="data:image/svg+xml,"+svg.replace(/</g,'%3C').replace(/>/g,'%3E');
+  document.addEventListener('error',function(e){
+    var t=e.target;
+    if(t&&t.tagName==='IMG'&&t.src!==FALLBACK){t.src=FALLBACK;t.style.objectFit='cover';}
+  },true);
+})();
+</script>
+</head><body class="bg-background font-body-md text-on-surface antialiased min-h-screen selection:bg-primary-container selection:text-on-primary-fixed"><div id="dmo-bar" role="region" aria-label="Demo notice">
+  <span class="dmo-pill">DEMO</span>
+  <span class="dmo-txt"><b>Showcase version</b><span class="dmo-hide-sm"> · Concept UI for a beats, stems &amp; mixing store. No real purchases, payments or accounts.</span></span>
+  <button type="button" id="dmo-menu-btn" aria-expanded="false" aria-controls="dmo-menu">All screens ▾</button>
+  <a class="dmo-link dmo-hide-sm" href="https://damianlonare.com" target="_blank" rel="noopener">By Damian Lonare ↗</a>
+</div>
+<nav id="dmo-menu" aria-label="All demo screens"><div class="dmo-grp">Storefront</div><a href="index.html">Home</a><a href="beats.html">Beats catalog</a><a href="beat.html">Beat details &amp; licenses</a><a href="packs.html">Sample packs</a><a href="services.html">Services</a><a href="checkout.html">Checkout</a><a href="order-confirmation.html">Order confirmation &amp; stems</a><div class="dmo-grp">Client area</div><a href="purchases.html">Purchases &amp; license vault</a><a href="mixing-intake.html">Mixing intake &amp; stem upload</a><a href="mixing-queue.html">Mixing session queue</a><a href="custom-beat.html">Custom beat commission</a><a href="mix-revisions.html">Mix audition &amp; revisions</a><a href="approve-delivery.html">Approve final delivery</a><a href="approve-delivery-v2.html">Approve final delivery (v2)</a><div class="dmo-grp">Studio admin</div><a href="upload-release.html">Upload release</a><a href="catalog-moderation.html">Catalog moderation &amp; rights</a><a href="studio-ops.html" class="dmo-cur">Studio operations &amp; escrow</a><a href="invoices.html">Invoices &amp; fiscal vault</a></nav>
+<div id="dmo-toasts" aria-live="polite"></div>
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-20 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm group" data-path="home" href="index.html"><img alt="BeatVault Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA8TfPieyQb5GTyj5egHpmWT6b9oLAl2Yl78Q9z6TZyWxzhj_t2OmGwuVMXkPS0a-WJghVnVZTWimsSk0UmRjj0sFLIJRWJy9mZQUWkJZ-IUgugSfRMjcAWQCUdN6gl_2265lNxKIh4TkVLddkxlcht6bNd0NH6lB_bMP2hJ1M0YiAf8A-HmgwkVWrwEh8e-hScES4B9zvVolejXaTLZu7LhPy1ARGJuyFcfKrpKGWF"><span class="font-title-lg text-title-lg tracking-tight text-on-surface group-hover:text-primary transition-colors">BeatVault</span></a><nav class="hidden md:flex items-center gap-space-sm pl-space-md" data-active-classes="bg-surface-container-high text-primary font-bold rounded-lg shadow-[0_0_12px_rgba(0,212,240,0.15)]"><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="home" href="index.html">Home</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="beats" href="beats.html">Beats</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="packs" href="packs.html">Packs</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="services" href="services.html">Services</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="commissions" href="custom-beat.html">Commissions</a></nav></div><div class="flex items-center gap-space-md"><div class="relative group"><button aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 text-on-surface transition-all" id="admin-console-trigger" type="button"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-numeric text-label-numeric uppercase tracking-wider text-primary font-semibold text-[11px]">Admin Console</span><span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-transform group-hover:rotate-180">expand_more</span></button><div class="absolute right-0 top-full mt-2 w-64 bg-surface-container-low border border-outline-variant/40 rounded-xl shadow-[0_12px_32px_-4px_rgba(0,0,0,0.7)] backdrop-blur-xl p-1.5 flex flex-col gap-0.5 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 z-50"><div class="px-3 py-2 border-b border-outline-variant/20 mb-1"><span class="block font-label-sm text-[10px] uppercase tracking-widest text-outline font-semibold">Studio Management</span><span class="block font-body-sm text-[11px] text-on-surface-variant">BeatVault Admin Suite</span></div><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface hover:bg-surface-container-high hover:text-primary font-body-md text-body-sm transition-all group/item" data-path="catalog-moderation" href="catalog-moderation.html"><span class="font-medium">Catalog &amp; Moderation</span><span class="material-symbols-outlined text-[14px] text-primary opacity-0 group-hover/item:opacity-100 transition-opacity">arrow_forward</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface hover:bg-surface-container-high hover:text-primary font-body-md text-body-sm transition-all group/item" data-path="escrow-studio-ops" href="studio-ops.html"><span class="font-medium">Escrow &amp; Studio Ops</span><span class="material-symbols-outlined text-[14px] text-primary opacity-0 group-hover/item:opacity-100 transition-opacity">arrow_forward</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface hover:bg-surface-container-high hover:text-primary font-body-md text-body-sm transition-all group/item" data-path="producer-roster" href="#"><span class="font-medium">Producer Roster</span><span class="material-symbols-outlined text-[14px] text-primary opacity-0 group-hover/item:opacity-100 transition-opacity">arrow_forward</span></a></div></div><a class="hidden sm:inline-flex items-center px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="login" href="purchases.html">Sign in</a><a class="inline-flex items-center justify-center px-space-lg py-space-sm bg-primary-container text-on-primary-fixed font-title-lg text-body-md rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-98 transition-all" data-path="commissions" href="custom-beat.html">Commission Beat</a><button aria-label="View Cart" class="relative p-space-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" data-path="cart" type="button"><span class="material-symbols-outlined">shopping_bag</span><span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-primary-container text-on-primary-fixed font-label-sm text-label-sm flex items-center justify-center font-bold">3</span></button><a aria-label="User Profile" class="w-8 h-8 rounded-full bg-primary flex items-center justify-center cursor-pointer hover:brightness-110 transition-all" data-path="profile" href="purchases.html"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></a></div></div></header><main class="w-full pt-20 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Feedback Toast (Floating Console Telemetry) -->
+<div class="hidden fixed top-24 right-8 z-50 p-space-md rounded-xl bg-surface-container-high shadow-2xl transition-all duration-300 max-w-md" id="ops-alert-banner">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center shrink-0" id="ops-alert-icon">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-title-lg text-title-lg text-on-surface" id="ops-alert-title">Escrow Milestone Released</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="ops-alert-desc">Disbursement batch of $325.00 scheduled via Stripe Connect Direct to @MarcusVance.</p>
+</div>
+<button class="text-outline hover:text-on-surface p-1 transition-colors" onclick="document.getElementById('ops-alert-banner').classList.add('hidden')">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<div class="w-full px-gutter py-space-lg flex flex-col gap-space-lg">
+<!-- Top Context & Command Header -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md bg-surface-container-low p-space-lg rounded-xl shadow-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">ADMIN CONSOLE</span>
+<span class="text-outline-variant text-[12px]">/</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">STUDIO OPERATIONS</span>
+<span class="text-outline-variant text-[12px]">/</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">ESCROW &amp; WORKFLOW COMMAND CENTER</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-md mt-1">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Studio Operations &amp; Commission Escrow</h1>
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container-high shadow-inner">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-numeric text-label-numeric uppercase text-primary font-medium">Vault Escrow Engine Online · 24-Bit Infrastructure</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+          Real-time multitrack QC monitoring, smart contract milestone escrow balances, and automated Stripe Treasury settlement clearing.
+        </p>
+</div>
+<!-- Quick Action Controls -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button id="open-gateways-config-btn" type="button" onclick="window.openGatewaysModal()" class="inline-flex items-center gap-2 px-space-md py-2.5 bg-surface-container-high hover:bg-surface-bright text-on-surface font-title-lg text-body-md rounded-lg shadow-sm border border-outline-variant/30 hover:border-primary/40 transition-all"><span class="material-symbols-outlined text-[18px] text-primary">account_tree</span><span>Payment Gateways &amp; Rails</span><span class="px-1.5 py-0.2 rounded bg-primary/15 text-primary text-[10px] font-label-numeric font-bold uppercase tracking-wider">5 Active</span></button><button class="inline-flex items-center gap-2 px-space-md py-2.5 bg-primary-container text-on-primary-fixed font-title-lg text-body-md rounded-lg shadow-lg hover:brightness-110 active:scale-98 transition-all" id="batch-release-top-btn" onclick="executeBatchDisburse()">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>Release Approved Milestones ($12,450)</span>
+</button>
+<button class="inline-flex items-center gap-2 px-space-md py-2.5 bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-md text-body-md rounded-lg shadow-sm transition-all" onclick="showQuickAlert('Financial Audit Exported', 'Full cryptographically signed SHA-256 accounting log dispatched to corporate treasury.', 'receipt_long')">
+<span class="material-symbols-outlined text-[18px] text-outline">account_balance</span>
+<span>Audit Log</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3 py-2.5 bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-md text-body-md rounded-lg shadow-sm transition-all" onclick="showQuickAlert('SLA Config Updated', 'Automated nudge threshold shifted to 36h with sound engineer SMS alert escalation.', 'tune')">
+<span class="material-symbols-outlined text-[18px] text-primary">notifications_active</span>
+<span>SLA Thresholds</span>
+</button>
+</div>
+</div>
+<!-- Top Telemetry 4-Card Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between shadow-md relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="absolute -top-12 -right-12 w-28 h-28 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-medium">Locked Milestone Escrow</span>
+<span class="material-symbols-outlined text-[20px] text-primary">lock_clock</span>
+</div>
+<div class="flex flex-col gap-1 my-3">
+<div class="flex items-baseline gap-2">
+<span class="font-display-hero text-headline-lg text-on-surface">$48,650.00</span>
+<span class="font-label-numeric text-label-numeric text-primary font-semibold">+$6,200 today</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span>Across 38 Active Commissions</span>
+<span class="text-outline-variant">•</span>
+<span class="text-primary font-medium">100% Fully Collateralized</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-[72%] rounded-full shadow-sm"></div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between shadow-md relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="absolute -top-12 -right-12 w-28 h-28 bg-secondary/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-medium">Pending Producer Payouts</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">account_balance_wallet</span>
+</div>
+<div class="flex flex-col gap-1 my-3">
+<div class="flex items-baseline gap-2">
+<span class="font-display-hero text-headline-lg text-on-surface">$18,320.00</span>
+<span class="px-2 py-0.5 rounded bg-secondary/15 text-secondary font-label-numeric text-[11px] font-bold">12 Verified Ready</span>
+</div>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Cleared Stem QC &amp; Signed Exclusive WFH Deeds</span>
+</div>
+<div class="flex items-center justify-between text-outline font-label-numeric text-[11px]">
+<span>Next Auto-Sweep: 23:00 UTC</span>
+<span class="text-secondary font-medium">Stripe Multi-Connect</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between shadow-md relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-medium">Active Studio Production Queue</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">equalizer</span>
+</div>
+<div class="flex flex-col gap-1 my-3">
+<div class="flex items-baseline gap-2">
+<span class="font-display-hero text-headline-lg text-on-surface">26 Sessions</span>
+<span class="font-label-numeric text-label-numeric text-primary font-medium">4 in Delivery Stage</span>
+</div>
+<div class="grid grid-cols-4 gap-1 text-[10px] font-label-numeric mt-1">
+<div class="bg-surface-container p-1 rounded text-center">
+<span class="block text-primary font-bold">8</span>
+<span class="text-outline truncate">Brief/Dep</span>
+</div>
+<div class="bg-surface-container p-1 rounded text-center">
+<span class="block text-on-surface font-bold">9</span>
+<span class="text-outline truncate">Tracking</span>
+</div>
+<div class="bg-surface-container p-1 rounded text-center">
+<span class="block text-secondary font-bold">5</span>
+<span class="text-outline truncate">Mix Aud</span>
+</div>
+<div class="bg-surface-container p-1 rounded text-center">
+<span class="block text-primary-container font-bold">4</span>
+<span class="text-outline truncate">Final QC</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-outline font-label-numeric text-[11px]">
+<span>Studio Utilization: 82%</span>
+<span class="text-primary">12 Audio Engineers Engaged</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between shadow-md relative overflow-hidden group hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-medium">SLA Compliance &amp; Turnaround</span>
+<span class="material-symbols-outlined text-[20px] text-tertiary">speed</span>
+</div>
+<div class="flex flex-col gap-1 my-3">
+<div class="flex items-baseline gap-2">
+<span class="font-display-hero text-headline-lg text-on-surface">98.2%</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-numeric text-[11px] font-bold">1 Approaching SLA</span>
+</div>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Avg turnaround: 34h / 48h SLA Milestone Window</span>
+</div>
+<div class="flex items-center justify-between font-label-numeric text-[11px]">
+<span class="text-outline">Dispute Escalation Rate: 0.8%</span>
+<span class="text-tertiary font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            1 Warning
+          </span>
+</div>
+</div>
+</div>
+<!-- Main Operational Workspace (70% Left Studio Deck / 30% Right Command Rail) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left/Center Main Area (8 Cols on Desktop) -->
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<!-- Filter Tabs & Real-Time Query Strip -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-md shadow-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm">
+<div class="flex flex-wrap items-center gap-1.5 overflow-x-auto pb-1" id="pipeline-filter-tabs">
+<button class="pipeline-tab active px-3 py-1.5 rounded-lg bg-surface-container-high text-primary font-title-lg text-body-sm font-semibold shadow-sm transition-all" onclick="switchTab(this, 'all')">
+                All Studio Orders (38)
+              </button>
+<button class="pipeline-tab px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-body-md text-body-sm transition-all" onclick="switchTab(this, 'escrow')">
+                Milestone Escrow Holds (16)
+              </button>
+<button class="pipeline-tab px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-body-md text-body-sm transition-all" onclick="switchTab(this, 'qc')">
+                Stem QC &amp; File Inspection (7)
+              </button>
+<button class="pipeline-tab px-3 py-1.5 rounded-lg bg-surface-container text-error hover:bg-surface-container-high font-body-md text-body-sm transition-all flex items-center gap-1" onclick="switchTab(this, 'disputes')">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Disputes &amp; Overdue (2)</span>
+</button>
+<button class="pipeline-tab px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-body-md text-body-sm transition-all" onclick="switchTab(this, 'disbursed')">
+                Completed &amp; Disbursed
+              </button>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-numeric text-[11px] text-outline">AUTO-REFRESH: 15s</span>
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-primary transition-all" onclick="simulateRefresh(this)" title="Poll Stream Now">
+<span class="material-symbols-outlined text-[16px] animate-spin-hover">sync</span>
+</button>
+</div>
+</div>
+<!-- Search & Multi-Param Selectors -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-sm items-center">
+<div class="md:col-span-6 relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[18px]">search</span>
+<input class="w-full pl-9 pr-3 py-2 rounded-lg bg-surface-container text-on-surface font-body-md text-body-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-inner placeholder:text-outline" id="order-search-input" onkeyup="filterOrderCards(this.value)" placeholder="Filter by order #, artist, lead producer (@MarcusVance, @ArisThorne), or SHA hash..." type="text">
+</div>
+<div class="md:col-span-2">
+<select class="w-full px-2.5 py-2 rounded-lg bg-surface-container text-on-surface font-body-md text-body-sm focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+<option value="all">All Producers</option>
+<option value="marcus">@MarcusVance</option>
+<option value="aris">@ArisThorne</option>
+<option value="kwave">@K-WaveLabs</option>
+<option value="militia">@808Militia</option>
+</select>
+</div>
+<div class="md:col-span-2">
+<select class="w-full px-2.5 py-2 rounded-lg bg-surface-container text-on-surface font-body-md text-body-sm focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+<option value="all">All Service Tiers</option>
+<option value="custom">Custom Beat (Exclusive)</option>
+<option value="mixmaster">Stem Mixing &amp; Master</option>
+<option value="atmos">Dolby Atmos Spatial</option>
+</select>
+</div>
+<div class="md:col-span-2">
+<select class="w-full px-2.5 py-2 rounded-lg bg-surface-container text-on-surface font-body-md text-body-sm focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+<option value="all">Escrow: All</option>
+<option value="locked">Locked in Vault</option>
+<option value="cleared">Milestone Cleared</option>
+<option value="frozen">Frozen / Dispute</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Order Pipeline Card 1: EXPANDED HIGH-PRIORITY QC & DISBURSEMENT READY -->
+<div class="order-pipeline-card bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-md shadow-lg relative overflow-hidden" data-order="bv-9042" data-producer="marcusvance" data-tags="qc escrow custom">
+<!-- Ambient Luminescent Gradient Accent -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Card Header Metadata -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm relative z-10">
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0 shadow-md">
+<span class="material-symbols-outlined text-primary text-[26px]">album</span>
+</div>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-numeric text-label-numeric font-semibold text-primary">#BV-9042</span>
+<span class="text-outline-variant">•</span>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">Midnight Velocity ft. Kaelen</h3>
+<span class="px-2 py-0.5 rounded-full bg-primary/15 text-primary text-[10px] font-label-numeric font-bold uppercase tracking-wider">Custom Exclusive</span>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="text-on-surface font-medium">Vance Records / A&amp;R Scouting</span>
+<span class="text-outline-variant">•</span>
+<span>Lead Producer: <span class="text-primary font-medium">@MarcusVance</span> (Analog Specialist)</span>
+<span class="text-outline-variant">•</span>
+<span class="text-outline font-label-numeric text-[11px]">Deposited: May 24, 2026 · 14:22 UTC</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-[10px] uppercase tracking-wider text-outline">Total Budget</span>
+<span class="font-title-lg text-title-lg text-on-surface font-bold font-label-numeric">$650.00 USD</span>
+</div>
+<span class="px-2.5 py-1 rounded bg-primary/15 text-primary font-label-numeric text-[12px] font-semibold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[15px]">verified_user</span>
+<span>$325.00 Locked in Escrow</span>
+</span>
+</div>
+</div>
+<!-- Dual-Milestone Stepper -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm bg-surface-container p-space-sm rounded-lg relative z-10">
+<!-- Milestone 1 Completed -->
+<div class="p-space-sm rounded-lg bg-surface-container-high flex flex-col gap-1.5 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary font-label-numeric text-[11px] font-bold flex items-center justify-center">1</span>
+<span class="font-title-lg text-body-md font-semibold text-on-surface">Milestone 1: Concept Demo ($325.00)</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/15 text-primary text-[10px] font-label-numeric font-bold uppercase">
+<span class="material-symbols-outlined text-[12px]">check</span> Disbursed
+                </span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Approved by Julian Vance on May 25. Funds released directly to producer's Stripe balance.</p>
+<div class="flex items-center justify-between text-[10px] font-label-numeric text-outline pt-1">
+<span>TX: #STR-88290-ESC</span>
+<span class="text-primary">SHA-256 e-Sign Matched</span>
+</div>
+</div>
+<!-- Milestone 2: Active QC & Inspection -->
+<div class="p-space-sm rounded-lg bg-surface-container-highest flex flex-col gap-1.5 shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-5 h-5 rounded-full bg-primary-container text-on-primary-fixed font-label-numeric text-[11px] font-bold flex items-center justify-center animate-pulse">2</span>
+<span class="font-title-lg text-body-md font-semibold text-on-surface">Milestone 2: 24-Bit Stems &amp; WFH ($325.00)</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary-container/20 text-primary text-[10px] font-label-numeric font-bold uppercase">
+                  In Final QC Review
+                </span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant">8 Stems delivered 2h ago. Client completed audition. Work-For-Hire legal deed fully executed.</p>
+<div class="flex items-center justify-between text-[10px] font-label-numeric text-primary font-medium pt-1">
+<span>Escrow Hold: $325.00 (Protected)</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Ready for Admin Clearance</span>
+</div>
+</div>
+</div>
+<!-- Stems Multitrack Quality Control (Audio Health & Visual Waveform Audition) -->
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col gap-space-sm shadow-inner relative z-10">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">graphic_eq</span>
+<span class="font-title-lg text-body-md font-semibold text-on-surface">Multitrack Stems File Health &amp; Signal QC</span>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-label-numeric text-[11px]">8 Stems (24-bit / 96kHz Lossless)</span>
+</div>
+<div class="flex items-center gap-2 text-outline font-label-numeric text-[11px]">
+<span>Archive Size: 1.18 GB</span>
+<span>•</span>
+<span class="text-primary">EBU R128 Compliant</span>
+</div>
+</div>
+<!-- Signal Checklist Badges -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+<div class="p-2 rounded bg-surface-container-high flex flex-col">
+<span class="text-outline text-[10px] uppercase font-label-sm">Integrated LUFS</span>
+<span class="font-label-numeric text-[13px] font-bold text-primary">-14.1 LUFS</span>
+<span class="text-[10px] text-on-surface-variant">Target: -14.0 ± 1.0</span>
+</div>
+<div class="p-2 rounded bg-surface-container-high flex flex-col">
+<span class="text-outline text-[10px] uppercase font-label-sm">True Peak Max</span>
+<span class="font-label-numeric text-[13px] font-bold text-primary">-0.9 dBTP</span>
+<span class="text-[10px] text-on-surface-variant">0 Inter-Sample Clips</span>
+</div>
+<div class="p-2 rounded bg-surface-container-high flex flex-col">
+<span class="text-outline text-[10px] uppercase font-label-sm">Sample Rate &amp; Depth</span>
+<span class="font-label-numeric text-[13px] font-bold text-on-surface">96kHz / 24-Bit</span>
+<span class="text-[10px] text-primary">Uncompressed PCM</span>
+</div>
+<div class="p-2 rounded bg-surface-container-high flex flex-col">
+<span class="text-outline text-[10px] uppercase font-label-sm">Phase Correlation</span>
+<span class="font-label-numeric text-[13px] font-bold text-secondary">+0.88 (Mono Safe)</span>
+<span class="text-[10px] text-on-surface-variant">No cancellation</span>
+</div>
+</div>
+<!-- Interactive Waveform Scrub & Stem Track Audition Bar -->
+<div class="p-space-sm bg-surface-container-low rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between text-on-surface-variant text-[11px] font-label-numeric">
+<div class="flex items-center gap-2">
+<button class="w-7 h-7 rounded-full bg-primary-container text-on-primary-fixed flex items-center justify-center hover:brightness-110 shadow-md" id="audition-play-btn" onclick="toggleAuditionPlay(this)">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+</button>
+<span class="text-on-surface font-semibold">Master Audio Bus Preview</span>
+<span class="text-outline">· 142 BPM · F Minor</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-primary" id="audition-time">00:48</span>
+<span class="text-outline">/ 03:14</span>
+<div class="flex items-center gap-1 ml-2">
+<button class="px-1.5 py-0.5 rounded bg-surface-container text-[10px] text-outline hover:text-on-surface">SOLO BASS</button>
+<button class="px-1.5 py-0.5 rounded bg-surface-container text-[10px] text-outline hover:text-on-surface">SOLO DRUMS</button>
+<button class="px-1.5 py-0.5 rounded bg-surface-container text-[10px] text-outline hover:text-on-surface">VOCAL DRY</button>
+</div>
+</div>
+</div>
+<!-- SVG Waveform Amplitudes Visualizer -->
+<div class="relative w-full h-10 bg-surface-container-highest rounded cursor-pointer group flex items-center px-1" onclick="scrubWaveform(event, this)">
+<!-- Simulated Bars -->
+<div class="w-full h-8 flex items-center justify-between gap-[2px] opacity-90 overflow-hidden">
+<span class="w-1 bg-primary h-3 rounded-full"></span>
+<span class="w-1 bg-primary h-5 rounded-full"></span>
+<span class="w-1 bg-primary h-7 rounded-full"></span>
+<span class="w-1 bg-primary h-4 rounded-full"></span>
+<span class="w-1 bg-primary h-8 rounded-full"></span>
+<span class="w-1 bg-primary h-6 rounded-full"></span>
+<span class="w-1 bg-primary h-7 rounded-full"></span>
+<span class="w-1 bg-primary h-8 rounded-full"></span>
+<span class="w-1 bg-primary h-5 rounded-full"></span>
+<span class="w-1 bg-primary h-4 rounded-full"></span>
+<span class="w-1 bg-primary h-6 rounded-full"></span>
+<span class="w-1 bg-primary h-8 rounded-full"></span>
+<!-- Scrub Head Marker -->
+<span class="w-1 bg-primary-container h-8 rounded-full shadow-[0_0_8px_rgba(0,212,240,0.8)]"></span>
+<!-- Unplayed section -->
+<span class="w-1 bg-surface-container h-6 rounded-full"></span>
+<span class="w-1 bg-surface-container h-8 rounded-full"></span>
+<span class="w-1 bg-surface-container h-5 rounded-full"></span>
+<span class="w-1 bg-surface-container h-7 rounded-full"></span>
+<span class="w-1 bg-surface-container h-4 rounded-full"></span>
+<span class="w-1 bg-surface-container h-6 rounded-full"></span>
+<span class="w-1 bg-surface-container h-8 rounded-full"></span>
+<span class="w-1 bg-surface-container h-5 rounded-full"></span>
+<span class="w-1 bg-surface-container h-3 rounded-full"></span>
+<span class="w-1 bg-surface-container h-7 rounded-full"></span>
+<span class="w-1 bg-surface-container h-6 rounded-full"></span>
+<span class="w-1 bg-surface-container h-8 rounded-full"></span>
+<span class="w-1 bg-surface-container h-4 rounded-full"></span>
+<span class="w-1 bg-surface-container h-5 rounded-full"></span>
+<span class="w-1 bg-surface-container h-3 rounded-full"></span>
+<span class="w-1 bg-surface-container h-6 rounded-full"></span>
+<span class="w-1 bg-surface-container h-7 rounded-full"></span>
+<span class="w-1 bg-surface-container h-4 rounded-full"></span>
+<span class="w-1 bg-surface-container h-2 rounded-full"></span>
+</div>
+<div class="absolute inset-x-0 h-full bg-gradient-to-r from-primary/10 via-transparent to-transparent pointer-events-none"></div>
+</div>
+</div>
+<!-- Legal Rights Deed Check -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-high text-[11px] font-label-numeric">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-primary text-[16px]">draw</span>
+<span>Work-For-Hire Exclusive Deed: <strong class="text-primary font-semibold">17 U.S.C. § 101 Executed</strong></span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">Signed by: Julian Vance &amp; Marcus Vance</span>
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-bright text-primary transition-all" onclick="showQuickAlert('Legal Deed Verified', 'PDF and cryptographic signature certificate #DEED-9042 successfully authenticated.', 'verified')">Inspect PDF</button>
+</div>
+</div>
+</div>
+<!-- Admin Decision & Escrow Release Bar -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm pt-space-xs relative z-10" id="card-action-bar-9042">
+<div class="flex items-center gap-2 text-outline text-[12px] font-label-numeric">
+<span class="flex items-center gap-1 text-primary"><span class="w-2 h-2 rounded-full bg-primary"></span> All 5 QC Gates Cleared</span>
+<span>•</span>
+<span>Client Review Window Expires in 46h</span>
+</div>
+<div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+<button class="px-3 py-2 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface font-body-md text-body-sm transition-colors" onclick="requestRebounce('BV-9042')">
+                Request Re-Bounce
+              </button>
+<button class="px-3 py-2 rounded-lg bg-surface-container hover:bg-surface-bright text-tertiary font-body-md text-body-sm transition-colors" onclick="freezeEscrowOrder('BV-9042')">
+                Hold Escrow
+              </button>
+<button class="inline-flex items-center gap-2 px-space-md py-2 bg-primary-container text-on-primary-fixed font-title-lg text-body-sm rounded-lg shadow-lg hover:brightness-110 active:scale-98 transition-all font-semibold" id="release-m2-btn-9042" onclick="releaseMilestoneTwo('BV-9042', 325.00)">
+<span class="material-symbols-outlined text-[17px]">lock_open</span>
+<span>Approve Stems &amp; Release Milestone 2 ($325.00)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Order Pipeline Card 2: Awaiting Client Audition (Timer Active) -->
+<div class="order-pipeline-card bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-sm shadow-md transition-all hover:bg-surface-container" data-order="bv-9038" data-producer="aristhorne" data-tags="escrow custom">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[22px]">music_note</span>
+</div>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-numeric text-label-numeric font-semibold text-secondary">#BV-9038</span>
+<span class="text-outline-variant">•</span>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">Obsidian Skyline</h3>
+<span class="px-2 py-0.5 rounded-full bg-secondary/15 text-secondary text-[10px] font-label-numeric font-bold">Custom Drill Kit</span>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span>Atlantic Records A&amp;R</span>
+<span class="text-outline-variant">•</span>
+<span>Lead Producer: <span class="text-on-surface font-medium">@ArisThorne</span></span>
+<span class="text-outline-variant">•</span>
+<span class="text-outline font-label-numeric text-[11px]">Milestone 1 Demo uploaded 4h ago</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-[10px] uppercase text-outline">Escrow In Vault</span>
+<span class="font-label-numeric text-body-md text-on-surface font-bold">$425.00 USD</span>
+</div>
+<span class="px-2.5 py-1 rounded bg-secondary/15 text-secondary font-label-numeric text-[11px] font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">hourglass_top</span>
+<span>Audition in Progress (44h left)</span>
+</span>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-2 p-2.5 rounded-lg bg-surface-container text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">info</span>
+<span>Client audition in progress. Automated reminder scheduled if unreviewed at 36h.</span>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-sm text-[12px] transition-colors" onclick="showQuickAlert('Artist Nudge Sent', 'High-priority SMS &amp; portal notification sent to Atlantic A&amp;R for track #BV-9038.', 'send')">
+                1-Click Nudge Client
+              </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-secondary font-body-sm text-[12px] transition-colors" onclick="showQuickAlert('Audio Audit Preview', 'Opening Aris Thorne 60s audition snippet stream in studio player.', 'headphones')">
+                Listen to Audition
+              </button>
+</div>
+</div>
+</div>
+<!-- Order Pipeline Card 3: Stem Warning (DC Offset) -->
+<div class="order-pipeline-card bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-sm shadow-md transition-all hover:bg-surface-container" data-order="bv-9031" data-producer="kwavelabs" data-tags="qc mixmaster">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary text-[22px]">tune</span>
+</div>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-numeric text-label-numeric font-semibold text-primary">#BV-9031</span>
+<span class="text-outline-variant">•</span>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">Neon Mirage</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-outline text-[10px] font-label-numeric font-bold">Stem Mixing &amp; Master</span>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span>Sony Music Publishing</span>
+<span class="text-outline-variant">•</span>
+<span>Lead Producer: <span class="text-on-surface font-medium">@K-WaveLabs</span></span>
+<span class="text-outline-variant">•</span>
+<span class="text-tertiary font-label-numeric text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">warning</span> DC Offset Warning (+0.04% on Sub-Bass)
+                  </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-[10px] uppercase text-outline">Escrow Locked</span>
+<span class="font-label-numeric text-body-md text-on-surface font-bold">$500.00 USD</span>
+</div>
+<button class="px-2.5 py-1 rounded bg-tertiary/15 hover:bg-tertiary/25 text-tertiary font-label-numeric text-[11px] font-bold flex items-center gap-1 transition-all" onclick="autoCorrectDCOffset(this)">
+<span class="material-symbols-outlined text-[14px]">auto_fix_high</span>
+<span>Auto-Zero Center</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Order Pipeline Card 4: Dispute / Revision Cap Flagged -->
+<div class="order-pipeline-card bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-sm shadow-md transition-all hover:bg-surface-container" data-order="bv-9019" data-producer="808militia" data-tags="disputes escrow custom">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-error-container/30 text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">gavel</span>
+</div>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-numeric text-label-numeric font-semibold text-error">#BV-9019</span>
+<span class="text-outline-variant">•</span>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">Cartel Rhythm</h3>
+<span class="px-2 py-0.5 rounded-full bg-error/15 text-error text-[10px] font-label-numeric font-bold">Revision Cap Exceeded</span>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span>Independent Client · A. Rodriguez</span>
+<span class="text-outline-variant">•</span>
+<span>Lead Producer: <span class="text-on-surface font-medium">@808Militia</span></span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-[10px] uppercase text-error">Frozen Escrow</span>
+<span class="font-label-numeric text-body-md text-error font-bold">$350.00 USD</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-error/15 text-error font-label-numeric text-[11px] font-bold">Case #DSP-2026-091</span>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-body-sm">
+<p class="text-on-surface-variant text-[12px]">Client requested 4th revision pass (Agreement standard: 2 passes). Producer flagged project freeze.</p>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-3 py-1.5 rounded-lg bg-error text-on-error font-title-lg text-body-sm font-semibold hover:brightness-110 transition-all" onclick="showQuickAlert('Dispute Arbitration Console', 'Opening Case #DSP-2026-091 audio comparative timeline view.', 'balance')">
+                Arbitrate Dispute
+              </button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-sm text-[12px] transition-colors" onclick="showQuickAlert('Add-on Invoiced', '$75 extra revision fee invoice dispatched to client.', 'receipt')">
+                Authorize +$75 Revision Fee
+              </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Rail / Operational Telemetry (4 Cols on Desktop) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Widget 1: Instant Escrow Vault Ledger & Liquidity -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-md shadow-md relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">account_balance</span>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">Escrow Vault Liquidity</h3>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary/15 text-primary font-label-numeric text-[10px] font-semibold">Multi-Sig Verified</span><button type="button" onclick="window.openGatewaysModal()" class="px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-primary text-[10px] font-label-numeric font-semibold flex items-center gap-1 border border-outline-variant/30 transition-all"><span class="material-symbols-outlined text-[13px]">tune</span><span>Rails Config</span></button>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-[10px] uppercase text-outline">Total BeatVault Platform Balance</span>
+<span class="font-display-hero text-headline-lg text-on-surface font-bold">$142,850.20</span>
+</div>
+<!-- Split Bars -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between text-[12px] font-label-numeric">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Operating Reserves</span>
+</span>
+<span class="text-on-surface font-semibold">$94,200.20</span>
+</div>
+<div class="flex items-center justify-between text-[12px] font-label-numeric">
+<span class="text-primary flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>Active Locked Escrow</span>
+</span>
+<span class="text-primary font-bold">$48,650.00</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden flex">
+<div class="bg-secondary h-full w-[66%]"></div>
+<div class="bg-primary-container h-full w-[34%]"></div>
+</div>
+</div>
+<!-- Cryptographic Sync Status -->
+<div class="p-2.5 rounded-lg bg-surface-container flex items-center justify-between text-outline text-[11px] font-label-numeric">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="text-on-surface-variant">Stripe Treasury &amp; Vault Synced</span>
+</div>
+<span class="text-primary">12s ago</span>
+</div>
+<!-- Single Click Batch Disburse -->
+<button class="w-full py-2.5 px-space-md bg-surface-container-high hover:bg-surface-bright text-primary font-title-lg text-body-sm font-semibold rounded-lg shadow-sm flex items-center justify-center gap-2 transition-all" onclick="executeBatchDisburse()">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Disburse Cleared Batch ($12,450.00)</span>
+</button>
+</div>
+<!-- Widget 2: Producer Capacity & Studio Load Matrix -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-md shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">groups</span>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">Producer Availability</h3>
+</div>
+<button class="text-primary hover:underline text-[12px] font-body-sm" onclick="showQuickAlert('Roster Management', 'Opening Producer Onboarding &amp; Rate Card configuration panel.', 'badge')">+ Add Producer</button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Producer 1 -->
+<div class="p-2.5 rounded-lg bg-surface-container flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary/20 text-primary flex items-center justify-center font-label-numeric text-[10px] font-bold">MV</div>
+<span class="font-title-lg text-[13px] text-on-surface font-semibold">@MarcusVance</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-label-numeric font-bold">In Session</span>
+</div>
+<div class="flex items-center justify-between text-outline text-[11px] font-label-numeric">
+<span>Active Load: 3 of 4 Sessions (75%)</span>
+<span class="text-primary">100% On-Time</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[75%] rounded-full"></div>
+</div>
+</div>
+<!-- Producer 2 -->
+<div class="p-2.5 rounded-lg bg-surface-container flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary/20 text-secondary flex items-center justify-center font-label-numeric text-[10px] font-bold">AT</div>
+<span class="font-title-lg text-[13px] text-on-surface font-semibold">@ArisThorne</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-outline text-[10px] font-label-numeric font-bold">Capacity Full</span>
+</div>
+<div class="flex items-center justify-between text-outline text-[11px] font-label-numeric">
+<span>Active Load: 2 of 2 Sessions (100%)</span>
+<span class="text-on-surface-variant">Next Slot: 2 Days</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-full rounded-full"></div>
+</div>
+</div>
+<!-- Producer 3 -->
+<div class="p-2.5 rounded-lg bg-surface-container flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary/20 text-primary flex items-center justify-center font-label-numeric text-[10px] font-bold">KW</div>
+<span class="font-title-lg text-[13px] text-on-surface font-semibold">@K-WaveLabs</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary-container/20 text-primary text-[10px] font-label-numeric font-bold">Available</span>
+</div>
+<div class="flex items-center justify-between text-outline text-[11px] font-label-numeric">
+<span>Active Load: 1 of 3 Sessions (33%)</span>
+<span class="text-primary">Ready to Dispatch</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-[33%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Widget 3: Automated Escrow Safeguards & Platform Rules -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-md shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">shield</span>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">Escrow Protocol Guards</h3>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px]">lock</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<div class="flex flex-col">
+<span class="font-title-lg text-[12px] text-on-surface font-medium">72h Auto-Disburse on Silence</span>
+<span class="text-outline text-[11px]">Releases funds if client doesn't contest</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" onchange="showQuickAlert('Auto-Disburse Rule', '72-Hour automated escrow clearance toggled.', 'rule')" type="checkbox">
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<div class="flex flex-col">
+<span class="font-title-lg text-[12px] text-on-surface font-medium">Audio Fingerprint Anti-Fraud</span>
+<span class="text-outline text-[11px]">AcrCloud AI scanner before stem upload</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" onchange="showQuickAlert('Fingerprint Gate', 'AcrCloud AI sample copyright protection verified active.', 'fingerprint')" type="checkbox">
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<div class="flex flex-col">
+<span class="font-title-lg text-[12px] text-on-surface font-medium">24-Bit / 48kHz Minimum Gate</span>
+<span class="text-outline text-[11px]">Rejects lossy MP3 stem submissions</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" onchange="showQuickAlert('Resolution Gate', 'Lossless 24-bit delivery mandate enforced.', 'high_quality_audio')" type="checkbox">
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+<!-- Emergency Global Freeze -->
+<button class="w-full py-2 px-space-md bg-error/15 hover:bg-error/25 text-error font-title-lg text-body-sm font-semibold rounded-lg shadow-sm flex items-center justify-center gap-2 transition-all" onclick="emergencyFreezeAll()">
+<span class="material-symbols-outlined text-[16px]">pause_circle</span>
+<span>Emergency Escrow Freeze Protocol</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+// Filter Tab switching
+function switchTab(btn, category) {
+  document.querySelectorAll('.pipeline-tab').forEach(b => {
+    b.classList.remove('bg-surface-container-high', 'text-primary', 'font-semibold', 'shadow-sm');
+    b.classList.add('bg-surface-container', 'text-on-surface-variant');
+  });
+  btn.classList.add('bg-surface-container-high', 'text-primary', 'font-semibold', 'shadow-sm');
+  btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+
+  const cards = document.querySelectorAll('.order-pipeline-card');
+  cards.forEach(card => {
+    const tags = card.getAttribute('data-tags') || '';
+    if (category === 'all') {
+      card.classList.remove('hidden');
+    } else if (category === 'escrow' && tags.includes('escrow')) {
+      card.classList.remove('hidden');
+    } else if (category === 'qc' && tags.includes('qc')) {
+      card.classList.remove('hidden');
+    } else if (category === 'disputes' && tags.includes('disputes')) {
+      card.classList.remove('hidden');
+    } else if (category === 'disbursed') {
+      // simulate completed
+      card.classList.toggle('hidden', !tags.includes('disbursed'));
+      if (!tags.includes('disbursed') && category === 'disbursed') {
+        card.classList.add('hidden');
+      }
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+
+// Search input filtering
+function filterOrderCards(query) {
+  const q = query.toLowerCase().trim();
+  const cards = document.querySelectorAll('.order-pipeline-card');
+  cards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    const order = (card.getAttribute('data-order') || '').toLowerCase();
+    const producer = (card.getAttribute('data-producer') || '').toLowerCase();
+    if (text.includes(q) || order.includes(q) || producer.includes(q)) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+
+// Single-Order Release Milestone 2 (BV-9042)
+function releaseMilestoneTwo(orderId, amount) {
+  const btn = document.getElementById('release-m2-btn-9042');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<span class="material-symbols-outlined text-[17px] animate-spin">refresh</span><span>Transacting Escrow...</span>';
+  }
+
+  setTimeout(() => {
+    if (btn) {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[17px]">verified</span><span>Milestone 2 Disbursed ($325.00)</span>';
+      btn.classList.remove('bg-primary-container', 'text-on-primary-fixed');
+      btn.classList.add('bg-surface-container-high', 'text-primary', 'shadow-none');
+    }
+
+    const actionBar = document.getElementById('card-action-bar-9042');
+    if (actionBar) {
+      const tag = document.createElement('div');
+      tag.className = 'w-full p-2 rounded bg-primary/10 text-primary font-label-numeric text-[11px] flex items-center justify-between mt-2';
+      tag.innerHTML = '<span>Stripe Direct Connect Payout Reference: #STR-TX-9042-M2 · Fully Cleared</span><span class="font-bold">ALL MILESTONES COMPLETE</span>';
+      actionBar.appendChild(tag);
+    }
+
+    showQuickAlert('Milestone 2 Escrow Released', `Order #${orderId}: $${amount.toFixed(2)} disbursed to @MarcusVance. Stems archive unlocked for client.`, 'lock_open');
+  }, 900);
+}
+
+// Batch Disbursement
+function executeBatchDisburse() {
+  const topBtn = document.getElementById('batch-release-top-btn');
+  if (topBtn) {
+    topBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Disbursing Batch via Stripe...</span>';
+  }
+
+  setTimeout(() => {
+    if (topBtn) {
+      topBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">verified</span><span>Batch Cleared ($12,450.00)</span>';
+      topBtn.classList.add('bg-surface-container-high', 'text-primary');
+    }
+    showQuickAlert('Escrow Batch Disbursed', '12 producer payout lines totaling $12,450.00 successfully settled to Stripe Connect accounts.', 'payments');
+  }, 1200);
+}
+
+// Auto-correct DC offset interactive trigger
+function autoCorrectDCOffset(btn) {
+  btn.innerHTML = '<span class="material-symbols-outlined text-[14px] animate-spin">refresh</span><span>Centering...</span>';
+  setTimeout(() => {
+    btn.innerHTML = '<span class="material-symbols-outlined text-[14px]">check</span><span>DC Centered (0.00%)</span>';
+    btn.classList.remove('text-tertiary', 'bg-tertiary/15');
+    btn.classList.add('text-primary', 'bg-primary/15');
+    showQuickAlert('High-Pass Filter Applied', 'Sub-bass 20Hz infrasonic DC offset re-aligned to 0.00% true center.', 'graphic_eq');
+  }, 800);
+}
+
+// Audio waveform scrub simulation
+function scrubWaveform(event, container) {
+  const rect = container.getBoundingClientRect();
+  const clickX = event.clientX - rect.left;
+  const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+  const totalSeconds = 194; // 3:14
+  const currentSec = Math.floor(ratio * totalSeconds);
+  const m = String(Math.floor(currentSec / 60)).padStart(2, '0');
+  const s = String(currentSec % 60).padStart(2, '0');
+  
+  const timeDisplay = document.getElementById('audition-time');
+  if (timeDisplay) timeDisplay.textContent = `${m}:${s}`;
+}
+
+// Toggle audition play state
+function toggleAuditionPlay(btn) {
+  const icon = btn.querySelector('.material-symbols-outlined');
+  if (!icon) return;
+  if (icon.textContent === 'play_arrow') {
+    icon.textContent = 'pause';
+    showQuickAlert('Audition Bus Active', 'Master stem composite stream monitoring active at 24-bit 96kHz.', 'play_circle');
+  } else {
+    icon.textContent = 'play_arrow';
+  }
+}
+
+// Re-bounce request
+function requestRebounce(orderId) {
+  const reason = prompt('Specify engineering requirement for stem re-bounce (e.g., vocal dry stem contains reverb tail):', 'Vocal lead dry bus has sidechain compression printed. Request pure dry bounce.');
+  if (reason) {
+    showQuickAlert('Re-Bounce Dispatched', `Producer @MarcusVance notified with brief: "${reason}"`, 'replay');
+  }
+}
+
+// Freeze single order escrow
+function freezeEscrowOrder(orderId) {
+  showQuickAlert('Escrow Hold Engaged', `Order #${orderId} escrow of $325.00 placed in administrative hold pending audit review.`, 'pause');
+}
+
+// Emergency Freeze All
+function emergencyFreezeAll() {
+  if (confirm('Engage Emergency Escrow Freeze? This halts all automated 72h disbursements across 38 orders.')) {
+    showQuickAlert('EMERGENCY PROTOCOL ENGAGED', 'All platform payouts frozen. Vault multi-sig keys locked.', 'error');
+  }
+}
+
+// Universal quick alert telemetry banner
+function showQuickAlert(title, desc, iconName) {
+  const banner = document.getElementById('ops-alert-banner');
+  const titleEl = document.getElementById('ops-alert-title');
+  const descEl = document.getElementById('ops-alert-desc');
+  const iconEl = document.getElementById('ops-alert-icon');
+
+  if (titleEl) titleEl.textContent = title;
+  if (descEl) descEl.textContent = desc;
+  if (iconEl && iconName) {
+    iconEl.innerHTML = `<span class="material-symbols-outlined text-[18px]">${iconName}</span>`;
+  }
+
+  if (banner) {
+    banner.classList.remove('hidden');
+    banner.classList.add('animate-fadeIn');
+    if (window._bannerTimer) clearTimeout(window._bannerTimer);
+    window._bannerTimer = setTimeout(() => {
+      banner.classList.add('hidden');
+    }, 4500);
+  }
+}
+
+function simulateRefresh(btn) {
+  btn.classList.add('rotate-180');
+  setTimeout(() => {
+    btn.classList.remove('rotate-180');
+    showQuickAlert('Telemetry Polled', 'Escrow balances, multi-track stems, and SLA timers synchronized.', 'sync');
+  }, 400);
+}
+</script></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="w-full px-gutter py-space-xl"><div class="grid grid-cols-1 md:grid-cols-4 gap-space-xl mb-space-xl"><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Catalog</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="beats" href="beats.html">Trap Beats</a></li><li><a class="hover:text-primary transition-colors" data-path="beats" href="beats.html">R&amp;B Instrumentals</a></li><li><a class="hover:text-primary transition-colors" data-path="beats" href="beats.html">Drill Audio Kits</a></li><li><a class="hover:text-primary transition-colors" data-path="packs" href="packs.html">Sample Packs &amp; Presets</a></li></ul></div><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Custom &amp; Collabs</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="commissions" href="custom-beat.html">Producer Commissions</a></li><li><a class="hover:text-primary transition-colors" data-path="commissions" href="custom-beat.html">Custom Beat Production</a></li><li><a class="hover:text-primary transition-colors" data-path="commissions" href="custom-beat.html">Stem Revision Workspaces</a></li><li><a class="hover:text-primary transition-colors" data-path="commissions" href="custom-beat.html">Collaborator Split Sheets</a></li></ul></div><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Services</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="services" href="services.html">Mixing &amp; Stems</a></li><li><a class="hover:text-primary transition-colors" data-path="services" href="services.html">Analog Mastering</a></li><li><a class="hover:text-primary transition-colors" data-path="approve-mix-&amp;-final-delivery-package" href="approve-delivery.html">Master Package Delivery</a></li></ul></div><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Support &amp; Trust</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" href="#">Licensing Guide &amp; Rights</a></li><li><a class="hover:text-primary transition-colors" href="#">Escrow &amp; Milestones FAQ</a></li><li><a class="hover:text-primary transition-colors" href="#">Contact Engineering</a></li><li><a class="hover:text-primary transition-colors" data-path="catalog-moderation" href="catalog-moderation.html">Admin Console</a></li></ul></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-sm text-body-sm"><p>© 2026 BeatVault Studio, 450 Soundway Ave, Los Angeles, CA</p><div class="flex items-center gap-space-md"><span class="text-primary flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px]">graphic_eq</span>24-Bit / 48kHz Master Grade</span></div></div></div></footer>
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md" id="download-package-modal"><div class="absolute inset-0" onclick="document.getElementById('download-package-modal').classList.add('hidden')"></div><div class="relative w-full max-w-2xl bg-surface-container-low rounded-xl p-space-lg shadow-2xl flex flex-col gap-space-md z-10 overflow-hidden"><div class="absolute top-0 right-0 w-64 h-32 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div><div class="flex items-start justify-between relative z-10"><div class="flex flex-col gap-1"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[22px]">folder_zip</span><h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Master Delivery Package (.ZIP)</h3></div><p class="font-body-sm text-body-sm text-on-surface-variant">Order #MIX-40982 · After Midnight ft. Elena · Total Archive: <span class="text-primary font-label-numeric font-medium">2.84 GB</span></p></div><button class="p-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" onclick="document.getElementById('download-package-modal').classList.add('hidden')"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div class="flex flex-col gap-space-md" id="modal-config-view"><div class="flex flex-col gap-space-xs"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Archive Package Contents</span><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="p-space-sm bg-surface-container rounded-lg flex flex-col gap-1"><div class="flex items-center gap-1.5 text-primary"><span class="material-symbols-outlined text-[16px]">album</span><span class="font-title-lg text-[13px] font-semibold text-on-surface">6 Master Prints</span></div><span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">WAV, Club, Apple ADM, Sync Inst, Acapella, MP3</span></div><div class="p-space-sm bg-surface-container rounded-lg flex flex-col gap-1"><div class="flex items-center gap-1.5 text-primary"><span class="material-symbols-outlined text-[16px]">layers</span><span class="font-title-lg text-[13px] font-semibold text-on-surface">6 Multitrack Stems</span></div><span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Zero-aligned 24-bit / 48kHz discrete WAV audio</span></div><div class="p-space-sm bg-surface-container rounded-lg flex flex-col gap-1"><div class="flex items-center gap-1.5 text-primary"><span class="material-symbols-outlined text-[16px]">verified_user</span><span class="font-title-lg text-[13px] font-semibold text-on-surface">Hardware &amp; Seal</span></div><span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Studio Recall PDF &amp; SHA-256 Authenticity</span></div></div></div><div class="flex flex-col gap-space-xs"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Select Download Scope</span><div class="flex flex-col gap-2"><label class="flex items-center justify-between p-space-sm bg-surface-container rounded-lg cursor-pointer hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-space-sm"><input checked="" class="accent-primary-container w-4 h-4 cursor-pointer" name="download-scope" type="radio"><div class="flex flex-col"><span class="font-body-md text-body-md text-on-surface font-medium">Full Studio Vault Archive (.ZIP)</span><span class="font-body-sm text-body-sm text-on-surface-variant">All 6 audio masters, 6 stems, and hardware recall sheet</span></div></div><span class="font-label-numeric text-label-numeric bg-primary/10 text-primary px-2 py-0.5 rounded font-semibold">2.84 GB</span></label><label class="flex items-center justify-between p-space-sm bg-surface-container rounded-lg cursor-pointer hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-space-sm"><input class="accent-primary-container w-4 h-4 cursor-pointer" name="download-scope" type="radio"><div class="flex flex-col"><span class="font-body-md text-body-md text-on-surface font-medium">Audio Masters Only (.ZIP)</span><span class="font-body-sm text-body-sm text-on-surface-variant">Lossless WAV, Club, Apple ADM, Instrumental &amp; MP3</span></div></div><span class="font-label-numeric text-label-numeric bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded">380 MB</span></label><label class="flex items-center justify-between p-space-sm bg-surface-container rounded-lg cursor-pointer hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-space-sm"><input class="accent-primary-container w-4 h-4 cursor-pointer" name="download-scope" type="radio"><div class="flex flex-col"><span class="font-body-md text-body-md text-on-surface font-medium">Multitrack Stems Only (.ZIP)</span><span class="font-body-sm text-body-sm text-on-surface-variant">All 6 zero-aligned stems in 24-bit / 48kHz WAV</span></div></div><span class="font-label-numeric text-label-numeric bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded">2.45 GB</span></label></div></div><div class="p-space-sm bg-surface-container-highest/60 rounded-lg flex flex-col gap-1.5 font-label-numeric text-label-numeric"><div class="flex items-center justify-between text-outline text-[11px]"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">bolt</span> Cloudflare Global Edge CDN · High-Speed SSL Stream</span><span class="text-primary font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Verified Node</span></div><div class="flex items-center justify-between gap-2 bg-surface-container p-1.5 rounded"><span class="truncate text-on-surface-variant text-[11px]">SHA-256: 7f89b431e5f8a02c918a220e8b15d0fa8194cf34ae928b9c...</span><button class="flex-shrink-0 px-2 py-0.5 rounded bg-surface-container-highest hover:bg-surface-bright text-primary font-body-sm text-[11px] transition-colors" onclick="navigator.clipboard &amp;&amp; navigator.clipboard.writeText('7f89b431e5f8a02c918a220e8b15d0fa8194cf34ae928b9c02d18721e4a2'); this.textContent = 'Copied! '; setTimeout(() =&gt; { this.textContent = 'Copy SHA'; }, 1500);">Copy SHA</button></div></div><div class="flex items-center justify-end gap-space-sm pt-space-xs"><button class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-md text-body-md transition-colors" onclick="document.getElementById('download-package-modal').classList.add('hidden')" type="button">Cancel</button><button class="inline-flex items-center justify-center gap-2 px-space-lg py-space-sm bg-primary-container text-on-primary-fixed font-title-lg text-body-md rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-98 transition-all font-semibold" id="modal-start-download-btn" onclick="window.triggerLiveDownloadTelemetry &amp;&amp; window.triggerLiveDownloadTelemetry();" type="button"><span class="material-symbols-outlined text-[18px]">download</span><span>Begin Secure Download (2.84 GB)</span></button></div></div><div class="hidden flex flex-col gap-space-md animate-fadeIn" id="modal-telemetry-view"><div class="p-space-md bg-surface-container rounded-xl flex flex-col gap-space-sm"><div class="flex items-center justify-between font-label-numeric text-label-numeric"><div class="flex items-center gap-2" id="telemetry-status-badge"><span class="w-2 h-2 rounded-full bg-primary animate-ping"></span><span class="text-primary font-semibold uppercase tracking-wider text-[12px]">Live Encrypted Stream</span></div><div class="flex items-center gap-1.5 text-on-surface font-semibold text-[15px]"><span id="telemetry-percent">0%</span><span class="text-outline font-normal text-[12px]">(<span id="telemetry-transferred">0.00 GB</span> / 2.84 GB)</span></div></div><div class="relative w-full h-3 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-secondary-fixed via-primary-container to-primary rounded-full shadow-[0_0_16px_rgba(0,212,240,0.38)] transition-all duration-300" id="telemetry-progress-bar" style="width: 0%"></div><div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-pulse pointer-events-none"></div></div><div class="flex items-center justify-between text-[11px] font-label-numeric text-outline"><span id="telemetry-chunks">Streaming Chunk 0 / 720</span><span class="text-primary font-medium flex items-center gap-1" id="telemetry-eta"><span class="material-symbols-outlined text-[13px]">schedule</span> ~3s remaining</span></div></div><div class="grid grid-cols-2 sm:grid-cols-3 gap-2"><div class="bg-surface-container p-space-sm rounded-lg flex flex-col gap-1"><span class="text-[10px] uppercase font-label-sm text-outline tracking-wider">Transfer Rate</span><div class="flex items-baseline gap-1 font-label-numeric"><span class="text-headline-sm font-semibold text-primary" id="telemetry-speed">88.4</span><span class="text-[11px] text-on-surface-variant font-medium">MB/s</span></div><span class="text-[10px] text-outline truncate">Edge Direct Stream</span></div><div class="bg-surface-container p-space-sm rounded-lg flex flex-col gap-1"><span class="text-[10px] uppercase font-label-sm text-outline tracking-wider">Active Node &amp; Protocol</span><div class="flex items-center gap-1 text-[13px] font-label-numeric text-on-surface font-semibold truncate"><span class="material-symbols-outlined text-[14px] text-primary">hub</span><span>LAX-04 (HTTP/3)</span></div><span class="text-[10px] text-outline truncate">QUIC 0-RTT Verified</span></div><div class="col-span-2 sm:col-span-1 bg-surface-container p-space-sm rounded-lg flex flex-col gap-1"><span class="text-[10px] uppercase font-label-sm text-outline tracking-wider">Integrity Digest</span><div class="flex items-center gap-1 text-[13px] font-label-numeric text-primary font-semibold truncate"><span class="material-symbols-outlined text-[14px]">verified</span><span>SHA-256 Passed</span></div><span class="text-[10px] text-outline truncate">CRC32 Multi-Block Match</span></div></div><div class="flex items-center justify-between p-space-sm bg-surface-container-highest/60 rounded-lg"><label class="flex items-center gap-2 cursor-pointer"><input checked="" class="w-4 h-4 accent-primary-container rounded cursor-pointer" type="checkbox"><span class="font-body-sm text-[12px] text-on-surface-variant">Open folder when archive extraction finishes</span></label><span class="font-label-numeric text-[11px] text-primary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">volume_up</span> Audio chime</span></div><div class="flex items-center justify-between pt-space-xs" id="telemetry-actions-bar"><button class="inline-flex items-center gap-1.5 px-space-md py-space-sm bg-surface-container-high hover:bg-surface-bright text-on-surface rounded-lg font-body-md text-body-md transition-colors" id="telemetry-pause-btn" onclick="window.toggleDownloadPause &amp;&amp; window.toggleDownloadPause(this);" type="button"><span class="material-symbols-outlined text-[18px]">pause</span><span>Pause Stream</span></button><div class="flex items-center gap-2"><button class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-md text-body-md transition-colors" onclick="window.resetDownloadModalView &amp;&amp; window.resetDownloadModalView();" type="button">Cancel Stream</button><button class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-primary font-body-md text-body-md transition-colors" onclick="document.getElementById('download-package-modal').classList.add('hidden');" type="button">Run in Background</button></div></div></div></div></div>
+<!-- Download Completion Toast Notification -->
+<div class="fixed bottom-6 right-6 z-[100] transform translate-y-32 opacity-0 pointer-events-none transition-all duration-500 ease-out max-w-md w-full" id="download-complete-toast"><div class="bg-[#121414] border border-[#00d4f0]/40 shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_20px_rgba(0,212,240,0.25)] rounded-xl p-4 flex items-start gap-3.5 relative overflow-hidden backdrop-blur-xl"><div class="absolute top-0 right-0 w-32 h-20 bg-primary/10 rounded-full blur-xl pointer-events-none"></div><div class="w-8 h-8 rounded-full bg-[#00d4f0]/15 text-[#00d4f0] border border-[#00d4f0]/30 flex items-center justify-center shrink-0 mt-0.5"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span></div><div class="flex-1 flex flex-col gap-1 min-w-0"><div class="flex items-start justify-between gap-2"><h4 class="font-title-lg text-title-lg text-on-surface font-semibold leading-tight">Master Archive Download Complete</h4><button class="text-outline hover:text-on-surface p-0.5 rounded transition-colors -mr-1 -mt-0.5" onclick="window.hideCompletionToast &amp;&amp; window.hideCompletionToast();" title="Dismiss notification" type="button"><span class="material-symbols-outlined text-[18px]">close</span></button></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">After Midnight ft. Elena (2.84 GB .ZIP) verified via SHA-256 and saved to your device.</p><div class="flex items-center gap-space-sm pt-2"><button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-fixed font-title-lg text-body-sm font-semibold hover:brightness-110 active:scale-95 transition-all shadow-[0_0_12px_rgba(0,212,240,0.3)]" onclick="window.hideCompletionToast &amp;&amp; window.hideCompletionToast();" type="button"><span class="material-symbols-outlined text-[16px]">folder_open</span><span>Open Downloads</span></button><button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-sm text-body-sm transition-colors" onclick="window.hideCompletionToast &amp;&amp; window.hideCompletionToast();" type="button"><span>View in Vault</span><span class="material-symbols-outlined text-[14px]">arrow_forward</span></button></div></div><div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container-highest overflow-hidden"><div class="h-full bg-gradient-to-r from-primary to-primary-container w-full transition-all duration-[6000ms] ease-linear" id="toast-progress-bar"></div></div></div></div>
+<script>
+window.showCompletionToast = function() {
+  const toast = document.getElementById('download-complete-toast');
+  const toastBar = document.getElementById('toast-progress-bar');
+  if (!toast) return;
+
+  toast.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+  toast.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+
+  if (toastBar) {
+    toastBar.style.width = '100%';
+    setTimeout(() => {
+      toastBar.style.width = '0%';
+    }, 50);
+  }
+
+  if (window._toastTimeout) clearTimeout(window._toastTimeout);
+  window._toastTimeout = setTimeout(() => {
+    window.hideCompletionToast();
+  }, 6000);
+};
+
+window.hideCompletionToast = function() {
+  const toast = document.getElementById('download-complete-toast');
+  if (!toast) return;
+  toast.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+  toast.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+};
+
+window.triggerLiveDownloadTelemetry = function() {
+  const configView = document.getElementById('modal-config-view');
+  const telemetryView = document.getElementById('modal-telemetry-view');
+  if (configView) configView.classList.add('hidden');
+  if (telemetryView) telemetryView.classList.remove('hidden');
+
+  let pct = 0;
+  let currentGB = 0;
+  const totalGB = 2.84;
+  const totalChunks = 720;
+  const bar = document.getElementById('telemetry-progress-bar');
+  const pctEl = document.getElementById('telemetry-percent');
+  const transEl = document.getElementById('telemetry-transferred');
+  const speedEl = document.getElementById('telemetry-speed');
+  const etaEl = document.getElementById('telemetry-eta');
+  const chunksEl = document.getElementById('telemetry-chunks');
+  const statusBadge = document.getElementById('telemetry-status-badge');
+  const actionsBar = document.getElementById('telemetry-actions-bar');
+
+  if (statusBadge) {
+    statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span><span class="text-primary font-semibold uppercase tracking-wider text-[12px]">Live Encrypted Stream</span>';
+  }
+  if (actionsBar) {
+    actionsBar.innerHTML = `
+      <button type="button" id="telemetry-pause-btn" onclick="window.toggleDownloadPause && window.toggleDownloadPause(this);" class="inline-flex items-center gap-1.5 px-space-md py-space-sm bg-surface-container-high hover:bg-surface-bright text-on-surface rounded-lg font-body-md text-body-md transition-colors">
+        <span class="material-symbols-outlined text-[18px]">pause</span>
+        <span>Pause Stream</span>
+      </button>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="window.resetDownloadModalView && window.resetDownloadModalView();" class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-md text-body-md transition-colors">Cancel Stream</button>
+        <button type="button" onclick="document.getElementById('download-package-modal').classList.add('hidden');" class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-primary font-body-md text-body-md transition-colors">Run in Background</button>
+      </div>`;
+  }
+
+  if (bar) bar.style.width = '0%';
+  if (pctEl) pctEl.textContent = '0%';
+  if (transEl) transEl.textContent = '0.00 GB';
+  if (chunksEl) chunksEl.textContent = 'Streaming Chunk 0 / 720';
+
+  if (window._telemetryInterval) clearInterval(window._telemetryInterval);
+  window._telemetryPaused = false;
+
+  window._telemetryInterval = setInterval(() => {
+    if (window._telemetryPaused) return;
+    if (pct < 100) {
+      pct += 4;
+      if (pct > 100) pct = 100;
+      currentGB = ((pct / 100) * totalGB).toFixed(2);
+      const currentChunk = Math.min(totalChunks, Math.round((pct / 100) * totalChunks));
+      const remainingSec = Math.max(0, ((100 - pct) * 0.035).toFixed(1));
+      const speed = (82 + Math.random() * 8).toFixed(1);
+      
+      if (bar) bar.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (transEl) transEl.textContent = currentGB + ' GB';
+      if (speedEl) speedEl.textContent = speed;
+      if (chunksEl) chunksEl.textContent = 'Streaming Chunk ' + currentChunk + ' / ' + totalChunks;
+      if (etaEl) etaEl.innerHTML = '<span class="material-symbols-outlined text-[13px]">schedule</span> ~' + remainingSec + 's remaining';
+    } else {
+      clearInterval(window._telemetryInterval);
+      if (bar) bar.style.width = '100%';
+      if (pctEl) pctEl.textContent = '100%';
+      if (transEl) transEl.textContent = '2.84 GB';
+      if (chunksEl) chunksEl.textContent = 'Streaming Chunk 720 / 720 (Verified)';
+      if (statusBadge) {
+        statusBadge.innerHTML = '<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-primary/15 text-primary text-[11px] font-semibold uppercase tracking-wider border border-primary/30"><span class="material-symbols-outlined text-[14px]">check_circle</span> Download Complete &amp; Verified (2.84 GB)</span>';
+      }
+      if (etaEl) etaEl.innerHTML = '<span class="material-symbols-outlined text-[14px] text-primary">verified</span> Archive Ready in Downloads';
+      if (actionsBar) {
+        actionsBar.innerHTML = `
+          <button type="button" onclick="document.getElementById('download-package-modal').classList.add('hidden');" class="inline-flex items-center gap-1.5 px-space-md py-space-sm bg-surface-container-high hover:bg-surface-bright text-on-surface rounded-lg font-body-md text-body-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]">check</span>
+            <span>Done</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="window.resetDownloadModalView && window.resetDownloadModalView();" class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface font-body-md text-body-md transition-colors">Download Again</button>
+            <button type="button" onclick="document.getElementById('download-package-modal').classList.add('hidden'); window.showCompletionToast();" class="inline-flex items-center gap-2 px-space-lg py-space-sm bg-primary-container text-on-primary-fixed font-title-lg text-body-md rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-98 transition-all font-semibold">
+              <span class="material-symbols-outlined text-[18px]">folder_open</span>
+              <span>Open Stems Folder</span>
+            </button>
+          </div>`;
+      }
+      window.showCompletionToast();
+    }
+  }, 110);
+};
+
+window.toggleDownloadPause = function(btn) {
+  window._telemetryPaused = !window._telemetryPaused;
+  const icon = btn.querySelector('.material-symbols-outlined');
+  const label = btn.querySelector('span:last-child');
+  if (window._telemetryPaused) {
+    if (icon) icon.textContent = 'play_arrow';
+    if (label) label.textContent = 'Resume Stream';
+  } else {
+    if (icon) icon.textContent = 'pause';
+    if (label) label.textContent = 'Pause Stream';
+  }
+};
+
+window.resetDownloadModalView = function() {
+  if (window._telemetryInterval) clearInterval(window._telemetryInterval);
+  const configView = document.getElementById('modal-config-view');
+  const telemetryView = document.getElementById('modal-telemetry-view');
+  if (configView) configView.classList.remove('hidden');
+  if (telemetryView) telemetryView.classList.add('hidden');
+};
+</script>
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md" id="contract-escrow-modal"><div class="absolute inset-0 cursor-pointer" onclick="window.closeContractModal()"></div><div class="relative w-full max-w-3xl bg-surface-container-low rounded-2xl border border-outline-variant/40 p-space-lg shadow-2xl flex flex-col gap-space-md z-10 max-h-[942px] overflow-hidden"><div class="absolute top-0 right-0 w-80 h-32 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div><div class="flex items-start justify-between relative z-10 border-b border-outline-variant/30 pb-space-sm"><div class="flex flex-col gap-1"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[22px]">history_edu</span><h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Bespoke Production Agreement &amp; Escrow Deposit</h3></div><div class="flex items-center gap-2 font-label-numeric text-[12px] text-on-surface-variant"><span class="text-primary font-medium">Midnight Velocity ft. Kaelen</span><span>·</span><span>Lead Producer: <span class="text-on-surface font-semibold" id="modal-producer-name">Marcus Vance</span></span><span class="px-2 py-0.2 rounded bg-primary/10 text-primary uppercase text-[10px] font-bold">Exclusive Buyout</span></div></div><button class="p-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" onclick="window.closeContractModal()" type="button"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div class="grid grid-cols-3 gap-2 py-1"><div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container border-l-2 border-primary"><span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-numeric text-[11px] font-bold">1</span><span class="font-label-numeric text-[12px] text-on-surface font-medium truncate">WFH Agreement</span></div><div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container border-l-2 border-primary"><span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-numeric text-[11px] font-bold">2</span><span class="font-label-numeric text-[12px] text-on-surface font-medium truncate">Digital Signature</span></div><div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container border-l-2 border-primary-container"><span class="w-5 h-5 rounded-full bg-primary-container text-on-primary-fixed flex items-center justify-center font-label-numeric text-[11px] font-bold">3</span><span class="font-label-numeric text-[12px] text-primary font-semibold truncate">Milestone Escrow</span></div></div><div class="flex flex-col gap-space-md overflow-y-auto pr-1" id="contract-scrollable-content"><div class="flex flex-col gap-1.5"><div class="flex items-center justify-between text-outline text-[11px] font-label-numeric uppercase tracking-wider"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">gavel</span> Certified Legal Terms (Work-for-Hire 17 U.S.C. § 101)</span><span>Draft ID: BV-2026-WFH-8841</span></div><div class="p-space-md rounded-xl bg-surface-container border border-outline-variant/30 font-body-sm text-[12px] text-on-surface-variant leading-relaxed flex flex-col gap-3 max-h-44 overflow-y-auto shadow-inner"><p><strong class="text-on-surface font-semibold">1. Exclusive Master Ownership &amp; Worldwide Buyout:</strong> Upon execution of Milestone 2 file delivery, the Lead Producer irrevocably assigns, transfers, and conveys to Purchaser (Vance Records / A&amp;R Scouting) 100% of all worldwide right, title, and master copyright interest in perpetuity.</p><p><strong class="text-on-surface font-semibold">2. Work-Made-For-Hire Acknowledgment:</strong> All composition arrangements, melodic motifs, audio multitracks, and sound design shall be deemed 'Work-Made-For-Hire' under the United States Copyright Act (17 U.S.C. § 101). No secondary master streaming royalties or mechanical royalties remain payable under the 100% Exclusive Tier.</p><p><strong class="text-on-surface font-semibold">3. Milestone Escrow Protection &amp; 48-Hour SLA:</strong> Milestone 1 deposit ($325.00 USD) is secured in the BeatVault Stripe Escrow Vault. Funds are restricted and are not disbursed until Client expressly approves the 45s-60s concept demo snippet. In the event of non-delivery within the guaranteed SLA window, Client retains immediate 100% unilateral refund entitlement.</p><p><strong class="text-on-surface font-semibold">4. Technical Audio Deliverables:</strong> Deliverable stems shall be zero-aligned, 24-bit / 96kHz or 48kHz discrete lossless WAV files (wet and dry sub-busses), along with accompanying MIDI arrangement data and signed WFH certificate.</p></div></div><div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-3 border border-outline-variant/20"><span class="font-title-lg text-[13px] font-semibold text-on-surface flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-[17px]">draw</span><span>Digital Signature &amp; Signer Identification</span></span><div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md"><div class="flex flex-col gap-1"><label class="font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider" for="signer-name-input">Authorized Signer Full Legal Name</label><input class="w-full px-3 py-2 rounded-lg bg-surface-container-high text-on-surface text-body-sm font-body-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-inner" id="signer-name-input" placeholder="Your legal full name" type="text" value="Julian Vance"></div><div class="flex flex-col gap-1"><label class="font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider" for="signer-role-input">Title / Commissioning Entity</label><input class="w-full px-3 py-2 rounded-lg bg-surface-container-high text-on-surface text-body-sm font-body-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-inner" id="signer-role-input" type="text" value="Executive A&amp;R Director · Vance Records"></div></div><div class="flex flex-col gap-1.5"><div class="flex items-center justify-between"><span class="font-label-sm text-[11px] text-outline uppercase tracking-wider">Simulated Cryptographic Signature Pad</span><span class="text-[10px] font-label-numeric text-primary flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">verified</span> SHA-256 e-Sign Compliant</span></div><div class="w-full h-16 rounded-lg bg-surface-container-low border border-dashed border-outline-variant/60 flex items-center justify-between px-space-md relative overflow-hidden"><span class="text-primary text-[24px] tracking-wide font-headline-md italic select-none" id="signature-preview-text">Julian Vance</span><div class="flex flex-col items-end text-[10px] font-label-numeric text-outline leading-tight"><span>UTC: May 2026 · E-SIGN ACT</span><span>HASH: 8f2c8d...00d4f0</span><span class="text-primary">BEATVAULT SMART-SEAL</span></div></div></div></div><div class="p-space-md rounded-xl bg-surface-container-highest/60 flex flex-col gap-2.5"><div class="flex items-center justify-between font-label-numeric text-label-numeric"><span class="font-title-lg text-[13px] font-semibold text-on-surface">Milestone 1 Escrow Funding Breakdown</span><span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-fixed text-[11px] font-bold">50% Escrow Hold</span></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[12px] font-label-numeric"><div class="p-2 rounded bg-surface-container flex flex-col"><span class="text-outline text-[10px]">Total Rate</span><span class="text-on-surface font-semibold" id="modal-total-commission">$650.00</span></div><div class="p-2 rounded bg-surface-container flex flex-col"><span class="text-outline text-[10px]">Milestone 1 (Now)</span><span class="text-primary font-bold" id="modal-m1-deposit">$325.00</span></div><div class="p-2 rounded bg-surface-container flex flex-col"><span class="text-outline text-[10px]">Milestone 2 (Stems)</span><span class="text-on-surface-variant font-medium" id="modal-m2-deposit">$325.00</span></div><div class="p-2 rounded bg-surface-container flex flex-col"><span class="text-outline text-[10px]">Escrow Fee</span><span class="text-primary font-semibold">$0.00 (Waived)</span></div></div><div class="flex flex-col gap-1.5 pt-1"><span class="font-label-sm text-[11px] text-outline uppercase tracking-wider">Payment Method for Vault Hold</span><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><label class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-primary/40 flex items-center gap-2 cursor-pointer transition-colors"><input checked="" class="accent-primary-container" name="modal-payment" type="radio"><span class="material-symbols-outlined text-[16px] text-primary">credit_card</span><span class="font-label-numeric text-[12px] text-on-surface font-medium truncate">Visa ···· 4092</span></label><label class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center gap-2 cursor-pointer transition-colors"><input class="accent-primary-container" name="modal-payment" type="radio"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">phone_iphone</span><span class="font-label-numeric text-[12px] text-on-surface font-medium truncate">Apple Pay</span></label><label class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center gap-2 cursor-pointer transition-colors"><input class="accent-primary-container" name="modal-payment" type="radio"><span class="material-symbols-outlined text-[16px] text-secondary">account_balance_wallet</span><span class="font-label-numeric text-[12px] text-on-surface font-medium truncate">Stripe Vault Balance</span></label></div></div><label class="flex items-start gap-2 pt-1 cursor-pointer"><input checked="" class="mt-1 accent-primary-container w-4 h-4 rounded cursor-pointer" id="modal-agree-checkbox" type="checkbox"><span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">I have reviewed the Work-For-Hire Agreement terms and authorize an escrow authorization hold of <strong class="text-primary font-label-numeric" id="modal-agree-amount">$325.00</strong> to the BeatVault Studio Vault. Release occurs only upon my explicit approval of Milestone 1.</span></label></div><div class="hidden p-space-md rounded-xl bg-primary/10 border border-primary/30 flex items-center gap-3 animate-fadeIn" id="modal-success-banner"><span class="material-symbols-outlined text-primary text-[24px]">verified</span><div class="flex flex-col gap-0.5 flex-1"><span class="font-title-lg text-[13px] font-semibold text-primary">Contract Executed &amp; Escrow Deposit Confirmed!</span><span class="font-body-sm text-[11px] text-on-surface-variant">Transaction Vault ID: #ESC-99214 · Work-For-Hire PDF and multitrack brief dispatched to lead producer.</span></div></div></div><div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-2 border-t border-outline-variant/30"><div class="flex items-center gap-3 text-[11px] font-label-numeric text-outline"><span class="flex items-center gap-1 text-on-surface-variant"><span class="material-symbols-outlined text-[14px] text-primary">lock</span> Stripe Studio Vault</span><span class="text-outline-variant">•</span><span>256-Bit TLS</span><span class="text-outline-variant">•</span><span class="text-primary">Instant PDF Download</span></div><div class="flex items-center gap-2 w-full sm:w-auto justify-end"><button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface font-body-md text-body-sm transition-colors" onclick="window.closeContractModal()" type="button">Cancel</button><button class="inline-flex items-center justify-center gap-2 px-space-lg py-2.5 bg-primary-container text-on-primary-fixed font-title-lg text-body-sm rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-98 transition-all font-semibold" id="modal-confirm-submit-btn" onclick="window.executeEscrowSignature()" type="button"><span class="material-symbols-outlined text-[18px]">verified_user</span><span id="modal-submit-text">Sign Contract &amp; Deposit $325.00 to Escrow</span></button></div></div></div></div><script>
+window.confirmEscrowModal = function() {
+  const modal = document.getElementById('contract-escrow-modal');
+  if (!modal) return;
+
+  // Synchronize dynamic values from form
+  const todayDeposit = document.getElementById('today-deposit-display');
+  const totalCommission = document.getElementById('total-commission-display');
+  const m1Display = document.getElementById('milestone-1-amount');
+  const m2Display = document.getElementById('milestone-2-amount');
+  const checkedProducer = document.querySelector('input[name="selected_producer"]:checked');
+
+  let producerName = 'Marcus Vance';
+  if (checkedProducer) {
+    if (checkedProducer.value === 'aris-thorne') producerName = 'Aris Thorne';
+    if (checkedProducer.value === 'kwave-labs') producerName = 'K-Wave Labs';
+  }
+
+  const depositText = todayDeposit ? todayDeposit.textContent.trim() : '$325.00';
+  const totalText = totalCommission ? totalCommission.textContent.trim() : '$650.00';
+  const m1Text = m1Display ? m1Display.textContent.trim() : '$325.00';
+  const m2Text = m2Display ? m2Display.textContent.trim() : '$325.00';
+
+  const modalProducer = document.getElementById('modal-producer-name');
+  const modalTotal = document.getElementById('modal-total-commission');
+  const modalM1 = document.getElementById('modal-m1-deposit');
+  const modalM2 = document.getElementById('modal-m2-deposit');
+  const modalAgree = document.getElementById('modal-agree-amount');
+  const submitText = document.getElementById('modal-submit-text');
+
+  if (modalProducer) modalProducer.textContent = producerName;
+  if (modalTotal) modalTotal.textContent = totalText;
+  if (modalM1) modalM1.textContent = m1Text;
+  if (modalM2) modalM2.textContent = m2Text;
+  if (modalAgree) modalAgree.textContent = depositText;
+  if (submitText) submitText.textContent = `Sign Contract & Deposit ${depositText} to Escrow`;
+
+  // Reset state
+  const successBanner = document.getElementById('modal-success-banner');
+  if (successBanner) successBanner.classList.add('hidden');
+  const submitBtn = document.getElementById('modal-confirm-submit-btn');
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.classList.remove('opacity-50', 'pointer-events-none');
+  }
+
+  modal.classList.remove('hidden');
+};
+
+window.closeContractModal = function() {
+  const modal = document.getElementById('contract-escrow-modal');
+  if (!modal) modal.classList.add('hidden');
+};
+
+// Live signer name sync to cursive preview
+const signerInput = document.getElementById('signer-name-input');
+if (signerInput) {
+  signerInput.addEventListener('input', function() {
+    const preview = document.getElementById('signature-preview-text');
+    if (preview) {
+      preview.textContent = this.value || 'Julian Vance';
+    }
+  });
+}
+
+window.executeEscrowSignature = function() {
+  const checkbox = document.getElementById('modal-agree-checkbox');
+  if (checkbox && !checkbox.checked) {
+    alert('Please confirm that you agree to the Work-For-Hire terms and escrow authorization.');
+    return;
+  }
+
+  const submitBtn = document.getElementById('modal-confirm-submit-btn');
+  const submitText = document.getElementById('modal-submit-text');
+  const banner = document.getElementById('modal-success-banner');
+
+  if (submitBtn && submitText) {
+    submitBtn.disabled = true;
+    submitBtn.classList.add('opacity-50', 'pointer-events-none');
+    submitText.textContent = 'Processing Cryptographic Hold...';
+  }
+
+  setTimeout(() => {
+    if (banner) banner.classList.remove('hidden');
+    if (submitText) submitText.textContent = 'Escrow Funded & Vault Locked';
+    setTimeout(() => {
+      window.closeContractModal();
+      window.showCompletionToast();
+    }, 2200);
+  }, 900);
+};
+</script>
+
+<div id="payment-gateways-modal" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"><div class="absolute inset-0 cursor-pointer" onclick="window.closeGatewaysModal()"></div><div class="relative w-full max-w-3xl bg-surface-container-low rounded-2xl border border-outline-variant/40 p-space-lg shadow-2xl flex flex-col gap-space-md z-10 max-h-[92vh] overflow-hidden"><div class="absolute top-0 right-0 w-80 h-32 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div><div class="absolute bottom-0 left-0 w-64 h-32 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div><div class="flex items-start justify-between relative z-10 border-b border-outline-variant/30 pb-space-sm"><div class="flex flex-col gap-1"><div class="flex items-center gap-2"><div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shadow-sm"><span class="material-symbols-outlined text-[22px]">account_tree</span></div><div><h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Payment Gateways &amp; Escrow Settlement Rails</h3><p class="font-body-sm text-[12px] text-on-surface-variant">Configure primary processor, multi-currency fallbacks, Webhook pings, and smart escrow routing.</p></div></div></div><button class="p-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" onclick="window.closeGatewaysModal()" type="button"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div class="flex flex-col gap-space-md overflow-y-auto pr-1 relative z-10" id="gateways-modal-scroll"><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-surface-container p-space-sm rounded-xl border border-outline-variant/30"><div class="p-2.5 rounded-lg bg-surface-container-high flex flex-col"><span class="text-outline text-[10px] uppercase font-label-sm tracking-wider">Active Rails</span><div class="flex items-baseline gap-1 mt-0.5"><span class="font-headline-sm text-headline-sm font-bold text-primary font-label-numeric">5</span><span class="text-[11px] text-on-surface-variant font-medium">/ 5 Online</span></div><span class="text-[10px] text-primary font-label-numeric mt-0.5">99.98% Gateway Uptime</span></div><div class="p-2.5 rounded-lg bg-surface-container-high flex flex-col"><span class="text-outline text-[10px] uppercase font-label-sm tracking-wider">Primary Vault Rail</span><div class="flex items-center gap-1 mt-0.5"><span class="font-title-lg text-[13px] font-bold text-on-surface truncate">Stripe Connect</span></div><span class="text-[10px] text-on-surface-variant font-label-numeric mt-0.5">Multi-Sig Treasury</span></div><div class="p-2.5 rounded-lg bg-surface-container-high flex flex-col"><span class="text-outline text-[10px] uppercase font-label-sm tracking-wider">Smart Failover</span><div class="flex items-baseline gap-1 mt-0.5"><span class="font-headline-sm text-headline-sm font-bold text-secondary font-label-numeric">Enabled</span></div><span class="text-[10px] text-on-surface-variant font-label-numeric mt-0.5">Adyen &amp; Wise Direct</span></div><div class="p-2.5 rounded-lg bg-surface-container-high flex flex-col"><span class="text-outline text-[10px] uppercase font-label-sm tracking-wider">Crypto Escrow</span><div class="flex items-baseline gap-1 mt-0.5"><span class="font-headline-sm text-headline-sm font-bold text-primary font-label-numeric">USDC</span></div><span class="text-[10px] text-primary font-label-numeric mt-0.5">Polygon / Base L2</span></div></div><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Configured Settlement Rails</span><button type="button" onclick="window.pingAllGateways()" class="text-primary hover:underline text-[12px] font-label-numeric flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">sync</span><span>Ping All Gateway Webhooks</span></button></div><div class="p-3 rounded-xl bg-surface-container border border-primary/40 flex flex-col gap-2.5"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-lg bg-primary/20 text-primary flex items-center justify-center font-label-numeric text-[13px] font-bold shrink-0">ST</div><div><div class="flex items-center gap-2"><h4 class="font-title-lg text-[14px] font-semibold text-on-surface">Stripe Treasury &amp; Connect</h4><span class="px-2 py-0.2 rounded bg-primary/15 text-primary text-[10px] font-label-numeric font-bold uppercase tracking-wider">Primary Escrow</span><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span></div><span class="text-outline text-[11px] font-label-numeric">acct_1Nv8Clearing... · Multi-Currency ACH/SEPA/Cards · 12 Producer Direct Wallets</span></div></div><div class="flex items-center gap-2 shrink-0"><span id="ping-stripe-badge" class="px-2 py-0.5 rounded bg-surface-container-high text-primary text-[11px] font-label-numeric font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">check_circle</span> 42ms</span><label class="relative inline-flex items-center cursor-pointer"><input checked="" disabled="" class="sr-only peer" type="checkbox"><div class="w-9 h-5 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container opacity-80 cursor-not-allowed"></div></label></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-outline-variant/20 text-[11px] font-label-numeric text-on-surface-variant"><div><span class="text-outline">Webhook Endpoint:</span> <span class="text-on-surface">api.beatvault.io/v1/stripe</span></div><div><span class="text-outline">Auto-Sweep:</span> <span class="text-primary font-medium">Daily at 23:00 UTC</span></div><div class="flex items-center justify-end gap-2"><button type="button" onclick="showQuickAlert('Stripe Test Ping', 'HTTP 200 OK — Stripe Treasury API v2024-04-15 responsive with 42ms latency.', 'bolt')" class="hover:text-primary transition-colors text-outline">Test Ping</button><span>•</span><button type="button" onclick="showQuickAlert('API Credentials', 'Live Secret Key: rk_live_99...4d · Webhook Secret: whsec_88...12', 'key')" class="text-primary hover:underline">Keys</button></div></div></div><div class="p-3 rounded-xl bg-surface-container border border-outline-variant/30 flex flex-col gap-2.5 hover:border-secondary/40 transition-all"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-lg bg-secondary/20 text-secondary flex items-center justify-center font-label-numeric text-[13px] font-bold shrink-0">PP</div><div><div class="flex items-center gap-2"><h4 class="font-title-lg text-[14px] font-semibold text-on-surface">PayPal Commercial Escrow &amp; Payouts</h4><span class="px-2 py-0.2 rounded bg-secondary/15 text-secondary text-[10px] font-label-numeric font-bold uppercase tracking-wider">Active Gateway</span></div><span class="text-outline text-[11px] font-label-numeric">Client ID: live_beatvault_pp_88 · Mass Payouts REST API v2 · Instant balance sweep</span></div></div><div class="flex items-center gap-2 shrink-0"><span id="ping-paypal-badge" class="px-2 py-0.5 rounded bg-surface-container-high text-secondary text-[11px] font-label-numeric font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">check_circle</span> 68ms</span><label class="relative inline-flex items-center cursor-pointer"><input checked="" class="sr-only peer" type="checkbox" onchange="showQuickAlert('PayPal Rail Toggled', 'PayPal Mass Payouts gateway status updated.', 'payments')"><div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div></label></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-outline-variant/20 text-[11px] font-label-numeric text-on-surface-variant"><div><span class="text-outline">Webhook:</span> <span class="text-on-surface">PAYPAL-IPN-VERIFIED</span></div><div><span class="text-outline">Producer Rate:</span> <span class="text-on-surface font-medium">2.9% + $0.30 Payout</span></div><div class="flex items-center justify-end gap-2"><button type="button" onclick="showQuickAlert('PayPal Test Ping', 'HTTP 200 OK — PayPal Sandbox &amp; Live endpoints matched with 68ms latency.', 'bolt')" class="hover:text-primary transition-colors text-outline">Test Ping</button><span>•</span><button type="button" onclick="showQuickAlert('Credentials Safe', 'Client Secret encrypted via BeatVault Vault HSM.', 'lock')" class="text-primary hover:underline">Config</button></div></div></div><div class="p-3 rounded-xl bg-surface-container border border-outline-variant/30 flex flex-col gap-2.5 hover:border-primary/40 transition-all"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-lg bg-primary/20 text-primary flex items-center justify-center font-label-numeric text-[13px] font-bold shrink-0">WS</div><div><div class="flex items-center gap-2"><h4 class="font-title-lg text-[14px] font-semibold text-on-surface">Wise Platform Direct (Multi-Currency)</h4><span class="px-2 py-0.2 rounded bg-primary/10 text-primary text-[10px] font-label-numeric font-bold uppercase tracking-wider">Cross-Border Rail</span></div><span class="text-outline text-[11px] font-label-numeric">Profile #882901 · Direct mid-market rate payouts in GBP, EUR, CAD, JPY &amp; AUD</span></div></div><div class="flex items-center gap-2 shrink-0"><span id="ping-wise-badge" class="px-2 py-0.5 rounded bg-surface-container-high text-primary text-[11px] font-label-numeric font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">check_circle</span> 55ms</span><label class="relative inline-flex items-center cursor-pointer"><input checked="" class="sr-only peer" type="checkbox" onchange="showQuickAlert('Wise Platform Toggled', 'Wise cross-border multi-currency settlement toggled.', 'public')"><div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div></label></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-outline-variant/20 text-[11px] font-label-numeric text-on-surface-variant"><div><span class="text-outline">FX Margin:</span> <span class="text-primary font-medium">0.35% (Wholesale Interbank)</span></div><div><span class="text-outline">Delivery:</span> <span class="text-on-surface">Instant UK Faster / SEPA Instant</span></div><div class="flex items-center justify-end gap-2"><button type="button" onclick="showQuickAlert('Wise Test Ping', 'Wise Business API v3 connected. Multi-currency balances healthy.', 'bolt')" class="hover:text-primary transition-colors text-outline">Test Ping</button><span>•</span><button type="button" onclick="showQuickAlert('Wise Recipient Rules', '12 producer IBAN / Sort Codes automatically linked to W-8BEN profiles.', 'verified_user')" class="text-primary hover:underline">Profiles</button></div></div></div><div class="p-3 rounded-xl bg-surface-container border border-outline-variant/30 flex flex-col gap-2.5 hover:border-secondary/40 transition-all"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-lg bg-surface-container-highest text-on-surface flex items-center justify-center font-label-numeric text-[13px] font-bold shrink-0">AD</div><div><div class="flex items-center gap-2"><h4 class="font-title-lg text-[14px] font-semibold text-on-surface">Adyen Global Marketplace Engine</h4><span class="px-2 py-0.2 rounded bg-surface-container-high text-outline text-[10px] font-label-numeric font-bold uppercase tracking-wider">Backup Failover</span></div><span class="text-outline text-[11px] font-label-numeric">Merchant: BeatVaultGlobal · Smart Routing fallback when Stripe risk triggers 3DS</span></div></div><div class="flex items-center gap-2 shrink-0"><span id="ping-adyen-badge" class="px-2 py-0.5 rounded bg-surface-container-high text-outline text-[11px] font-label-numeric font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">check_circle</span> 82ms</span><label class="relative inline-flex items-center cursor-pointer"><input checked="" class="sr-only peer" type="checkbox" onchange="showQuickAlert('Adyen Failover Toggled', 'Adyen global fall-through routing status updated.', 'tune')"><div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div></label></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-outline-variant/20 text-[11px] font-label-numeric text-on-surface-variant"><div><span class="text-outline">Protocol:</span> <span class="text-on-surface">Adyen v68 Webhooks</span></div><div><span class="text-outline">Smart Route:</span> <span class="text-secondary font-medium">Auto on 2+ Card Declines</span></div><div class="flex items-center justify-end gap-2"><button type="button" onclick="showQuickAlert('Adyen Test Ping', 'Adyen Checkout API HMAC test message validated successfully.', 'bolt')" class="hover:text-primary transition-colors text-outline">Test Ping</button><span>•</span><button type="button" onclick="showQuickAlert('Adyen Rules', '3D Secure 2.0 dynamic routing active for EU payments.', 'security')" class="text-primary hover:underline">Rules</button></div></div></div><div class="p-3 rounded-xl bg-surface-container border border-outline-variant/30 flex flex-col gap-2.5 hover:border-primary/40 transition-all"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-lg bg-primary/20 text-primary flex items-center justify-center font-label-numeric text-[13px] font-bold shrink-0">CB</div><div><div class="flex items-center gap-2"><h4 class="font-title-lg text-[14px] font-semibold text-on-surface">Coinbase Commerce &amp; Circle USDC Escrow</h4><span class="px-2 py-0.2 rounded bg-primary/10 text-primary text-[10px] font-label-numeric font-bold uppercase tracking-wider">Web3 Smart Escrow</span></div><span class="text-outline text-[11px] font-label-numeric">Smart Contract: 0x8f2c...00d4f0 (Polygon / Base) · Programmable milestone locks</span></div></div><div class="flex items-center gap-2 shrink-0"><span id="ping-crypto-badge" class="px-2 py-0.5 rounded bg-surface-container-high text-primary text-[11px] font-label-numeric font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">check_circle</span> 28ms</span><label class="relative inline-flex items-center cursor-pointer"><input checked="" class="sr-only peer" type="checkbox" onchange="showQuickAlert('Crypto Escrow Toggled', 'USDC smart contract milestone escrow toggled.', 'currency_bitcoin')"><div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div></label></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-outline-variant/20 text-[11px] font-label-numeric text-on-surface-variant"><div><span class="text-outline">Gas Sponsorship:</span> <span class="text-primary font-medium">Paymaster Biconomy (Gasless)</span></div><div><span class="text-outline">Settlement:</span> <span class="text-on-surface">Circle USDC 1:1 USD Peg</span></div><div class="flex items-center justify-end gap-2"><button type="button" onclick="showQuickAlert('Blockchain Ping', 'Polygon RPC block #57291048 confirmed. Smart contract escrow synchronized.', 'bolt')" class="hover:text-primary transition-colors text-outline">RPC Ping</button><span>•</span><button type="button" onclick="showQuickAlert('Contract Audit', 'Smart contract audited by OpenZeppelin. Multi-sig recovery timelock set to 48h.', 'verified')" class="text-primary hover:underline">Audit</button></div></div></div></div><div class="p-space-sm rounded-xl bg-surface-container border border-outline-variant/30 flex flex-col gap-2.5 text-body-sm"><div class="flex items-center justify-between font-label-numeric text-label-numeric"><span class="flex items-center gap-1.5 text-on-surface font-semibold text-[12px]"><span class="material-symbols-outlined text-[16px] text-primary">alt_route</span><span>Smart Fallback &amp; Escrow Failover Routing</span></span><span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">Automated Logic</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-label-numeric"><label class="flex items-center gap-2 p-2 rounded bg-surface-container-high cursor-pointer"><input checked="" class="accent-primary-container" type="checkbox"><span class="text-on-surface">Auto-reroute to Wise on non-US producer accounts to eliminate 3.5% cross-border fees</span></label><label class="flex items-center gap-2 p-2 rounded bg-surface-container-high cursor-pointer"><input checked="" class="accent-primary-container" type="checkbox"><span class="text-on-surface">Trigger Adyen backup if Stripe webhook acknowledges &gt; 1200ms API degradation</span></label></div></div></div><div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-2 border-t border-outline-variant/30 relative z-10"><div class="flex items-center gap-3 text-[11px] font-label-numeric text-outline"><span class="flex items-center gap-1 text-primary"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 5 Rails Encrypted</span><span class="text-outline-variant">•</span><span>PCI-DSS Level 1</span><span class="text-outline-variant">•</span><span class="text-on-surface">AES-256 HSM Keys</span></div><div class="flex items-center gap-2 w-full sm:w-auto justify-end"><button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface font-body-md text-body-sm transition-colors" onclick="window.closeGatewaysModal()" type="button">Close</button><button class="inline-flex items-center justify-center gap-2 px-space-lg py-2.5 bg-primary-container text-on-primary-fixed font-title-lg text-body-sm rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-98 transition-all font-semibold" id="save-gateways-config-btn" onclick="window.saveGatewaysConfig()" type="button"><span class="material-symbols-outlined text-[18px]">save</span><span>Save Gateways Configuration</span></button></div></div></div></div><script>window.openGatewaysModal = function() { const modal = document.getElementById('payment-gateways-modal'); if (modal) { modal.classList.remove('hidden'); document.body.classList.add('overflow-hidden'); } }; window.closeGatewaysModal = function() { const modal = document.getElementById('payment-gateways-modal'); if (modal) { modal.classList.add('hidden'); document.body.classList.remove('overflow-hidden'); } }; window.pingAllGateways = function() { showQuickAlert('Pinging Settlement Rails', 'Dispatched test webhook signals to Stripe, PayPal, Wise, Adyen, and Coinbase.', 'sync'); const badges = [ { id: 'ping-stripe-badge', ms: '38ms' }, { id: 'ping-paypal-badge', ms: '61ms' }, { id: 'ping-wise-badge', ms: '52ms' }, { id: 'ping-adyen-badge', ms: '76ms' }, { id: 'ping-crypto-badge', ms: '24ms' } ]; badges.forEach(item => { const el = document.getElementById(item.id); if (el) { el.innerHTML = '<span class="material-symbols-outlined text-[13px] animate-spin">sync</span> Pinging...'; } }); setTimeout(() => { badges.forEach(item => { const el = document.getElementById(item.id); if (el) { el.innerHTML = '<span class="material-symbols-outlined text-[13px]">check_circle</span> ' + item.ms; } }); showQuickAlert('All Gateways Healthy', 'All 5 payment rails responded with HTTP 200 OK.', 'verified'); }, 950); }; window.saveGatewaysConfig = function() { const btn = document.getElementById('save-gateways-config-btn'); if (btn) { btn.disabled = true; btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">sync</span><span>Syncing Rails...</span>'; } setTimeout(() => { if (btn) { btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span><span>Configuration Saved</span>'; btn.classList.remove('bg-primary-container', 'text-on-primary-fixed'); btn.classList.add('bg-surface-container-high', 'text-primary'); } showQuickAlert('Gateway Settings Saved', 'Multi-processor routing parameters and webhook failover policies active.', 'verified_user'); setTimeout(() => { window.closeGatewaysModal(); }, 1200); }, 800); };</script><script>
+(function(){
+  var box=document.getElementById('dmo-toasts');
+  function toast(title,msg,ms){
+    var el=document.createElement('div');
+    el.className='dmo-toast';
+    el.setAttribute('role','status');
+    el.innerHTML='<span class="dmo-ico">i</span><div><strong></strong><span></span></div><button class="dmo-x" aria-label="Dismiss">×</button>';
+    el.querySelector('strong').textContent=title;
+    el.querySelector('span:not(.dmo-ico)').textContent=msg;
+    box.appendChild(el);
+    requestAnimationFrame(function(){el.classList.add('show');});
+    var close=function(){el.classList.remove('show');setTimeout(function(){el.remove();},250);};
+    el.querySelector('.dmo-x').onclick=close;
+    if(ms)setTimeout(close,ms);
+    return el;
+  }
+  window.demoToast=toast;
+
+  // Welcome toast — once per browser session
+  var seen=false;
+  try{seen=sessionStorage.getItem('dmo-welcome')==='1';sessionStorage.setItem('dmo-welcome','1');}catch(e){}
+  if(!seen){
+    setTimeout(function(){
+      toast('You’re viewing a demo','BeatVault is a showcase version of a beats & production store. Browse every screen freely — nothing can be bought and no data is sent anywhere.',9000);
+    },600);
+  }
+
+  // "All screens" menu
+  var btn=document.getElementById('dmo-menu-btn'),menu=document.getElementById('dmo-menu');
+  btn.addEventListener('click',function(e){e.stopPropagation();var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+  document.addEventListener('click',function(e){if(!menu.contains(e.target)&&e.target!==btn){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+
+  var last=0;
+  function demoNote(msg){
+    var now=Date.now(); if(now-last<1500)return; last=now;
+    toast('Demo only',msg||'This action isn’t connected in the showcase version.',3500);
+  }
+
+  // Links that go nowhere
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#"]');
+    if(a&&!a.hasAttribute('onclick')){e.preventDefault();demoNote('This link isn’t wired up in the showcase version. Use “All screens” to explore.');}
+  });
+
+  // No form ever submits
+  document.addEventListener('submit',function(e){e.preventDefault();demoNote('Forms are disabled in the demo — nothing is sent or stored.');},true);
+
+  // Payment fields are read-only so nobody types a real card
+  ['card-number','card-expiry','card-cvc','cardholder-name'].forEach(function(id){
+    var f=document.getElementById(id);
+    if(f){f.readOnly=true;f.classList.add('dmo-ro');f.setAttribute('autocomplete','off');
+      f.addEventListener('focus',function(){demoNote('Payment fields are disabled in the demo. Please don’t enter real card details.');});}
+  });
+
+  // Purchase / pay buttons explain themselves
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');
+    if(!b||b.closest('#dmo-bar')||b.closest('.dmo-toast'))return;
+    var t=(b.textContent||'').toLowerCase();
+    if(/(pay|complete purchase|place order|checkout|confirm payment|pagar)/.test(t)){
+      demoNote('Checkout is disabled in the showcase version — no payment is processed.');
+    }
+  });
+})();
+</script>
+</body></html>

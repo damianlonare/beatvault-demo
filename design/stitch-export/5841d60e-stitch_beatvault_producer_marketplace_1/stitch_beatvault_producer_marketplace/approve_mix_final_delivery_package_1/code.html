@@ -1,0 +1,957 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>BeatVault - Audio Marketplace &amp; Studio</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Outfit:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "error": "#ffb4ab", "surface": "#121414", "surface-container-low": "#1a1c1c", "on-error-container": "#ffdad6", "surface-container-lowest": "#0d0e0e", "tertiary-container": "#ffad9d", "primary": "#8cebff", "surface-variant": "#343535", "surface-container-highest": "#343535", "tertiary-fixed": "#ffdad3", "on-surface-variant": "#bac9cd", "tertiary-fixed-dim": "#ffb4a5", "tertiary": "#ffd4cb", "on-primary-fixed": "#001f25", "on-tertiary-container": "#81392c", "surface-dim": "#121414", "primary-fixed": "#a2eeff", "on-secondary": "#003259", "surface-container": "#1f2020", "on-tertiary-fixed-variant": "#773124", "secondary-container": "#005592", "inverse-on-surface": "#2f3130", "outline": "#859397", "on-primary": "#00363e", "inverse-surface": "#e3e2e2", "on-secondary-fixed-variant": "#00497f", "on-secondary-fixed": "#001c37", "background": "#121414", "surface-container-high": "#292a2a", "on-primary-container": "#005764", "error-container": "#93000a", "surface-bright": "#383939", "on-secondary-container": "#9fc9ff", "primary-container": "#00d4f0", "secondary-fixed": "#d2e4ff", "on-surface": "#e3e2e2", "surface-tint": "#1bd9f6", "on-tertiary-fixed": "#3d0702", "on-primary-fixed-variant": "#004e5a", "inverse-primary": "#006877", "on-tertiary": "#591c10", "secondary-fixed-dim": "#a0c9ff", "secondary": "#a0c9ff", "on-error": "#690005", "primary-fixed-dim": "#1bd9f6", "outline-variant": "#3c494c", "on-background": "#e3e2e2" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1.5rem", "gutter-mobile": "0.75rem", "space-lg": "1.5rem", "margin": "2rem", "space-md": "1rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "margin-mobile": "1rem", "space-sm": "0.5rem" }, "fontFamily": { "headline-lg-mobile": [ "Outfit" ], "headline-sm": [ "Outfit" ], "display-hero-mobile": [ "Outfit" ], "title-lg": [ "Outfit" ], "body-sm": [ "Geist" ], "body-lg": [ "Geist" ], "headline-lg": [ "Outfit" ], "display-hero": [ "Outfit" ], "body-md": [ "Geist" ], "label-numeric": [ "Outfit" ], "headline-md": [ "Outfit" ], "label-sm": [ "Geist" ] }, "fontSize": { "headline-lg-mobile": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "display-hero-mobile": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "title-lg": [ "18px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "500" } ], "body-sm": [ "12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" } ], "body-lg": [ "16px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-lg": [ "40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "display-hero": [ "56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "700" } ], "body-md": [ "14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" } ], "label-numeric": [ "13px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "headline-md": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" } ] } } } };</script></head><body class="bg-background font-body-md text-on-surface antialiased min-h-screen selection:bg-primary-container selection:text-on-primary-fixed"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-20 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm group" data-path="home" href="#"><img alt="BeatVault Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA8TfPieyQb5GTyj5egHpmWT6b9oLAl2Yl78Q9z6TZyWxzhj_t2OmGwuVMXkPS0a-WJghVnVZTWimsSk0UmRjj0sFLIJRWJy9mZQUWkJZ-IUgugSfRMjcAWQCUdN6gl_2265lNxKIh4TkVLddkxlcht6bNd0NH6lB_bMP2hJ1M0YiAf8A-HmgwkVWrwEh8e-hScES4B9zvVolejXaTLZu7LhPy1ARGJuyFcfKrpKGWF"><span class="font-title-lg text-title-lg tracking-tight text-on-surface group-hover:text-primary transition-colors">BeatVault</span></a><nav class="hidden md:flex items-center gap-space-sm pl-space-md" data-active-classes="bg-surface-container-high text-primary font-bold rounded-lg shadow-[0_0_12px_rgba(0,212,240,0.15)]"><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="home" href="#">Home</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="beats" href="#">Beats</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="packs" href="#">Packs</a><a class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-all" data-path="services" href="#">Services</a></nav></div><div class="flex items-center gap-space-md"><a class="hidden sm:inline-flex items-center px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="login" href="#">Sign in</a><a class="inline-flex items-center justify-center px-space-lg py-space-sm bg-primary-container text-on-primary-fixed font-title-lg text-body-md rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-98 transition-all" data-path="beats" href="#">Browse Catalog</a><button aria-label="View Cart" class="relative p-space-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" type="button"><span class="material-symbols-outlined">shopping_bag</span><span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-primary-container text-on-primary-fixed font-label-sm text-label-sm flex items-center justify-center font-bold">3</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Ambient Glow Aura (Contained) -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-32 left-1/4 w-[650px] h-[340px] bg-primary/10 rounded-full blur-[140px] pointer-events-none"></div>
+<div class="absolute top-20 right-10 w-[420px] h-[260px] bg-secondary-container/15 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="max-w-[1520px] mx-auto px-gutter py-space-lg flex flex-col gap-space-xl relative z-10">
+<!-- Breadcrumbs & Status Flag -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Services</a>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Custom Mixing &amp; Mastering</a>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="text-on-surface font-medium">Order #MIX-40982</span>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="text-primary font-medium">Final Delivery Package</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-high rounded-full shadow-[0_0_16px_rgba(0,212,240,0.22)]">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span class="w-2 h-2 rounded-full bg-primary -ml-2.5"></span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-semibold">Mix Approved &amp; Master Signed-Off</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">verified</span>
+            24-Bit / 96kHz Archive Ready
+          </span>
+<span class="font-label-numeric text-label-numeric text-outline uppercase">· Rec: Studer A800 15 IPS</span>
+</div>
+</div>
+<!-- Master Hero Deliverable Header -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-end bg-surface-container-low rounded-xl p-space-lg lg:p-space-xl relative overflow-hidden shadow-2xl">
+<div class="absolute top-0 right-0 w-80 h-full bg-gradient-to-l from-primary/5 via-transparent to-transparent pointer-events-none"></div>
+<div class="xl:col-span-8 flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-label-numeric text-label-numeric">SESSION #094-LA</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Client: K-Wave Records (A&amp;R: Jin Woo)</span>
+</div>
+<h1 class="font-display-hero text-display-hero text-on-surface tracking-tight leading-none">
+            Master Delivery Package: <span class="text-primary">After Midnight ft. Elena</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+            All analog-summed multitracks, loudness-calibrated master prints, streaming-compliant encodes, and cryptographic stem certificates have been compiled, verified, and locked by Marcus Vance in Studio A.
+          </p>
+<div class="flex flex-wrap items-center gap-space-md pt-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]">person</span>
+</span>
+<span class="text-on-surface font-medium">Marcus Vance</span>
+<span class="text-outline">· Lead Mastering Engineer</span>
+</div>
+<span class="text-outline">•</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">schedule</span> Delivered Today, 16:42 PST</span>
+<span class="text-outline">•</span>
+<span class="flex items-center gap-1.5 font-label-numeric text-label-numeric text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-primary">lock_reset</span> SHA-256: 7f89b...e4a2
+            </span>
+</div>
+</div>
+<div class="xl:col-span-4 flex flex-col sm:flex-row xl:flex-col gap-space-sm justify-end">
+<button class="w-full inline-flex items-center justify-center gap-space-sm px-space-lg py-space-md bg-primary-container text-on-primary-fixed font-title-lg text-title-lg rounded-lg shadow-[0_0_24px_rgba(0,212,240,0.38)] hover:brightness-110 active:scale-98 transition-all group" id="master-zip-btn" onclick="document.getElementById('download-package-modal').classList.remove('hidden')">
+<span class="material-symbols-outlined text-[22px] group-hover:translate-y-0.5 transition-transform">folder_zip</span>
+<span>Download Full Package (.ZIP)</span>
+<span class="font-label-numeric text-label-numeric bg-on-primary-fixed/15 px-2 py-0.5 rounded text-on-primary-fixed">2.84 GB</span>
+</button>
+<div class="grid grid-cols-2 gap-space-sm w-full">
+<button class="w-full inline-flex items-center justify-center gap-1.5 px-space-md py-space-sm bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-md text-body-md rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[18px] text-primary">cloud_upload</span>
+<span>Push to Vault</span>
+</button>
+<button class="w-full inline-flex items-center justify-center gap-1.5 px-space-md py-space-sm bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-md text-body-md rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[18px] text-primary">verified_user</span>
+<span>Certificate</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Master Audio Telemetry & Quality Assurance (Engineering Deck) -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">equalizer</span>
+<h2 class="font-title-lg text-title-lg text-on-surface tracking-tight uppercase">Master Console Telemetry &amp; QA Spectrometry</h2>
+</div>
+<span class="font-label-numeric text-label-numeric text-primary bg-surface-container-high px-2.5 py-1 rounded">EBU R128 &amp; ITU-R BS.1770-4 PASS</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-space-sm">
+<!-- Metric 1 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-container transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Integrated Loudness</span>
+<div class="my-space-xs">
+<div class="font-headline-md text-headline-md font-semibold text-primary font-label-numeric leading-none">-14.1</div>
+<span class="font-label-numeric text-label-numeric text-outline">LUFS (Streaming Target)</span>
+</div>
+<!-- Meter Sparkline -->
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-1">
+<div class="h-full bg-primary rounded-full" style="width: 72%"></div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-container transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Club Master Level</span>
+<div class="my-space-xs">
+<div class="font-headline-md text-headline-md font-semibold text-secondary font-label-numeric leading-none">-8.8</div>
+<span class="font-label-numeric text-label-numeric text-outline">LUFS (Uncapped Punch)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-1">
+<div class="h-full bg-secondary rounded-full" style="width: 91%"></div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-container transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">True Peak Max</span>
+<div class="my-space-xs">
+<div class="font-headline-md text-headline-md font-semibold text-on-surface font-label-numeric leading-none">-0.9</div>
+<span class="font-label-numeric text-label-numeric text-outline">dBTP (Inter-Sample Safe)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-1">
+<div class="h-full bg-primary-container rounded-full" style="width: 88%"></div>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-container transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Dynamic Range (PLR)</span>
+<div class="my-space-xs">
+<div class="font-headline-md text-headline-md font-semibold text-tertiary-fixed-dim font-label-numeric leading-none">8.6</div>
+<span class="font-label-numeric text-label-numeric text-outline">LU Macro Dynamics</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-1">
+<div class="h-full bg-tertiary-fixed-dim rounded-full" style="width: 65%"></div>
+</div>
+</div>
+<!-- Metric 5 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-container transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Phase Correlation</span>
+<div class="my-space-xs">
+<div class="font-headline-md text-headline-md font-semibold text-primary font-label-numeric leading-none">+0.94</div>
+<span class="font-label-numeric text-label-numeric text-outline">Mono Compatible 100%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-1">
+<div class="h-full bg-primary rounded-full" style="width: 95%"></div>
+</div>
+</div>
+<!-- Metric 6 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-container transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Tape Saturation Sum</span>
+<div class="my-space-xs">
+<div class="font-title-lg text-title-lg font-semibold text-on-surface font-label-numeric leading-snug">Studer A800</div>
+<span class="font-label-numeric text-label-numeric text-outline">1/2" Magnetic 15 IPS</span>
+</div>
+<div class="flex items-center gap-1 text-primary text-[11px] font-label-sm">
+<span class="material-symbols-outlined text-[13px]">graphic_eq</span> Harmonics 2nd/3rd Rich
+            </div>
+</div>
+</div>
+</div>
+<!-- Live Master Audition Player Bar (Docked In-Page Component) -->
+<div class="bg-surface-container rounded-xl p-space-md flex flex-col lg:flex-row items-center justify-between gap-space-md shadow-xl" id="audition-strip">
+<div class="flex items-center gap-space-md w-full lg:w-auto">
+<div class="relative w-14 h-14 rounded-lg bg-surface-container-highest overflow-hidden flex-shrink-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="Dark atmospheric neon album artwork for After Midnight by K-Wave Records with subtle cyan glow and high-fashion silhouette in Tokyo night rain" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD5pZr2z_r1Rhs6nolwsW_gho8brIQrEKZjfgst4_qxqv-APpC0Hw2Cfyj5xVdczMJbFDEqZO-agpmRXlZV6swSKg8i5s_agD4oH4iaYXC2bsBys7ZY2Pcxp5y2HPYNre8pzzb2o3B7E9rpDbaNrauzv9KUKnV2KobhRyPHMWmFwdrIa_UD_RyAB_kw5Mhx7aGskYdhEjK0w192sW08ZBm9qDEW-uAqj54rEQRbPKk')"></div>
+<button class="absolute inset-0 m-auto w-9 h-9 rounded-full bg-primary-container text-on-primary-fixed flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-transform" id="main-play-btn">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-primary/10 text-primary font-label-sm text-label-sm uppercase">Now Auditioning</span>
+<span class="font-label-numeric text-label-numeric text-on-surface-variant">24-Bit / 48kHz WAV</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface truncate font-semibold">After Midnight ft. Elena (Streaming Lossless Master)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Mix Sum: SSL 4000G Quad Bus + Pultec EQP-1A High Air</span>
+</div>
+</div>
+<!-- Waveform Simulation Visualizer -->
+<div class="flex-1 w-full flex flex-col gap-1 px-space-md">
+<div class="flex items-center justify-between font-label-numeric text-label-numeric text-on-surface-variant">
+<span id="player-time-current">01:14</span>
+<span class="text-primary flex items-center gap-1 font-body-sm text-body-sm"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Streaming Target Normalized (-14.1 LUFS)</span>
+<span>03:42</span>
+</div>
+<div class="w-full h-8 flex items-center gap-[2px] cursor-pointer group py-1" id="waveform-container">
+<!-- Simulated Waveform Bars generated via loops pattern -->
+<div class="flex-1 h-3 bg-primary rounded-xs transition-all group-hover:brightness-125"></div>
+<div class="flex-1 h-5 bg-primary rounded-xs"></div>
+<div class="flex-1 h-7 bg-primary rounded-xs"></div>
+<div class="flex-1 h-4 bg-primary rounded-xs"></div>
+<div class="flex-1 h-8 bg-primary rounded-xs"></div>
+<div class="flex-1 h-6 bg-primary rounded-xs"></div>
+<div class="flex-1 h-5 bg-primary rounded-xs"></div>
+<div class="flex-1 h-7 bg-primary rounded-xs"></div>
+<div class="flex-1 h-8 bg-primary rounded-xs"></div>
+<div class="flex-1 h-6 bg-primary rounded-xs"></div>
+<div class="flex-1 h-4 bg-primary rounded-xs"></div>
+<div class="flex-1 h-7 bg-primary rounded-xs"></div>
+<div class="flex-1 h-8 bg-primary rounded-xs"></div>
+<div class="flex-1 h-7 bg-primary rounded-xs"></div>
+<div class="flex-1 h-5 bg-primary rounded-xs"></div>
+<div class="flex-1 h-8 bg-primary rounded-xs"></div>
+<div class="flex-1 h-6 bg-primary rounded-xs"></div>
+<div class="flex-1 h-7 bg-primary rounded-xs"></div>
+<div class="flex-1 h-4 bg-primary rounded-xs"></div>
+<div class="flex-1 h-6 bg-primary rounded-xs"></div>
+<!-- Playhead cursor position -->
+<div class="w-[2px] h-9 bg-on-surface shadow-[0_0_8px_#fff]"></div>
+<!-- Unplayed portion -->
+<div class="flex-1 h-6 bg-surface-container-highest rounded-xs"></div>
+<div class="flex-1 h-8 bg-surface-container-highest rounded-xs"></div>
+<div class="flex-1 h-5 bg-surface-container-highest rounded-xs"></div>
+<div class="flex-1 h-7 bg-surface-container-highest rounded-xs"></div>
+<div class="flex-1 h-8 bg-surface-container-highest rounded-xs"></div>
+<div class="flex-1 h-4 bg-surface-container-highest rounded-xs"></div>
+<div class="flex-1 h-7 bg-surface-container-highest rounded-xs"></div>
+<div class="flex-1 h-6 bg-surface-container-highest rounded-xs"></div>
+<div class="flex-1 h-8 bg-surface-container-highest rounded-xs"></div>
+<div class="flex-1 h-5 bg-surface-container-highest rounded-xs"></div>
+<div class="flex-1 h-3 bg-surface-container-highest rounded-xs"></div>
+<div class="flex-1 h-6 bg-surface-container-highest rounded-xs"></div>
+<div class="flex-1 h-4 bg-surface-container-highest rounded-xs"></div>
+<div class="flex-1 h-2 bg-surface-container-highest rounded-xs"></div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm flex-shrink-0">
+<div class="flex items-center gap-1 bg-surface-container-highest px-space-sm py-1 rounded-md text-on-surface-variant font-label-numeric text-label-numeric">
+<span class="material-symbols-outlined text-[16px] text-primary">volume_up</span>
+<span>-0.0 dB</span>
+</div>
+<button class="px-space-md py-space-sm bg-primary-container text-on-primary-fixed rounded-md font-body-md text-body-md font-medium hover:brightness-110 active:scale-95 transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Save WAV</span>
+</button>
+</div>
+</div>
+<!-- Section: Core Master Audio Deliverables -->
+<div class="flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Final Output Encodings</span>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Master Audio Prints &amp; Deliverables</h2>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">All 6 bounces rendered at 32-bit float internal, dithered via TPDF to 24-Bit / 16-Bit standards.</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- Card 1: Streaming Lossless Master -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group hover:bg-surface-container transition-all shadow-md">
+<div class="flex items-start justify-between">
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-label-sm text-label-sm font-semibold tracking-wide uppercase">Primary Master</span>
+<span class="font-label-numeric text-label-numeric text-outline">48.2 MB · WAV</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">
+                Hi-Res Lossless 24-Bit / 48kHz WAV
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Optimized for Spotify, Apple Music, TIDAL Hi-Res &amp; Amazon HD. Zero intersample distortion.
+              </p>
+</div>
+<!-- Specs Pill Matrix -->
+<div class="grid grid-cols-2 gap-2 bg-surface-container-highest/60 p-2.5 rounded-lg font-label-numeric text-label-numeric text-on-surface-variant">
+<div>Target: <span class="text-on-surface font-medium">-14.1 LUFS</span></div>
+<div>Peak: <span class="text-on-surface font-medium">-0.9 dBTP</span></div>
+<div>Bit Depth: <span class="text-on-surface font-medium">24-Bit PCM</span></div>
+<div>SR: <span class="text-on-surface font-medium">48.000 Hz</span></div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-space-md bg-primary text-on-primary font-body-md text-body-md font-medium rounded-lg hover:brightness-110 active:scale-98 transition-all">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download WAV</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface transition-colors" title="Audition this print">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Club / DJ Performance Master -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group hover:bg-surface-container transition-all shadow-md">
+<div class="flex items-start justify-between">
+<span class="px-2 py-0.5 rounded bg-secondary-container/30 text-secondary font-label-sm text-label-sm font-semibold tracking-wide uppercase">Club / DJ Master</span>
+<span class="font-label-numeric text-label-numeric text-outline">48.2 MB · WAV</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-secondary transition-colors">
+                Club &amp; Festival Performance Master WAV
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Uncapped transient loudness tuned for high-SPL Pioneer Rekordbox festival arrays and club PAs.
+              </p>
+</div>
+<div class="grid grid-cols-2 gap-2 bg-surface-container-highest/60 p-2.5 rounded-lg font-label-numeric text-label-numeric text-on-surface-variant">
+<div>Target: <span class="text-on-surface font-medium">-8.8 LUFS</span></div>
+<div>Peak: <span class="text-on-surface font-medium">-0.1 dBTP</span></div>
+<div>Dynamic: <span class="text-on-surface font-medium">Dense / High Punch</span></div>
+<div>Format: <span class="text-on-surface font-medium">WAV 24-Bit</span></div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-space-md bg-surface-container-highest hover:bg-surface-bright text-on-surface font-body-md text-body-md font-medium rounded-lg transition-all">
+<span class="material-symbols-outlined text-[18px] text-secondary">download</span>
+<span>Download WAV</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface transition-colors" title="Audition this print">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Apple Digital Masters (ADM / MFiT) -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group hover:bg-surface-container transition-all shadow-md">
+<div class="flex items-start justify-between">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-semibold tracking-wide uppercase">Apple Certified</span>
+<span class="font-label-numeric text-label-numeric text-outline">96.4 MB · 96kHz</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">
+                Apple Digital Masters (ADM / MFiT) WAV
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Mastered strictly to -1.0 dBTP inter-sample headroom requirement for official Apple Music badges.
+              </p>
+</div>
+<div class="grid grid-cols-2 gap-2 bg-surface-container-highest/60 p-2.5 rounded-lg font-label-numeric text-label-numeric text-on-surface-variant">
+<div>Sample Rate: <span class="text-on-surface font-medium">96kHz Archive</span></div>
+<div>Peak Ceiling: <span class="text-on-surface font-medium">-1.0 dBTP</span></div>
+<div>Validation: <span class="text-primary font-medium">DROPOUT-FREE</span></div>
+<div>Encoder: <span class="text-on-surface font-medium">Apple afconvert</span></div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-space-md bg-surface-container-highest hover:bg-surface-bright text-on-surface font-body-md text-body-md font-medium rounded-lg transition-all">
+<span class="material-symbols-outlined text-[18px] text-primary">download</span>
+<span>Download ADM WAV</span>
+</button>
+</div>
+</div>
+<!-- Card 4: TV & Sync Instrumental Master -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group hover:bg-surface-container transition-all shadow-md">
+<div class="flex items-start justify-between">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-semibold tracking-wide uppercase">Sync &amp; Media</span>
+<span class="font-label-numeric text-label-numeric text-outline">48.2 MB · WAV</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">
+                Broadcast TV &amp; Sync Instrumental
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Full analog bus sum without lead or ad-lib vocals. Clean dynamic envelope ready for placement licensing.
+              </p>
+</div>
+<div class="grid grid-cols-2 gap-2 bg-surface-container-highest/60 p-2.5 rounded-lg font-label-numeric text-label-numeric text-on-surface-variant">
+<div>Vocal Stems: <span class="text-on-surface font-medium">Muted / Zeroed</span></div>
+<div>Target: <span class="text-on-surface font-medium">-14.0 LUFS</span></div>
+<div>Headroom: <span class="text-on-surface font-medium">-1.0 dBTP</span></div>
+<div>Format: <span class="text-on-surface font-medium">24-Bit / 48kHz</span></div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-space-md bg-surface-container-highest hover:bg-surface-bright text-on-surface font-body-md text-body-md font-medium rounded-lg transition-all">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download Instrumental</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface transition-colors" title="Audition this print">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+</button>
+</div>
+</div>
+<!-- Card 5: Acapella Master -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group hover:bg-surface-container transition-all shadow-md">
+<div class="flex items-start justify-between">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary-fixed font-label-sm text-label-sm font-semibold tracking-wide uppercase">Vocal Archive</span>
+<span class="font-label-numeric text-label-numeric text-outline">38.6 MB · WAV</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-tertiary transition-colors">
+                Acapella Master (Lead + Ad-libs Summed)
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Analog-modeled Tube-Tech CL1B opto compressor chain &amp; Lexicon 480L spatial reverb tails captured.
+              </p>
+</div>
+<div class="grid grid-cols-2 gap-2 bg-surface-container-highest/60 p-2.5 rounded-lg font-label-numeric text-label-numeric text-on-surface-variant">
+<div>Elements: <span class="text-on-surface font-medium">Lead, Dubs, Harm</span></div>
+<div>Dynamic Range: <span class="text-on-surface font-medium">12.4 LU (Open)</span></div>
+<div>Noise Floor: <span class="text-on-surface font-medium">&lt; -88 dBFS</span></div>
+<div>Bit Depth: <span class="text-on-surface font-medium">24-Bit PCM</span></div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-space-md bg-surface-container-highest hover:bg-surface-bright text-on-surface font-body-md text-body-md font-medium rounded-lg transition-all">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download Acapella</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface transition-colors" title="Audition this print">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+</button>
+</div>
+</div>
+<!-- Card 6: MP3 High-Efficiency Deliverable -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group hover:bg-surface-container transition-all shadow-md">
+<div class="flex items-start justify-between">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-semibold tracking-wide uppercase">Promo &amp; Mobile</span>
+<span class="font-label-numeric text-label-numeric text-outline">8.4 MB · MP3</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">
+                320kbps MP3 (Embedded ID3v2 &amp; ISRC)
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                LAME 3.100 CBR encode with embedded 3000x3000 cover art, lyrics timestamping, and metadata.
+              </p>
+</div>
+<div class="grid grid-cols-2 gap-2 bg-surface-container-highest/60 p-2.5 rounded-lg font-label-numeric text-label-numeric text-on-surface-variant">
+<div>ISRC: <span class="text-on-surface font-medium">US-KW1-26-09418</span></div>
+<div>Bitrate: <span class="text-on-surface font-medium">320 kbps CBR</span></div>
+<div>ID3 Tags: <span class="text-primary font-medium">Embedded v2.4</span></div>
+<div>Stereo Mode: <span class="text-on-surface font-medium">Joint Stereo HQ</span></div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-space-md bg-surface-container-highest hover:bg-surface-bright text-on-surface font-body-md text-body-md font-medium rounded-lg transition-all">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download MP3</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Multitrack Stems & Console Vault -->
+<div class="bg-surface-container-low rounded-xl p-space-lg lg:p-space-xl flex flex-col gap-space-lg shadow-xl">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">layers</span>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Multitrack Console Stems (Zero-Aligned Archive)</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Exported from Studio A Pro Tools HDX system at exactly bar 1.0.0.0. All dry track DI versions and wet bus processing stems match perfectly for live performance backing rigs or future remixers.
+            </p>
+</div>
+<!-- Stems Bulk Action Dock -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-2 bg-surface-container px-space-md py-space-sm rounded-lg text-on-surface font-body-sm text-body-sm">
+<label class="text-outline font-label-sm" for="sample-rate-select">EXPORT RESAMPLE:</label>
+<select class="bg-transparent text-primary font-medium focus:outline-none cursor-pointer" id="sample-rate-select">
+<option class="bg-surface-container text-on-surface" value="native">Native (24-bit / 48kHz)</option>
+<option class="bg-surface-container text-on-surface" value="96k">Audiophile (24-bit / 96kHz)</option>
+<option class="bg-surface-container text-on-surface" value="44k">CD Redbook (16-bit / 44.1kHz)</option>
+</select>
+</div>
+<button class="inline-flex items-center gap-2 px-space-md py-space-sm bg-primary-container text-on-primary-fixed font-title-lg text-body-md rounded-lg shadow-[0_0_16px_rgba(0,212,240,0.3)] hover:brightness-110 active:scale-98 transition-all" id="download-selected-btn">
+<span class="material-symbols-outlined text-[18px]">download_for_offline</span>
+<span>Export Selected Stems (.ZIP)</span>
+<span class="bg-on-primary-fixed/20 px-2 py-0.5 rounded-full font-label-numeric text-label-numeric" id="selected-counter-badge">6 Stems · 572 MB</span>
+</button>
+</div>
+</div>
+<!-- Stem List Table -->
+<div class="w-full flex flex-col gap-space-xs">
+<!-- Table Header -->
+<div class="hidden md:grid grid-cols-12 gap-space-md px-space-md py-space-xs font-label-sm text-label-sm text-outline uppercase tracking-wider">
+<div class="col-span-1 flex items-center">
+<input checked="" class="w-4 h-4 rounded bg-surface-container-highest accent-primary-container cursor-pointer" id="select-all-stems" type="checkbox">
+</div>
+<div class="col-span-5">Stem Track Name &amp; Routing Chain</div>
+<div class="col-span-2">Format &amp; Quality</div>
+<div class="col-span-2">Size / Duration</div>
+<div class="col-span-2 text-right">Instant Action</div>
+</div>
+<!-- Stem Row 01 -->
+<div class="stem-row grid grid-cols-1 md:grid-cols-12 gap-space-md items-center px-space-md py-3.5 bg-surface-container rounded-lg hover:bg-surface-bright transition-colors group">
+<div class="col-span-1 flex items-center">
+<input checked="" class="stem-item-check w-4 h-4 rounded bg-surface-container-highest accent-primary-container cursor-pointer" type="checkbox">
+</div>
+<div class="col-span-5 flex items-center gap-space-sm min-w-0">
+<span class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-primary font-label-numeric text-label-numeric flex-shrink-0">01</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate group-hover:text-primary transition-colors">01_Drums_and_808_Sub_Bus.wav</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Wet &amp; Dry Printed · SSL 4000G Bus Comp + Bettermaker Solid Bass EQ</span>
+</div>
+</div>
+<div class="col-span-2 flex items-center gap-1.5 font-label-numeric text-label-numeric text-on-surface-variant">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-primary text-[10px]">WAV</span>
+<span>24-bit / 48kHz</span>
+</div>
+<div class="col-span-2 font-label-numeric text-label-numeric text-on-surface-variant">
+              142 MB <span class="text-outline">· 03:42</span>
+</div>
+<div class="col-span-2 flex items-center justify-end gap-2">
+<button class="p-1.5 rounded bg-surface-container-highest hover:text-primary transition-colors" title="Audition stem solo">
+<span class="material-symbols-outlined text-[18px]">headphones</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-highest hover:bg-primary-container hover:text-on-primary-fixed transition-all text-on-surface font-body-sm text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>WAV</span>
+</button>
+</div>
+</div>
+<!-- Stem Row 02 -->
+<div class="stem-row grid grid-cols-1 md:grid-cols-12 gap-space-md items-center px-space-md py-3.5 bg-surface-container rounded-lg hover:bg-surface-bright transition-colors group">
+<div class="col-span-1 flex items-center">
+<input checked="" class="stem-item-check w-4 h-4 rounded bg-surface-container-highest accent-primary-container cursor-pointer" type="checkbox">
+</div>
+<div class="col-span-5 flex items-center gap-space-sm min-w-0">
+<span class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-primary font-label-numeric text-label-numeric flex-shrink-0">02</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate group-hover:text-primary transition-colors">02_Percussion_and_Claps_Bus.wav</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Distressor EL8-X 6:1 Opto Mode + Roland Dimension D Stereo Chorus</span>
+</div>
+</div>
+<div class="col-span-2 flex items-center gap-1.5 font-label-numeric text-label-numeric text-on-surface-variant">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-primary text-[10px]">WAV</span>
+<span>24-bit / 48kHz</span>
+</div>
+<div class="col-span-2 font-label-numeric text-label-numeric text-on-surface-variant">
+              88 MB <span class="text-outline">· 03:42</span>
+</div>
+<div class="col-span-2 flex items-center justify-end gap-2">
+<button class="p-1.5 rounded bg-surface-container-highest hover:text-primary transition-colors" title="Audition stem solo">
+<span class="material-symbols-outlined text-[18px]">headphones</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-highest hover:bg-primary-container hover:text-on-primary-fixed transition-all text-on-surface font-body-sm text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>WAV</span>
+</button>
+</div>
+</div>
+<!-- Stem Row 03 -->
+<div class="stem-row grid grid-cols-1 md:grid-cols-12 gap-space-md items-center px-space-md py-3.5 bg-surface-container rounded-lg hover:bg-surface-bright transition-colors group">
+<div class="col-span-1 flex items-center">
+<input checked="" class="stem-item-check w-4 h-4 rounded bg-surface-container-highest accent-primary-container cursor-pointer" type="checkbox">
+</div>
+<div class="col-span-5 flex items-center gap-space-sm min-w-0">
+<span class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-primary font-label-numeric text-label-numeric flex-shrink-0">03</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate group-hover:text-primary transition-colors">03_Lead_Vocal_StudioA_Chain.wav</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Tube-Tech CL1B Optical Compression + Neve 1073 EQ (+2dB 12kHz Air)</span>
+</div>
+</div>
+<div class="col-span-2 flex items-center gap-1.5 font-label-numeric text-label-numeric text-on-surface-variant">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-primary text-[10px]">WAV</span>
+<span>24-bit / 48kHz</span>
+</div>
+<div class="col-span-2 font-label-numeric text-label-numeric text-on-surface-variant">
+              64 MB <span class="text-outline">· 03:42</span>
+</div>
+<div class="col-span-2 flex items-center justify-end gap-2">
+<button class="p-1.5 rounded bg-surface-container-highest hover:text-primary transition-colors" title="Audition stem solo">
+<span class="material-symbols-outlined text-[18px]">headphones</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-highest hover:bg-primary-container hover:text-on-primary-fixed transition-all text-on-surface font-body-sm text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>WAV</span>
+</button>
+</div>
+</div>
+<!-- Stem Row 04 -->
+<div class="stem-row grid grid-cols-1 md:grid-cols-12 gap-space-md items-center px-space-md py-3.5 bg-surface-container rounded-lg hover:bg-surface-bright transition-colors group">
+<div class="col-span-1 flex items-center">
+<input checked="" class="stem-item-check w-4 h-4 rounded bg-surface-container-highest accent-primary-container cursor-pointer" type="checkbox">
+</div>
+<div class="col-span-5 flex items-center gap-space-sm min-w-0">
+<span class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-primary font-label-numeric text-label-numeric flex-shrink-0">04</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate group-hover:text-primary transition-colors">04_Vocal_Harmonies_and_FX.wav</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Eventide H8000 MicroPitch + Bricasti M7 Chamber Space Reverb Tail</span>
+</div>
+</div>
+<div class="col-span-2 flex items-center gap-1.5 font-label-numeric text-label-numeric text-on-surface-variant">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-primary text-[10px]">WAV</span>
+<span>24-bit / 48kHz</span>
+</div>
+<div class="col-span-2 font-label-numeric text-label-numeric text-on-surface-variant">
+              92 MB <span class="text-outline">· 03:42</span>
+</div>
+<div class="col-span-2 flex items-center justify-end gap-2">
+<button class="p-1.5 rounded bg-surface-container-highest hover:text-primary transition-colors" title="Audition stem solo">
+<span class="material-symbols-outlined text-[18px]">headphones</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-highest hover:bg-primary-container hover:text-on-primary-fixed transition-all text-on-surface font-body-sm text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>WAV</span>
+</button>
+</div>
+</div>
+<!-- Stem Row 05 -->
+<div class="stem-row grid grid-cols-1 md:grid-cols-12 gap-space-md items-center px-space-md py-3.5 bg-surface-container rounded-lg hover:bg-surface-bright transition-colors group">
+<div class="col-span-1 flex items-center">
+<input checked="" class="stem-item-check w-4 h-4 rounded bg-surface-container-highest accent-primary-container cursor-pointer" type="checkbox">
+</div>
+<div class="col-span-5 flex items-center gap-space-sm min-w-0">
+<span class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-primary font-label-numeric text-label-numeric flex-shrink-0">05</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate group-hover:text-primary transition-colors">05_Synthesizers_and_Soundscapes.wav</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Analog Summed through Neve 88RS Console Stereo Channel Strip</span>
+</div>
+</div>
+<div class="col-span-2 flex items-center gap-1.5 font-label-numeric text-label-numeric text-on-surface-variant">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-primary text-[10px]">WAV</span>
+<span>24-bit / 48kHz</span>
+</div>
+<div class="col-span-2 font-label-numeric text-label-numeric text-on-surface-variant">
+              110 MB <span class="text-outline">· 03:42</span>
+</div>
+<div class="col-span-2 flex items-center justify-end gap-2">
+<button class="p-1.5 rounded bg-surface-container-highest hover:text-primary transition-colors" title="Audition stem solo">
+<span class="material-symbols-outlined text-[18px]">headphones</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-highest hover:bg-primary-container hover:text-on-primary-fixed transition-all text-on-surface font-body-sm text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>WAV</span>
+</button>
+</div>
+</div>
+<!-- Stem Row 06 -->
+<div class="stem-row grid grid-cols-1 md:grid-cols-12 gap-space-md items-center px-space-md py-3.5 bg-surface-container rounded-lg hover:bg-surface-bright transition-colors group">
+<div class="col-span-1 flex items-center">
+<input checked="" class="stem-item-check w-4 h-4 rounded bg-surface-container-highest accent-primary-container cursor-pointer" type="checkbox">
+</div>
+<div class="col-span-5 flex items-center gap-space-sm min-w-0">
+<span class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-primary font-label-numeric text-label-numeric flex-shrink-0">06</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate group-hover:text-primary transition-colors">06_Acoustic_Guitars_and_Plucks.wav</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Chandler Limited TG12345 Curve Bender EQ + LA-2A Leveling Amplifier</span>
+</div>
+</div>
+<div class="col-span-2 flex items-center gap-1.5 font-label-numeric text-label-numeric text-on-surface-variant">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-primary text-[10px]">WAV</span>
+<span>24-bit / 48kHz</span>
+</div>
+<div class="col-span-2 font-label-numeric text-label-numeric text-on-surface-variant">
+              76 MB <span class="text-outline">· 03:42</span>
+</div>
+<div class="col-span-2 flex items-center justify-end gap-2">
+<button class="p-1.5 rounded bg-surface-container-highest hover:text-primary transition-colors" title="Audition stem solo">
+<span class="material-symbols-outlined text-[18px]">headphones</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-highest hover:bg-primary-container hover:text-on-primary-fixed transition-all text-on-surface font-body-sm text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>WAV</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Analog Hardware Recall Sheet & Cryptographic Proof -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Recall Sheet (Bento Left: 7 Cols) -->
+<div class="lg:col-span-7 bg-surface-container-low rounded-xl p-space-lg flex flex-col gap-space-md shadow-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Studio A: Analog Outboard Recall Sheet</h3>
+</div>
+<span class="font-label-numeric text-label-numeric text-primary bg-primary/10 px-2 py-0.5 rounded">SESSION LOCKED</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Exact physical rotary potentiometer calibration values, ratio selections, and tape head biases used during the analog print pass. Archived for zero-drift future recalls.
+          </p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm pt-space-xs">
+<!-- Hardware Unit 1 -->
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-title-lg text-title-lg font-semibold text-on-surface">SSL 4000 G-Bus</span>
+<span class="font-label-sm text-label-sm text-primary uppercase">Stereo VCA</span>
+</div>
+<ul class="flex flex-col gap-1 font-label-numeric text-label-numeric text-on-surface-variant">
+<li class="flex justify-between"><span>Ratio:</span> <strong class="text-on-surface">4:1</strong></li>
+<li class="flex justify-between"><span>Attack:</span> <strong class="text-on-surface">30 ms</strong></li>
+<li class="flex justify-between"><span>Release:</span> <strong class="text-on-surface">Auto</strong></li>
+<li class="flex justify-between"><span>Gain Reduction:</span> <strong class="text-primary">-2.0 dB max</strong></li>
+</ul>
+</div>
+<!-- Hardware Unit 2 -->
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-title-lg text-title-lg font-semibold text-on-surface">Tube-Tech CL1B</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase">Opto Tube</span>
+</div>
+<ul class="flex flex-col gap-1 font-label-numeric text-label-numeric text-on-surface-variant">
+<li class="flex justify-between"><span>Ratio:</span> <strong class="text-on-surface">3:1 Continuous</strong></li>
+<li class="flex justify-between"><span>Attack:</span> <strong class="text-on-surface">Fast (10:00)</strong></li>
+<li class="flex justify-between"><span>Release:</span> <strong class="text-on-surface">Med-Fast</strong></li>
+<li class="flex justify-between"><span>Harmonic Color:</span> <strong class="text-secondary">ECC82 Warmth</strong></li>
+</ul>
+</div>
+<!-- Hardware Unit 3 -->
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-title-lg text-title-lg font-semibold text-on-surface">Studer A800 1/2"</span>
+<span class="font-label-sm text-label-sm text-tertiary uppercase">Tape Machine</span>
+</div>
+<ul class="flex flex-col gap-1 font-label-numeric text-label-numeric text-on-surface-variant">
+<li class="flex justify-between"><span>Tape Speed:</span> <strong class="text-on-surface">15 IPS</strong></li>
+<li class="flex justify-between"><span>Tape Formula:</span> <strong class="text-on-surface">ATR Magnetics</strong></li>
+<li class="flex justify-between"><span>EQ Curve:</span> <strong class="text-on-surface">CCIR Standard</strong></li>
+<li class="flex justify-between"><span>Fluxivity:</span> <strong class="text-tertiary-fixed-dim">+6 dB @ 355 nWb/m</strong></li>
+</ul>
+</div>
+</div>
+<div class="flex items-center gap-space-sm p-space-sm bg-surface-container-high rounded-lg text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span>All recalls checked with 1kHz -18 dBFS calibration tones before final tape print pass.</span>
+</div>
+</div>
+<!-- Engineering Certificate & Cryptographic Deed (Bento Right: 5 Cols) -->
+<div class="lg:col-span-5 bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md shadow-lg relative overflow-hidden">
+<div class="absolute -right-8 -bottom-8 w-44 h-44 rounded-full bg-primary/5 pointer-events-none blur-2xl"></div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-semibold">Digital Certificate of Authenticity</span>
+<span class="font-label-numeric text-label-numeric text-on-surface-variant">DOC #BV-2026-9812</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Audio Engineering Seal &amp; Warranty</h3>
+</div>
+<div class="p-space-md bg-surface-container rounded-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold block">Marcus Vance</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Senior Mastering Engineer, Studio A</span>
+</div>
+<!-- Decorative Studio Stamp Vector Badge -->
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center p-1 relative">
+<svg class="w-full h-full text-primary animate-spin" style="animation-duration: 25s;" viewBox="0 0 100 100">
+<path d="M 50 50 m -37 0 a 37 37 0 1 1 74 0 a 37 37 0 1 1 -74 0" fill="transparent" id="curve"></path>
+<text class="text-[9px] uppercase tracking-widest font-bold fill-current font-label-numeric">
+<textPath xlink:href="#curve">BEATVAULT · STUDIO A · MASTER SEAL ·</textPath>
+</text>
+</svg>
+<span class="material-symbols-outlined text-primary text-[22px] absolute">verified</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-primary">check_circle</span> 60-Day Secure Cloud Stem Vault Storage Guaranteed</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-primary">check_circle</span> Complimentary 1-Year Session Recall for DSP Metadata Updates</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-primary">check_circle</span> 100% Client Ownership of Copyright, Master Sums &amp; Stems</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 font-label-numeric text-label-numeric text-outline bg-surface-container-highest/60 p-2.5 rounded-lg">
+<span class="text-[11px] text-on-surface-variant">CRYPTOGRAPHIC MIX MANIFEST:</span>
+<span class="truncate text-primary">SHA-256: 7f89b431e5f8a02c918a220e8b15d0fa8194cf34ae928b9c02d18721e4a2</span>
+</div>
+</div>
+</div>
+<!-- Section: Post-Delivery Toolkit & Alternate Versions -->
+<div class="flex flex-col gap-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Post-Delivery Suite &amp; Extended Actions</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md hover:bg-surface-container transition-colors shadow-md">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">cloud_sync</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-title-lg text-title-lg text-on-surface font-semibold">Sync to Purchase Vault</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Bind this master delivery package directly to your BeatVault Creator ID and linked Apple/Spotify artist accounts.
+                </p>
+</div>
+</div>
+<button class="w-full py-2 bg-surface-container-highest hover:bg-surface-bright text-on-surface rounded-lg font-body-md text-body-md transition-colors flex items-center justify-center gap-2">
+<span>Link to Vault Account</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md hover:bg-surface-container transition-colors shadow-md">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-secondary flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">content_cut</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-title-lg text-title-lg text-on-surface font-semibold">Request Alternate Cut</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Need a clean Radio Edit, TikTok 15s/30s cutdown loop, or extended club intro? Request instant studio turnaround.
+                </p>
+</div>
+</div>
+<button class="w-full py-2 bg-surface-container-highest hover:bg-surface-bright text-on-surface rounded-lg font-body-md text-body-md transition-colors flex items-center justify-center gap-2">
+<span>Order Cutdown ($35)</span>
+<span class="material-symbols-outlined text-[16px]">tune</span>
+</button>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md hover:bg-surface-container transition-colors shadow-md">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">forum</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-title-lg text-title-lg text-on-surface font-semibold">Studio Intercom &amp; Review</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Send a private message to Marcus Vance, leave a verified engineer testimonial, or tip the mastering suite.
+                </p>
+</div>
+</div>
+<button class="w-full py-2 bg-surface-container-highest hover:bg-surface-bright text-on-surface rounded-lg font-body-md text-body-md transition-colors flex items-center justify-center gap-2">
+<span>Open Engineer Intercom</span>
+<span class="material-symbols-outlined text-[16px]">chat</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Delivery Feedback Banner -->
+<div class="p-space-lg rounded-xl bg-gradient-to-r from-surface-container-high via-surface-container-low to-surface-container-high flex flex-col sm:flex-row items-center justify-between gap-space-md border-0 shadow-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-primary/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+<div>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold block">Mix Approved &amp; Archive Finalized</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Order #MIX-40982 has completed full analog mastering pipeline with 0 unresolved client notes.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm flex-shrink-0">
+<span class="font-label-sm text-label-sm text-outline uppercase">Need immediate assistance?</span>
+<a class="px-space-md py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-primary font-body-md text-body-md font-medium transition-colors" href="#">
+            Contact Support
+          </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive JavaScript logic for micro-interactions -->
+<script>
+    (function initDeliveryPage() {
+      // Select All / Deselect All stems checkbox logic
+      const selectAll = document.getElementById('select-all-stems');
+      const stemChecks = document.querySelectorAll('.stem-item-check');
+      const counterBadge = document.getElementById('selected-counter-badge');
+      const masterZipBtn = document.getElementById('master-zip-btn');
+      const mainPlayBtn = document.getElementById('main-play-btn');
+      let isPlaying = false;
+
+      function updateCounter() {
+        const checkedCount = document.querySelectorAll('.stem-item-check:checked').length;
+        if (counterBadge) {
+          const estimatedMB = Math.round(checkedCount * 95.3);
+          counterBadge.textContent = checkedCount + ' Stems · ' + estimatedMB + ' MB';
+        }
+      }
+
+      if (selectAll) {
+        selectAll.addEventListener('change', function(e) {
+          const checked = e.target.checked;
+          stemChecks.forEach(ch => {
+            ch.checked = checked;
+          });
+          updateCounter();
+        });
+      }
+
+      stemChecks.forEach(ch => {
+        ch.addEventListener('change', function() {
+          const allChecked = Array.from(stemChecks).every(c => c.checked);
+          if (selectAll) selectAll.checked = allChecked;
+          updateCounter();
+        });
+      });
+
+      // Simple waveform audition play/pause toggle
+      if (mainPlayBtn) {
+        mainPlayBtn.addEventListener('click', function() {
+          isPlaying = !isPlaying;
+          const icon = mainPlayBtn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = isPlaying ? 'pause' : 'play_arrow';
+          }
+          if (isPlaying) {
+            mainPlayBtn.classList.add('shadow-[0_0_20px_rgba(0,212,240,0.6)]');
+          } else {
+            mainPlayBtn.classList.remove('shadow-[0_0_20px_rgba(0,212,240,0.6)]');
+          }
+        });
+      }
+
+      // Download prompt trigger
+      if (masterZipBtn) {
+        masterZipBtn.addEventListener('click', function() {
+          const originalText = masterZipBtn.innerHTML;
+          masterZipBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">progress_activity</span> Compiling 2.84 GB Archive...';
+          masterZipBtn.disabled = true;
+          setTimeout(() => {
+            masterZipBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check</span> Archive Dispatched';
+            setTimeout(() => {
+              masterZipBtn.innerHTML = originalText;
+              masterZipBtn.disabled = false;
+            }, 2500);
+          }, 1400);
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="w-full px-gutter py-space-xl"><div class="grid grid-cols-1 md:grid-cols-3 gap-space-xl mb-space-xl"><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Catalog</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="beats" href="#">Trap Beats</a></li><li><a class="hover:text-primary transition-colors" data-path="beats" href="#">R&amp;B Instrumentals</a></li><li><a class="hover:text-primary transition-colors" data-path="beats" href="#">Drill Audio Kits</a></li></ul></div><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Services</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="services" href="#">Mixing &amp; Stems</a></li><li><a class="hover:text-primary transition-colors" data-path="services" href="#">Analog Mastering</a></li><li><a class="hover:text-primary transition-colors" data-path="services" href="#">Custom Beat Production</a></li></ul></div><div><h4 class="font-title-lg text-title-lg text-on-surface mb-space-md tracking-tight">Support</h4><ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" href="#">Licensing Guide &amp; Rights</a></li><li><a class="hover:text-primary transition-colors" href="#">Studio FAQ</a></li><li><a class="hover:text-primary transition-colors" href="#">Contact Engineering</a></li></ul></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-sm text-body-sm"><p>© 2026 BeatVault Studio, 450 Soundway Ave, Los Angeles, CA</p><div class="flex items-center gap-space-md"><span class="text-primary flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px]">graphic_eq</span>24-Bit / 48kHz Master Grade</span></div></div></div></footer>
+
+<div id="download-package-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"><div class="absolute inset-0" onclick="document.getElementById('download-package-modal').classList.add('hidden')"></div><div class="relative w-full max-w-2xl bg-surface-container-low rounded-xl p-space-lg shadow-2xl flex flex-col gap-space-md z-10 overflow-hidden"><div class="absolute top-0 right-0 w-64 h-32 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div><div class="flex items-start justify-between relative z-10"><div class="flex flex-col gap-1"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[22px]">folder_zip</span><h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Master Delivery Package (.ZIP)</h3></div><p class="font-body-sm text-body-sm text-on-surface-variant">Order #MIX-40982 · After Midnight ft. Elena · Total Archive: <span class="text-primary font-label-numeric font-medium">2.84 GB</span></p></div><button onclick="document.getElementById('download-package-modal').classList.add('hidden')" class="p-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div id="modal-config-view" class="flex flex-col gap-space-md"><div class="flex flex-col gap-space-xs"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Archive Package Contents</span><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="p-space-sm bg-surface-container rounded-lg flex flex-col gap-1"><div class="flex items-center gap-1.5 text-primary"><span class="material-symbols-outlined text-[16px]">album</span><span class="font-title-lg text-[13px] font-semibold text-on-surface">6 Master Prints</span></div><span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">WAV, Club, Apple ADM, Sync Inst, Acapella, MP3</span></div><div class="p-space-sm bg-surface-container rounded-lg flex flex-col gap-1"><div class="flex items-center gap-1.5 text-primary"><span class="material-symbols-outlined text-[16px]">layers</span><span class="font-title-lg text-[13px] font-semibold text-on-surface">6 Multitrack Stems</span></div><span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Zero-aligned 24-bit / 48kHz discrete WAV audio</span></div><div class="p-space-sm bg-surface-container rounded-lg flex flex-col gap-1"><div class="flex items-center gap-1.5 text-primary"><span class="material-symbols-outlined text-[16px]">verified_user</span><span class="font-title-lg text-[13px] font-semibold text-on-surface">Hardware &amp; Seal</span></div><span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Studio Recall PDF &amp; SHA-256 Authenticity</span></div></div></div><div class="flex flex-col gap-space-xs"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Select Download Scope</span><div class="flex flex-col gap-2"><label class="flex items-center justify-between p-space-sm bg-surface-container rounded-lg cursor-pointer hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-space-sm"><input type="radio" name="download-scope" checked="" class="accent-primary-container w-4 h-4 cursor-pointer"><div class="flex flex-col"><span class="font-body-md text-body-md text-on-surface font-medium">Full Studio Vault Archive (.ZIP)</span><span class="font-body-sm text-body-sm text-on-surface-variant">All 6 audio masters, 6 stems, and hardware recall sheet</span></div></div><span class="font-label-numeric text-label-numeric bg-primary/10 text-primary px-2 py-0.5 rounded font-semibold">2.84 GB</span></label><label class="flex items-center justify-between p-space-sm bg-surface-container rounded-lg cursor-pointer hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-space-sm"><input type="radio" name="download-scope" class="accent-primary-container w-4 h-4 cursor-pointer"><div class="flex flex-col"><span class="font-body-md text-body-md text-on-surface font-medium">Audio Masters Only (.ZIP)</span><span class="font-body-sm text-body-sm text-on-surface-variant">Lossless WAV, Club, Apple ADM, Instrumental &amp; MP3</span></div></div><span class="font-label-numeric text-label-numeric bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded">380 MB</span></label><label class="flex items-center justify-between p-space-sm bg-surface-container rounded-lg cursor-pointer hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-space-sm"><input type="radio" name="download-scope" class="accent-primary-container w-4 h-4 cursor-pointer"><div class="flex flex-col"><span class="font-body-md text-body-md text-on-surface font-medium">Multitrack Stems Only (.ZIP)</span><span class="font-body-sm text-body-sm text-on-surface-variant">All 6 zero-aligned stems in 24-bit / 48kHz WAV</span></div></div><span class="font-label-numeric text-label-numeric bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded">2.45 GB</span></label></div></div><div class="p-space-sm bg-surface-container-highest/60 rounded-lg flex flex-col gap-1.5 font-label-numeric text-label-numeric"><div class="flex items-center justify-between text-outline text-[11px]"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">bolt</span> Cloudflare Global Edge CDN · High-Speed SSL Stream</span><span class="text-primary font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Verified Node</span></div><div class="flex items-center justify-between gap-2 bg-surface-container p-1.5 rounded"><span class="truncate text-on-surface-variant text-[11px]">SHA-256: 7f89b431e5f8a02c918a220e8b15d0fa8194cf34ae928b9c...</span><button onclick="navigator.clipboard &amp;&amp; navigator.clipboard.writeText('7f89b431e5f8a02c918a220e8b15d0fa8194cf34ae928b9c02d18721e4a2'); this.textContent = 'Copied! '; setTimeout(() =&gt; { this.textContent = 'Copy SHA'; }, 1500);" class="flex-shrink-0 px-2 py-0.5 rounded bg-surface-container-highest hover:bg-surface-bright text-primary font-body-sm text-[11px] transition-colors">Copy SHA</button></div></div><div class="flex items-center justify-end gap-space-sm pt-space-xs"><button type="button" onclick="document.getElementById('download-package-modal').classList.add('hidden')" class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-md text-body-md transition-colors">Cancel</button><button type="button" id="modal-start-download-btn" onclick="window.triggerLiveDownloadTelemetry &amp;&amp; window.triggerLiveDownloadTelemetry();" class="inline-flex items-center justify-center gap-2 px-space-lg py-space-sm bg-primary-container text-on-primary-fixed font-title-lg text-body-md rounded-lg shadow-[0_0_20px_rgba(0,212,240,0.35)] hover:brightness-110 active:scale-98 transition-all font-semibold"><span class="material-symbols-outlined text-[18px]">download</span><span>Begin Secure Download (2.84 GB)</span></button></div></div><div id="modal-telemetry-view" class="hidden flex flex-col gap-space-md animate-fadeIn"><div class="p-space-md bg-surface-container rounded-xl flex flex-col gap-space-sm"><div class="flex items-center justify-between font-label-numeric text-label-numeric"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary animate-ping"></span><span class="text-primary font-semibold uppercase tracking-wider text-[12px]">Live Encrypted Stream</span></div><div class="flex items-center gap-1.5 text-on-surface font-semibold text-[15px]"><span id="telemetry-percent">68%</span><span class="text-outline font-normal text-[12px]">(<span id="telemetry-transferred">1.93 GB</span> / 2.84 GB)</span></div></div><div class="relative w-full h-3 bg-surface-container-highest rounded-full overflow-hidden"><div id="telemetry-progress-bar" class="h-full bg-gradient-to-r from-secondary-fixed via-primary-container to-primary rounded-full shadow-[0_0_16px_rgba(0,212,240,0.38)] transition-all duration-300" style="width: 68%"></div><div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-pulse pointer-events-none"></div></div><div class="flex items-center justify-between text-[11px] font-label-numeric text-outline"><span>Streaming Chunk 492 / 720</span><span id="telemetry-eta" class="text-primary font-medium flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">schedule</span> ~11s remaining</span></div></div><div class="grid grid-cols-2 sm:grid-cols-3 gap-2"><div class="bg-surface-container p-space-sm rounded-lg flex flex-col gap-1"><span class="text-[10px] uppercase font-label-sm text-outline tracking-wider">Transfer Rate</span><div class="flex items-baseline gap-1 font-label-numeric"><span id="telemetry-speed" class="text-headline-sm font-semibold text-primary">84.2</span><span class="text-[11px] text-on-surface-variant font-medium">MB/s</span></div><span class="text-[10px] text-outline truncate">Edge Direct Stream</span></div><div class="bg-surface-container p-space-sm rounded-lg flex flex-col gap-1"><span class="text-[10px] uppercase font-label-sm text-outline tracking-wider">Active Node &amp; Protocol</span><div class="flex items-center gap-1 text-[13px] font-label-numeric text-on-surface font-semibold truncate"><span class="material-symbols-outlined text-[14px] text-primary">hub</span><span>LAX-04 (HTTP/3)</span></div><span class="text-[10px] text-outline truncate">QUIC 0-RTT Verified</span></div><div class="col-span-2 sm:col-span-1 bg-surface-container p-space-sm rounded-lg flex flex-col gap-1"><span class="text-[10px] uppercase font-label-sm text-outline tracking-wider">Integrity Digest</span><div class="flex items-center gap-1 text-[13px] font-label-numeric text-primary font-semibold truncate"><span class="material-symbols-outlined text-[14px]">verified</span><span>SHA-256 Passed</span></div><span class="text-[10px] text-outline truncate">CRC32 Multi-Block Match</span></div></div><div class="flex items-center justify-between p-space-sm bg-surface-container-highest/60 rounded-lg"><label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked="" class="w-4 h-4 accent-primary-container rounded cursor-pointer"><span class="font-body-sm text-[12px] text-on-surface-variant">Open folder when archive extraction finishes</span></label><span class="font-label-numeric text-[11px] text-primary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">volume_up</span> Audio chime</span></div><div class="flex items-center justify-between pt-space-xs"><button type="button" id="telemetry-pause-btn" onclick="window.toggleDownloadPause &amp;&amp; window.toggleDownloadPause(this);" class="inline-flex items-center gap-1.5 px-space-md py-space-sm bg-surface-container-high hover:bg-surface-bright text-on-surface rounded-lg font-body-md text-body-md transition-colors"><span class="material-symbols-outlined text-[18px]">pause</span><span>Pause Stream</span></button><div class="flex items-center gap-2"><button type="button" onclick="window.resetDownloadModalView &amp;&amp; window.resetDownloadModalView();" class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-md text-body-md transition-colors">Cancel Stream</button><button type="button" onclick="document.getElementById('download-package-modal').classList.add('hidden');" class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-primary font-body-md text-body-md transition-colors">Run in Background</button></div></div></div></div></div><script>
+window.triggerLiveDownloadTelemetry = function() {
+  const configView = document.getElementById('modal-config-view');
+  const telemetryView = document.getElementById('modal-telemetry-view');
+  if (configView) configView.classList.add('hidden');
+  if (telemetryView) telemetryView.classList.remove('hidden');
+
+  let pct = 68;
+  let currentGB = 1.93;
+  const totalGB = 2.84;
+  const bar = document.getElementById('telemetry-progress-bar');
+  const pctEl = document.getElementById('telemetry-percent');
+  const transEl = document.getElementById('telemetry-transferred');
+  const speedEl = document.getElementById('telemetry-speed');
+  const etaEl = document.getElementById('telemetry-eta');
+
+  if (window._telemetryInterval) clearInterval(window._telemetryInterval);
+  window._telemetryPaused = false;
+
+  window._telemetryInterval = setInterval(() => {
+    if (window._telemetryPaused) return;
+    if (pct < 100) {
+      pct += 2;
+      if (pct > 100) pct = 100;
+      currentGB = ((pct / 100) * totalGB).toFixed(2);
+      const remainingSec = Math.max(0, Math.round((100 - pct) * 0.35));
+      const speed = (80 + Math.random() * 8.5).toFixed(1);
+      
+      if (bar) bar.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (transEl) transEl.textContent = currentGB + ' GB';
+      if (speedEl) speedEl.textContent = speed;
+      if (etaEl) etaEl.innerHTML = '<span class="material-symbols-outlined text-[13px]">schedule</span> ~' + remainingSec + 's remaining';
+    } else {
+      clearInterval(window._telemetryInterval);
+      if (etaEl) etaEl.innerHTML = '<span class="material-symbols-outlined text-[14px] text-primary">check_circle</span> Archive Completed & Verified';
+      const pauseBtn = document.getElementById('telemetry-pause-btn');
+      if (pauseBtn) pauseBtn.disabled = true;
+    }
+  }, 400);
+};
+
+window.toggleDownloadPause = function(btn) {
+  window._telemetryPaused = !window._telemetryPaused;
+  const icon = btn.querySelector('.material-symbols-outlined');
+  const label = btn.querySelector('span:last-child');
+  if (window._telemetryPaused) {
+    if (icon) icon.textContent = 'play_arrow';
+    if (label) label.textContent = 'Resume Stream';
+  } else {
+    if (icon) icon.textContent = 'pause';
+    if (label) label.textContent = 'Pause Stream';
+  }
+};
+
+window.resetDownloadModalView = function() {
+  if (window._telemetryInterval) clearInterval(window._telemetryInterval);
+  const configView = document.getElementById('modal-config-view');
+  const telemetryView = document.getElementById('modal-telemetry-view');
+  if (configView) configView.classList.remove('hidden');
+  if (telemetryView) telemetryView.classList.add('hidden');
+};
+</script></body></html>
