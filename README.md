@@ -29,5 +29,7 @@ npm install
 npm run build   # regenerates ../public from ../design/stitch-export
 ```
 
-## Deploy (Cloudflare Pages)
-Connect this repo → Framework preset: **None** → Build command: *(empty)* → Output directory: **`public`**.
+## Deploy (Cloudflare Workers)
+Deployed as the static-assets Worker `beatvault-demo` (custom domain beats-demo.damianlonare.com).
+`wrangler.jsonc` tells Cloudflare to publish only `public/`, so builds from Git use the same files
+as a manual upload. Build command: *(empty)* · Deploy command: `npx wrangler deploy`.

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Static-assets Worker: serve only the built site in ./public
+  // (the repo root also holds design/ and tools/, which must not be published).
+  "name": "beatvault-demo",
+  "compatibility_date": "2026-11-13",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
