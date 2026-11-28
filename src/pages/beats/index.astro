@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import BeatCard from '../../components/BeatCard.astro';
+import { getBeats } from '../../lib/beats';
+import { genres } from '../../site.config';
+
+const beats = await getBeats();
+const present = Object.entries(genres).filter(([g]) => beats.some((b) => b.data.genre === g));
+---
+<Base title="Beats" description="Catálogo de beats gratis de Prod By Lonare: trap, reggaetón, lo-fi e indie.">
+  <section class="mx-auto max-w-6xl px-5 py-12">
+    <h1 class="text-4xl font-bold">Beats</h1>
+    <p class="mt-2 text-on-surface-variant">Todos se descargan gratis con tu correo.</p>
+
+    {present.length > 1 && (
+      <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filtrar por género">
+        <button type="button" data-genre="" aria-pressed="true" class="filter rounded-full border border-outline-variant px-4 py-1.5 text-sm">Todos</button>
+        {present.map(([g, label]) => (
+          <button type="button" data-genre={g} aria-pressed="false" class="filter rounded-full border border-outline-variant px-4 py-1.5 text-sm">{label}</button>
+        ))}
+      </div>
+    )}
+
+    {beats.length
+      ? <div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+          {beats.map((beat) => <div data-beat-genre={beat.data.genre}><BeatCard beat={beat} /></div>)}
+        </div>
+      : <p class="mt-8 text-on-surface-variant">Todavía no hay beats publicados.</p>}
+  </section>
+</Base>
+
+<style>
+  .filter[aria-pressed='true'] {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const cards = document.querySelectorAll<HTMLElement>('[data-beat-genre]');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const genre = btn.dataset.genre;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      cards.forEach((c) => (c.hidden = Boolean(genre) && c.dataset.beatGenre !== genre));
+    }),
+  );
+</script>

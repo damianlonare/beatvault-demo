@@ -1,0 +1,11 @@
+---
+// Plain <audio> for the tagged preview: works without JavaScript and on every phone.
+interface Props {
+  src?: string;
+  title: string;
+}
+const { src, title } = Astro.props;
+---
+{src
+  ? <audio controls preload="none" src={src} class="w-full" aria-label={`Vista previa de ${title}`}></audio>
+  : <p class="text-sm text-on-surface-variant">La vista previa de este beat todavía no está lista.</p>}

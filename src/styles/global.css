@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Studio Obsidian tokens, from design/stitch-export/.../studio_obsidian/DESIGN.md */
+@theme {
+  --color-surface: #121414;
+  --color-surface-low: #1a1c1c;
+  --color-surface-container: #1f2020;
+  --color-surface-high: #292a2a;
+  --color-surface-highest: #343535;
+  --color-on-surface: #e3e2e2;
+  --color-on-surface-variant: #bac9cd;
+  --color-outline: #859397;
+  --color-outline-variant: #3c494c;
+  --color-primary: #8cebff;
+  --color-primary-container: #00d4f0;
+  --color-on-primary: #00363e;
+  --color-secondary: #a0c9ff;
+  --color-tertiary: #ffd4cb;
+  --color-error: #ffb4ab;
+
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-DEFAULT: 0.5rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-primary,
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-semibold transition;
+  }
+  .btn-primary {
+    @apply bg-primary-container text-on-primary hover:bg-primary;
+  }
+  .btn-ghost {
+    @apply border border-outline-variant text-on-surface hover:border-primary hover:text-primary;
+  }
+  .card {
+    @apply rounded-xl border border-outline-variant bg-surface-low;
+  }
+  .prose-legal h2 {
+    @apply mt-8 mb-2 text-xl font-semibold;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    @apply text-on-surface-variant leading-relaxed;
+  }
+  .prose-legal ul {
+    @apply list-disc pl-6 space-y-1;
+  }
+}

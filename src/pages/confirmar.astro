@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Revisa tu correo" noindex>
+  <section class="mx-auto max-w-xl px-5 py-20 text-center">
+    <h1 class="text-4xl font-bold">Revisa tu correo</h1>
+    <p class="mt-4 text-lg text-on-surface-variant">
+      Te enviamos un enlace. Ábrelo para confirmar tu correo y descargar el beat.
+    </p>
+    <ul class="card mt-8 space-y-2 p-5 text-left text-sm text-on-surface-variant">
+      <li>¿No llega? Busca en <strong class="text-on-surface">Spam</strong> o <strong class="text-on-surface">Promociones</strong>.</li>
+      <li>El enlace funciona durante 24 horas.</li>
+      <li>¿Escribiste mal tu correo? <a href="/beats/" class="underline hover:text-primary">Vuelve a intentarlo</a>.</li>
+    </ul>
+  </section>
+</Base>

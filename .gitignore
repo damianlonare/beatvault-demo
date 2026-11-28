@@ -1,5 +1,6 @@
 node_modules/
-tools/*/page.html
-tools/*/tailwind.config.js
-tools/*/in.css
 .DS_Store
+dist/
+.astro/
+.wrangler/
+.dev.vars

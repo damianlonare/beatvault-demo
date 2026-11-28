@@ -1,0 +1,73 @@
+---
+// The free-download "payment": a confirmed email.
+// Works without JavaScript: the form posts to the Worker, which answers with a redirect.
+import { site } from '../site.config';
+
+interface Props {
+  beat: string; // beat slug
+  source?: 'web' | 'discord' | 'whatsapp';
+}
+const { beat, source = 'web' } = Astro.props;
+---
+<form method="post" action="/api/subscribe" class="card space-y-4 p-5" id="descargar">
+  <div>
+    <h2 class="text-xl font-semibold">Descárgalo gratis</h2>
+    <p class="mt-1 text-sm text-on-surface-variant">
+      Te mandamos el enlace de descarga a tu correo. Solo tienes que confirmarlo.
+    </p>
+  </div>
+
+  <input type="hidden" name="beat" value={beat} />
+  <input type="hidden" name="source" value={source} />
+
+  <label class="block">
+    <span class="text-sm font-medium">Tu correo</span>
+    <input
+      type="email"
+      name="email"
+      required
+      autocomplete="email"
+      inputmode="email"
+      placeholder="tu@correo.com"
+      class="mt-1 w-full rounded-lg border border-outline-variant bg-surface px-4 py-3 text-on-surface placeholder:text-outline focus:border-primary focus:outline-none"
+    />
+  </label>
+
+  <label class="flex items-start gap-3 text-sm">
+    <input type="checkbox" name="marketing" class="mt-1 size-4 accent-primary-container" />
+    <span>Envíame beats nuevos y ofertas. Puedes darte de baja cuando quieras.</span>
+  </label>
+
+  <label class="flex items-start gap-3 text-sm">
+    <input type="checkbox" name="terms" required class="mt-1 size-4 accent-primary-container" />
+    <span>
+      Acepto la <a href="/licencia-gratis/" class="underline hover:text-primary">licencia gratis</a> y el
+      <a href="/aviso-de-privacidad/" class="underline hover:text-primary">aviso de privacidad</a>.
+    </span>
+  </label>
+
+  <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-theme="dark" data-language="es"></div>
+
+  <p id="gate-error" role="alert" hidden class="text-sm text-error"></p>
+
+  <button type="submit" class="btn-primary w-full">Enviarme el beat</button>
+</form>
+
+<script is:inline>
+  // The page is static, so the Worker's ?error=... is read in the browser.
+  (() => {
+    const messages = {
+      email: 'Revisa tu correo: parece que tiene un error.',
+      captcha: 'No pudimos verificar que eres humano. Inténtalo de nuevo.',
+      terms: 'Necesitas aceptar la licencia y el aviso de privacidad.',
+      beat: 'Este beat ya no está disponible para descarga gratis.',
+      server: 'Algo salió mal. Inténtalo de nuevo en un momento.',
+    };
+    const code = new URLSearchParams(location.search).get('error');
+    const el = document.getElementById('gate-error');
+    if (code && el) {
+      el.textContent = messages[code] || messages.server;
+      el.hidden = false;
+    }
+  })();
+</script>

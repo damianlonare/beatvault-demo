@@ -1,12 +1,44 @@
 {
-  "$schema": "https://unpkg.com/wrangler/config-schema.json",
-  // Static-assets Worker: serve only the built site in ./public
-  // (the repo root also holds design/ and tools/, which must not be published).
-  "name": "beatvault-demo",
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Real store. The old showcase stays deployed as the separate "beatvault-demo" Worker
+  // (tag v1-demo), so this new name never overwrites it.
+  "name": "prodbylonare-store",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-13",
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
-  }
+    "not_found_handling": "404-page",
+    // Only /api/* runs the Worker; every other path is a static file.
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "beatvault",
+      "database_id": "REPLACE_WITH_ID_FROM_wrangler_d1_create",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BEATS",
+      "bucket_name": "prodbylonare-beats"
+    }
+  ],
+  "vars": {
+    "SITE_URL": "https://beats.damianlonare.com",
+    "EMAIL_FROM": "Prod By Lonare <beats@damianlonare.com>",
+    "CONTACT_ADDRESS": "Monterrey, Nuevo León, México",
+    "DISCORD_CLIENT_ID": "",
+    "DISCORD_GUILD_ID": "",
+    "DISCORD_VERIFIED_ROLE_ID": "",
+    "DISCORD_PUBLIC_KEY": "",
+    "BREVO_LIST_ID": ""
+  },
+  "observability": { "enabled": true }
+  // Secrets (set with `npx wrangler secret put NAME`, never commit them):
+  //   RESEND_API_KEY, TURNSTILE_SECRET, BREVO_API_KEY,
+  //   DISCORD_CLIENT_SECRET, DISCORD_BOT_TOKEN
 }

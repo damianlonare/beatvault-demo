@@ -1,0 +1,20 @@
+---
+import { site } from '../site.config';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+<section class:list={['grid gap-4 sm:grid-cols-2', !compact && 'mt-2']}>
+  <div class="card p-5">
+    <h3 class="text-lg font-semibold">Discord</h3>
+    <p class="mt-1 text-sm text-on-surface-variant">Stems, beats antes que nadie y sesiones de retroalimentación de tus canciones.</p>
+    <a href={site.discordInvite} class="btn-ghost mt-4">Entrar al servidor</a>
+  </div>
+  <div class="card p-5">
+    <h3 class="text-lg font-semibold">Canal de WhatsApp</h3>
+    <p class="mt-1 text-sm text-on-surface-variant">Te avisamos de cada beat nuevo. Solo avisos, nada de spam.</p>
+    <a href={site.whatsappChannel} class="btn-ghost mt-4">Seguir el canal</a>
+  </div>
+</section>
