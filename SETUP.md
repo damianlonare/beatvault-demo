@@ -9,7 +9,7 @@ until its variables are filled in, `/api/discord/*` simply answers "not configur
 npx wrangler login
 npx wrangler d1 create beatvault                 # copy the database_id into wrangler.jsonc
 npx wrangler r2 bucket create prodbylonare-beats # keep this bucket PRIVATE (no public access)
-npm run db:migrate                               # creates the tables in the remote D1
+npm run db:migrate                               # creates the tables in the remote D1 (runs every file in migrations/)
 ```
 
 In the Cloudflare dashboard, add the custom domain **beats.damianlonare.com** to the `prodbylonare-store` Worker
@@ -29,7 +29,7 @@ Dashboard → Turnstile → Add widget for your domain.
 
 ## 4. Before launch
 
-- [ ] Fill every `[bracketed]` value in `src/pages/aviso-de-privacidad.astro` and have the text reviewed.
+- [ ] Fill every `[bracketed]` value in `src/views/Privacy.astro` (Spanish and English) and have the text reviewed.
 - [ ] Set `contactEmail`, `discordInvite` and `whatsappChannel` in `src/site.config.ts`.
 - [ ] Add your first real beats (see README) and remove `draft: true`.
 - [ ] `npm run deploy`, then test the whole flow with your own email on phone and desktop.
@@ -37,16 +37,16 @@ Dashboard → Turnstile → Add widget for your domain.
 
 ## 5. Brevo (welcome series and newsletters)
 
-1. Create a contact list (e.g. "Beats gratis") and a contact attribute **GENEROS** (text).
+1. Create a contact list (e.g. "Beats gratis") and two text contact attributes: **GENEROS** and **IDIOMA** (`es` or `en`).
 2. Set `BREVO_LIST_ID` in `wrangler.jsonc` and `npx wrangler secret put BREVO_API_KEY`.
-3. In Automations, start the 5-email welcome series when a contact is added to that list.
+3. In Automations, start the 5-email welcome series when a contact is added to that list, with a condition on **IDIOMA** so Spanish and English contacts get their own version.
 
 Only people who ticked "Envíame beats nuevos y ofertas" are sent to Brevo.
 
 ## 6. Discord
 
 1. Discord Developer Portal → New Application. Under **Bot**, create the bot and copy its token.
-2. **OAuth2** → add the redirect `https://beats.damianlonare.com/api/discord/callback`.
+2. **OAuth2** → add the redirect `https://beats.damianlonare.com/api/discord/callback` (one URL serves both languages).
 3. Invite the bot to your server with the **Manage Roles** permission, and drag its role **above** the Verificado role.
 4. Fill `DISCORD_CLIENT_ID`, `DISCORD_GUILD_ID`, `DISCORD_VERIFIED_ROLE_ID`, `DISCORD_PUBLIC_KEY` in `wrangler.jsonc`, then:
    `npx wrangler secret put DISCORD_CLIENT_SECRET` and `npx wrangler secret put DISCORD_BOT_TOKEN`.

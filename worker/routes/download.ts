@@ -1,7 +1,9 @@
 import type { Env } from '../env';
 import { getFreeBeat } from '../lib/beats';
 import { redirect } from '../lib/http';
+import { getSubscriberById } from '../lib/subscribers';
 import { findToken } from '../lib/tokens';
+import { path } from '../../src/i18n/routes';
 
 /**
  * GET /api/download?t= — streams the beat from the private R2 bucket.
@@ -11,15 +13,16 @@ import { findToken } from '../lib/tokens';
 export async function download(request: Request, env: Env, channel: 'web' | 'discord' = 'web'): Promise<Response> {
   const raw = new URL(request.url).searchParams.get('t');
   const token = await findToken(env, raw, 'download');
-  if (!token || !token.beat_slug) return redirect(env, '/descarga/');
+  if (!token || !token.beat_slug) return redirect(env, path('es', 'download'));
+  const lang = (await getSubscriberById(env, token.subscriber_id))?.lang ?? 'es';
 
   const beat = await getFreeBeat(env, token.beat_slug);
-  if (!beat) return redirect(env, '/beats/?error=beat');
+  if (!beat) return redirect(env, `${path(lang, 'beats')}?error=beat`);
 
   const object = await env.BEATS.get(beat.file);
   if (!object) {
     console.error('Missing R2 object', beat.file);
-    return redirect(env, '/descarga/');
+    return redirect(env, path(lang, 'download'));
   }
 
   await env.DB.prepare('INSERT INTO downloads (subscriber_id, beat_slug, channel) VALUES (?, ?, ?)')

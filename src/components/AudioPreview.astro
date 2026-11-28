@@ -1,11 +1,16 @@
 ---
 // Plain <audio> for the tagged preview: works without JavaScript and on every phone.
+import type { Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+
 interface Props {
   src?: string;
   title: string;
+  lang: Lang;
 }
-const { src, title } = Astro.props;
+const { src, title, lang } = Astro.props;
+const t = useT(lang);
 ---
 {src
-  ? <audio controls preload="none" src={src} class="w-full" aria-label={`Vista previa de ${title}`}></audio>
-  : <p class="text-sm text-on-surface-variant">La vista previa de este beat todavía no está lista.</p>}
+  ? <audio controls preload="none" src={src} class="w-full" aria-label={`${t.beat.previewLabel} ${title}`}></audio>
+  : <p class="text-sm text-on-surface-variant">{t.beat.previewMissing}</p>}

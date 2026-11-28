@@ -1,12 +1,20 @@
 ---
 import { site } from '../site.config';
+import { path, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang).licenseNotice;
 ---
 <aside class="card p-5 text-sm">
-  <h3 class="font-semibold">Licencia gratis</h3>
+  <h3 class="font-semibold">{t.title}</h3>
   <ul class="mt-2 list-disc space-y-1 pl-5 text-on-surface-variant">
-    <li>Úsalo en canciones y videos <strong class="text-on-surface">sin fines de lucro</strong>.</li>
-    <li>Da crédito: <strong class="text-on-surface">“{site.credit}”</strong> en el título o la descripción.</li>
-    <li>¿Vas a monetizar tu canción? Necesitarás una licencia de pago. Escríbenos.</li>
+    <li>{t.nonProfitBefore} <strong class="text-on-surface">{t.nonProfit}</strong>.</li>
+    <li>{t.credit} <strong class="text-on-surface">“{site.credit}”</strong> {t.creditAfter}</li>
+    <li>{t.paid}</li>
   </ul>
-  <a href="/licencia-gratis/" class="mt-3 inline-block underline hover:text-primary">Leer la licencia completa</a>
+  <a href={path(lang, 'freeLicense')} class="mt-3 inline-block underline hover:text-primary">{t.readFull}</a>
 </aside>

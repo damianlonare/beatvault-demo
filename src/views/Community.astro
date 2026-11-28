@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import CommunityCTA from '../components/CommunityCTA.astro';
+import type { Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang).community;
+const messages = t.status;
+---
+<Base lang={lang} title={t.title} description={t.description} route="community">
+  <section class="mx-auto max-w-3xl px-5 py-12">
+    <h1 class="text-4xl font-bold">{t.title}</h1>
+    <p class="mt-3 text-lg text-on-surface-variant">{t.intro}</p>
+
+    <p id="status" role="status" hidden class="card mt-6 p-4"></p>
+
+    <div class="mt-8"><CommunityCTA lang={lang} /></div>
+
+    <div class="card mt-8 p-6">
+      <h2 class="text-xl font-semibold">{t.unlockTitle}</h2>
+      <ol class="mt-3 list-decimal space-y-1 pl-5 text-on-surface-variant">
+        {t.unlockSteps.map((step) => <li>{step}</li>)}
+      </ol>
+      <a href={`/api/discord/login?lang=${lang}`} class="btn-primary mt-5">{t.verify}</a>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ messages }}>
+  const code = new URLSearchParams(location.search).get('estado');
+  const el = document.getElementById('status');
+  if (code && el) {
+    el.textContent = messages[code] || messages.error;
+    el.hidden = false;
+  }
+</script>

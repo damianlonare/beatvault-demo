@@ -12,11 +12,13 @@ const commands = [
   {
     name: 'descargar',
     description: 'Recibe un enlace privado para descargar un beat gratis',
+    description_localizations: { 'en-US': 'Get a private link to download a free beat', 'en-GB': 'Get a private link to download a free beat' },
     options: [
       {
         type: 3, // STRING
         name: 'beat',
         description: 'Nombre corto del beat (el final de su enlace en la web)',
+        description_localizations: { 'en-US': "The beat's short name (the end of its link on the website)", 'en-GB': "The beat's short name (the end of its link on the website)" },
         required: true,
       },
     ],

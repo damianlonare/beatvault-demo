@@ -3,9 +3,11 @@ import { getBeatIndex, getFreeBeat } from '../lib/beats';
 import { getCookie, inHours, json, redirect, text } from '../lib/http';
 import { getSubscriberByEmail } from '../lib/subscribers';
 import { issueToken } from '../lib/tokens';
+import { isLang, path, type Lang } from '../../src/i18n/routes';
 
 const API = 'https://discord.com/api/v10';
 const STATE_COOKIE = 'discord_state';
+const LANG_COOKIE = 'discord_lang';
 
 function configured(env: Env): boolean {
   return Boolean(
@@ -17,8 +19,10 @@ function configured(env: Env): boolean {
 const callbackUrl = (env: Env) => `${env.SITE_URL}/api/discord/callback`;
 
 /** GET /api/discord/login — sends the person to Discord to authorize. */
-export function discordLogin(_request: Request, env: Env): Response {
-  if (!configured(env)) return text('Discord todavía no está configurado.', 503);
+export function discordLogin(request: Request, env: Env): Response {
+  if (!configured(env)) return text('Discord todavía no está configurado / Discord is not set up yet.', 503);
+  const langParam = new URL(request.url).searchParams.get('lang');
+  const lang: Lang = isLang(langParam) ? langParam : 'es';
   const state = crypto.randomUUID();
   const url = new URL('https://discord.com/oauth2/authorize');
   url.search = new URLSearchParams({
@@ -29,9 +33,10 @@ export function discordLogin(_request: Request, env: Env): Response {
     state,
     prompt: 'none',
   }).toString();
-  return redirect(env, url.toString(), {
-    'Set-Cookie': `${STATE_COOKIE}=${state}; Path=/api/discord; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
-  });
+  const headers = new Headers({ Location: url.toString() });
+  headers.append('Set-Cookie', `${STATE_COOKIE}=${state}; Path=/api/discord; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+  headers.append('Set-Cookie', `${LANG_COOKIE}=${lang}; Path=/api/discord; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+  return new Response(null, { status: 303, headers });
 }
 
 /**
@@ -39,10 +44,12 @@ export function discordLogin(_request: Request, env: Env): Response {
  * (matched by the Discord account's verified email) and gives the Verificado role.
  */
 export async function discordCallback(request: Request, env: Env): Promise<Response> {
-  if (!configured(env)) return text('Discord todavía no está configurado.', 503);
+  if (!configured(env)) return text('Discord todavía no está configurado / Discord is not set up yet.', 503);
   const params = new URL(request.url).searchParams;
+  const langCookie = getCookie(request, LANG_COOKIE);
+  const lang: Lang = isLang(langCookie) ? langCookie : 'es';
   const clearState = { 'Set-Cookie': `${STATE_COOKIE}=; Path=/api/discord; Max-Age=0` };
-  const done = (estado: string) => redirect(env, `/comunidad/?estado=${estado}`, clearState);
+  const done = (estado: string) => redirect(env, `${path(lang, 'community')}?estado=${estado}`, clearState);
 
   const code = params.get('code');
   const state = params.get('state');
@@ -83,7 +90,7 @@ export async function discordCallback(request: Request, env: Env): Promise<Respo
 
   const roleRes = await fetch(
     `${API}/guilds/${env.DISCORD_GUILD_ID}/members/${user.id}/roles/${env.DISCORD_VERIFIED_ROLE_ID}`,
-    { method: 'PUT', headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}`, 'X-Audit-Log-Reason': 'Correo verificado en el sitio' } },
+    { method: 'PUT', headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}`, 'X-Audit-Log-Reason': 'Verified email on the website' } },
   );
   if (!roleRes.ok) {
     console.error('Role assignment failed', roleRes.status, await roleRes.text());
@@ -112,10 +119,28 @@ async function verifySignature(request: Request, body: string, publicKey: string
   }
 }
 
+const botText = {
+  es: {
+    unknown: 'No conozco ese comando.',
+    verifyFirst: (url: string) => `Primero verifica tu cuenta: ${url}`,
+    notFound: (list: string) => `No encontré ese beat. Disponibles: ${list}`,
+    none: 'Todavía no hay beats gratis.',
+    link: (title: string, url: string) => `Aquí está **${title}** (válido 24 horas): ${url}`,
+  },
+  en: {
+    unknown: "I don't know that command.",
+    verifyFirst: (url: string) => `Verify your account first: ${url}`,
+    notFound: (list: string) => `I couldn't find that beat. Available: ${list}`,
+    none: 'No free beats yet.',
+    link: (title: string, url: string) => `Here is **${title}** (valid for 24 hours): ${url}`,
+  },
+} as const;
+
 const reply = (content: string) => json({ type: 4, data: { content, flags: 64 } }); // 64 = only the caller sees it
 
 interface Interaction {
   type: number;
+  locale?: string; // the user's Discord language, e.g. 'es-ES' or 'en-US'
   data?: { name: string; options?: { name: string; value: string }[] };
   member?: { user: { id: string } };
   user?: { id: string };
@@ -123,28 +148,32 @@ interface Interaction {
 
 /** POST /api/discord/interactions — Discord's Interactions Endpoint URL. */
 export async function discordInteractions(request: Request, env: Env): Promise<Response> {
-  if (!configured(env)) return text('Discord todavía no está configurado.', 503);
+  if (!configured(env)) return text('Discord todavía no está configurado / Discord is not set up yet.', 503);
   const body = await request.text();
   if (!(await verifySignature(request, body, env.DISCORD_PUBLIC_KEY!))) return text('Firma inválida', 401);
 
   const interaction = JSON.parse(body) as Interaction;
   if (interaction.type === 1) return json({ type: 1 }); // PING
 
-  if (interaction.type !== 2 || interaction.data?.name !== 'descargar') return reply('No conozco ese comando.');
+  // Reply in the user's Discord language: Spanish for es-*, English otherwise.
+  const lang: Lang = interaction.locale?.startsWith('es') ? 'es' : 'en';
+  const m = botText[lang];
+
+  if (interaction.type !== 2 || interaction.data?.name !== 'descargar') return reply(m.unknown);
 
   const discordId = interaction.member?.user.id ?? interaction.user?.id;
   const sub = discordId
     ? await env.DB.prepare("SELECT id FROM subscribers WHERE discord_id = ? AND status = 'confirmed'").bind(discordId).first<{ id: number }>()
     : null;
-  if (!sub) return reply(`Primero verifica tu cuenta: ${env.SITE_URL}/comunidad/`);
+  if (!sub) return reply(m.verifyFirst(`${env.SITE_URL}${path(lang, 'community')}`));
 
   const slug = interaction.data.options?.find((o) => o.name === 'beat')?.value?.trim().toLowerCase() ?? '';
   const beat = await getFreeBeat(env, slug);
   if (!beat) {
     const available = Object.entries(await getBeatIndex(env)).filter(([, b]) => b.free).map(([s]) => `\`${s}\``);
-    return reply(available.length ? `No encontré ese beat. Disponibles: ${available.join(', ')}` : 'Todavía no hay beats gratis.');
+    return reply(available.length ? m.notFound(available.join(', ')) : m.none);
   }
 
   const t = await issueToken(env, sub.id, 'download', { beatSlug: beat.slug, expiresAt: inHours(24) });
-  return reply(`Aquí está **${beat.title}** (válido 24 horas): ${env.SITE_URL}/api/discord/download?t=${t}`);
+  return reply(m.link(beat.title, `${env.SITE_URL}/api/discord/download?t=${t}`));
 }

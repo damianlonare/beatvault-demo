@@ -11,6 +11,7 @@ export interface Subscriber {
   genres: string;
   discord_id: string | null;
   confirmed_at: string | null;
+  lang: 'es' | 'en';
 }
 
 export function getSubscriberById(env: Env, id: number) {
