@@ -3,7 +3,7 @@
 Free beats in exchange for a confirmed email, plus a Discord vault and a WhatsApp alerts channel.
 Built with Astro (static pages) and one Cloudflare Worker (`/api/*`), D1 for data and R2 for the beat files.
 
-> The old clickable BeatVault showcase lives at tag **`v1-demo`** and stays deployed as the separate
+> The old clickable BeatVault showcase lives on the **`demo`** branch and stays deployed as the separate
 > `beatvault-demo` Worker (beats-demo.damianlonare.com). This branch deploys a new Worker, `prodbylonare-store`.
 
 ## How the funnel works

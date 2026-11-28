@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   // Real store. The old showcase stays deployed as the separate "beatvault-demo" Worker
-  // (tag v1-demo), so this new name never overwrites it.
+  // (branch "demo"), so this new name never overwrites it.
   "name": "prodbylonare-store",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-13",
