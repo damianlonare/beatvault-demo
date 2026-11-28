@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import { site } from '../site.config';
+import { langs, path, type Lang, type RouteKey } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  /** Which page this is, so the switcher and hreflang links point at its other-language version. */
+  route?: RouteKey;
+  slug?: string;
+  noindex?: boolean;
+  turnstile?: boolean; // load the Turnstile script (pages with the email gate)
+}
+
+const { lang, title, route, slug, noindex = false, turnstile = false } = Astro.props;
+const t = useT(lang);
+const description = Astro.props.description ?? t.meta.description;
+const fullTitle = title === site.name ? `${site.name} · ${t.meta.tagline}` : `${title} · ${site.name}`;
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const current = Astro.url.pathname;
+const nav = [
+  { href: path(lang, 'beats'), label: t.nav.beats },
+  { href: path(lang, 'services'), label: t.nav.services },
+  { href: path(lang, 'community'), label: t.nav.community },
+];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={new URL(current, Astro.site)} />
+    {route && langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(path(l, route, slug), Astro.site)} />)}
+    {route && <link rel="alternate" hreflang="x-default" href={new URL(path('es', route, slug), Astro.site)} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_MX' : 'en_US'} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet" />
+    {turnstile && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="border-b border-outline-variant">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
+        <a href={path(lang, 'home')} class="font-display text-lg font-bold tracking-tight">{site.name}</a>
+        <div class="flex items-center gap-5 text-sm">
+          <nav aria-label={t.nav.main} class="flex gap-5">
+            {nav.map((item) => (
+              <a href={item.href} class:list={['hover:text-primary', current.startsWith(item.href) && 'text-primary']}>{item.label}</a>
+            ))}
+          </nav>
+          <a
+            href={path(other, route ?? 'home', slug)}
+            hreflang={other}
+            lang={other}
+            aria-label={t.nav.switchLabel}
+            class="rounded-full border border-outline-variant px-3 py-1 text-xs font-semibold hover:border-primary hover:text-primary"
+          >{other.toUpperCase()}</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-outline-variant text-sm text-on-surface-variant">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 sm:flex-row sm:justify-between">
+        <p>© {new Date().getFullYear()} {site.name} · Monterrey, N.L.</p>
+        <nav aria-label={t.nav.footer} class="flex flex-wrap gap-4">
+          <a href={path(lang, 'freeLicense')} class="hover:text-primary">{t.legal.freeLicense}</a>
+          <a href={path(lang, 'privacy')} class="hover:text-primary">{t.legal.privacy}</a>
+          <a href={site.links} class="hover:text-primary">{t.nav.links}</a>
+          <a href={path(other, route ?? 'home', slug)} hreflang={other} lang={other} class="hover:text-primary">{t.nav.switchTo}</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

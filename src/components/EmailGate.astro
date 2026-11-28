@@ -1,0 +1,68 @@
+---
+// The free-download "payment": a confirmed email.
+// Works without JavaScript: the form posts to the Worker, which answers with a redirect.
+import { site } from '../site.config';
+import { path, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+
+interface Props {
+  beat: string; // beat slug
+  lang: Lang;
+  source?: 'web' | 'discord' | 'whatsapp';
+}
+const { beat, lang, source = 'web' } = Astro.props;
+const t = useT(lang);
+const errors = t.gate.errors;
+---
+<form method="post" action="/api/subscribe" class="card space-y-4 p-5" id="descargar">
+  <div>
+    <h2 class="text-xl font-semibold">{t.gate.title}</h2>
+    <p class="mt-1 text-sm text-on-surface-variant">{t.gate.intro}</p>
+  </div>
+
+  <input type="hidden" name="beat" value={beat} />
+  <input type="hidden" name="source" value={source} />
+  <input type="hidden" name="lang" value={lang} />
+
+  <label class="block">
+    <span class="text-sm font-medium">{t.gate.email}</span>
+    <input
+      type="email"
+      name="email"
+      required
+      autocomplete="email"
+      inputmode="email"
+      placeholder={t.gate.placeholder}
+      class="mt-1 w-full rounded-lg border border-outline-variant bg-surface px-4 py-3 text-on-surface placeholder:text-outline focus:border-primary focus:outline-none"
+    />
+  </label>
+
+  <label class="flex items-start gap-3 text-sm">
+    <input type="checkbox" name="marketing" class="mt-1 size-4 accent-primary-container" />
+    <span>{t.gate.marketing}</span>
+  </label>
+
+  <label class="flex items-start gap-3 text-sm">
+    <input type="checkbox" name="terms" required class="mt-1 size-4 accent-primary-container" />
+    <span>
+      {t.gate.termsBefore} <a href={path(lang, 'freeLicense')} class="underline hover:text-primary">{t.gate.termsLicense}</a>
+      {t.gate.termsAnd} <a href={path(lang, 'privacy')} class="underline hover:text-primary">{t.gate.termsPrivacy}</a>.
+    </span>
+  </label>
+
+  <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-theme="dark" data-language={lang}></div>
+
+  <p id="gate-error" role="alert" hidden class="text-sm text-error"></p>
+
+  <button type="submit" class="btn-primary w-full">{t.gate.submit}</button>
+</form>
+
+<script is:inline define:vars={{ errors }}>
+  // The page is static, so the Worker's ?error=... is read in the browser.
+  const code = new URLSearchParams(location.search).get('error');
+  const el = document.getElementById('gate-error');
+  if (code && el) {
+    el.textContent = errors[code] || errors.server;
+    el.hidden = false;
+  }
+</script>

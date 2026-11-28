@@ -1,0 +1,12 @@
+---
+import BeatDetail from '../../../views/BeatDetail.astro';
+import { getBeats, type Beat } from '../../../lib/beats';
+
+export async function getStaticPaths() {
+  const beats = await getBeats();
+  return beats.map((beat) => ({ params: { slug: beat.id }, props: { beat } }));
+}
+
+const { beat } = Astro.props as { beat: Beat };
+---
+<BeatDetail beat={beat} lang="en" />

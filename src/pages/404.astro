@@ -1,0 +1,15 @@
+---
+// One 404 for both languages (static hosting serves a single not-found page).
+import Base from '../layouts/Base.astro';
+import { path } from '../i18n/routes';
+---
+<Base lang="es" title="Página no encontrada · Page not found" noindex>
+  <section class="mx-auto max-w-xl px-5 py-20 text-center">
+    <h1 class="text-4xl font-bold">Esta página no existe</h1>
+    <p class="mt-2 text-on-surface-variant">Pero los beats sí.</p>
+    <a href={path('es', 'beats')} class="btn-primary mt-6">Ver los beats</a>
+    <hr class="my-10 border-outline-variant" />
+    <p lang="en" class="text-lg font-semibold">This page doesn't exist, but the beats do.</p>
+    <a lang="en" href={path('en', 'beats')} class="btn-ghost mt-4">Browse beats</a>
+  </section>
+</Base>
